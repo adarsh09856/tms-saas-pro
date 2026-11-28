@@ -52,3 +52,5 @@ The next acceptance batch must cover the actual work inside each panel, includin
 An earlier staging run at `82df3d7` opened Home, Services, About and Contact without horizontal overflow at 1440px and 390px. A fictional account signed in, opened the dashboard and Create booking, and expanded Companies and plans to reveal Billing Plans at both widths.
 
 On November 28, the warehouse API acceptance script passed on isolated VPS staging. It created a warehouse and product, reserved 4 of 10 units, rejected over-reservation, fulfilled 4 units and verified 6 remained available. Warehouse UI stock operations and restricted staff workflows still require acceptance.
+
+The isolated VPS API also passed a linked booking, dispatch, delivery proof, invoice and payment run. Completion required proof, the delivered booking generated a ₹1,000 invoice, and partial and final payments brought the balance from ₹1,000 to ₹600 and then to zero. Signed-in browser verification of those actions and production acceptance remain open.
