@@ -43,8 +43,12 @@ Use the existing ability checks and server authorization as the source of truth.
 
 After review, verify the built source matches the intended Git changes, push the release, preserve the existing source archive and rollback files, and verify the deployed screenshots and core flows at https://tms.kodewaves.in.
 
-## Candidate evidence
+## Release and acceptance evidence
 
-Commit `82df3d7` is staged on the VPS. The combined browser run opened Home, Services, About and Contact without horizontal overflow at 1440px and 390px. A fictional account signed in, opened the dashboard and Create booking, and expanded Companies and plans to reveal Billing Plans at both widths. The homepage preview uses a screenshot from that isolated account.
+Release `e492977` is live at https://tms.kodewaves.in. The VPS browser review exercised the Finance and Warehouse sidebar groups at desktop width, the mobile drawer, and entry to booking, fleet, invoices, warehouse, AI and settings at phone width. The live sign-in page serves the release stylesheet.
 
-The remaining review covers signup and recovery, employee and platform role boundaries, drawer and popup interaction, dispatch through delivery proof, finance, inventory, and enabled AI and automation. The candidate has not been published.
+The next acceptance batch must cover the actual work inside each panel, including restricted staff navigation, Platform Admin company and plan controls, dispatch through delivery proof, INR invoice and payment, warehouse stock movements, and enabled AI actions. Warehouse and AI staff access still needs a documented permission model and verification. A module landing page check only confirms that the route opens.
+
+An earlier staging run at `82df3d7` opened Home, Services, About and Contact without horizontal overflow at 1440px and 390px. A fictional account signed in, opened the dashboard and Create booking, and expanded Companies and plans to reveal Billing Plans at both widths.
+
+On November 28, the warehouse API acceptance script passed on isolated VPS staging. It created a warehouse and product, reserved 4 of 10 units, rejected over-reservation, fulfilled 4 units and verified 6 remained available. Warehouse UI stock operations and restricted staff workflows still require acceptance.
