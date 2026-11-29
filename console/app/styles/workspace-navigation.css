@@ -2,6 +2,8 @@
 body[data-theme] .console-primary-navigation {
     display: flex;
     min-width: 0;
+    height: 100%;
+    min-height: 0;
     max-height: calc(100dvh - 4.25rem);
     flex-direction: column;
     gap: 0.5rem;
@@ -110,15 +112,7 @@ body[data-theme] .console-navigation-search input::placeholder {
 }
 
 body[data-theme] .console-navigation-search kbd {
-    flex: 0 0 auto;
-    padding: 0.12rem 0.35rem;
-    border: 1px solid var(--kodewaves-line);
-    border-radius: 0.35rem;
-    background: var(--kodewaves-paper);
-    color: var(--kodewaves-muted);
-    font-family: inherit;
-    font-size: 0.68rem;
-    line-height: 1.4;
+    display: none;
 }
 
 body[data-theme] .console-navigation-search button {
@@ -136,6 +130,8 @@ body[data-theme] .console-navigation-search button {
 
 body[data-theme] .console-navigation-directory {
     display: grid;
+    align-content: start;
+    flex: 1 1 auto;
     min-width: 0;
     min-height: 0;
     gap: 0.2rem;
@@ -256,6 +252,38 @@ body[data-theme] .console-navigation-directory .console-navigation-subgroup > .n
 
 body[data-theme] .console-navigation-directory .console-navigation-section-label::after {
     display: none;
+}
+
+/* Keep one scroll region in the sidebar; the module list owns the scrolling. */
+body[data-theme] nav.console-workspace-sidebar > .next-sidebar-content {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body[data-theme] nav.console-workspace-sidebar > .next-sidebar-content > .next-sidebar-content-inner {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+}
+
+body[data-theme] nav.console-workspace-sidebar #sidebar-menu-items {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body[data-theme] .console-primary-navigation {
+    max-height: 100%;
+}
+
+body[data-theme] .console-navigation-directory {
+    min-height: 0;
 }
 
 body[data-theme] .console-navigation-empty {

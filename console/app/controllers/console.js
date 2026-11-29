@@ -8,25 +8,42 @@ import { dasherize } from '@ember/string';
 import first from '@fleetbase/ember-core/utils/first';
 
 const workspaceModuleTitles = {
-    'fleet-ops': 'Transport operations',
-    ledger: 'Finance',
-    pallet: 'Warehouse',
-    iam: 'Team and access',
-    developers: 'Integrations and API',
+    'fleet-ops': 'Bookings & Dispatch',
+    ledger: 'Finance & Reporting',
+    pallet: 'Warehouse & Stock',
+    iam: 'Team & Access',
+    developers: 'Integrations & API',
     'registry-bridge': 'Extensions',
-    ai: 'AI and automation',
+    ai: 'AI & Automation',
 };
 
-const defaultWorkspaceModuleOrder = ['fleet-ops', 'ledger', 'pallet', 'iam', 'developers', 'ai', 'registry-bridge', 'workspace-settings', 'platform-administration'];
+const defaultWorkspaceModuleOrder = [
+    'fleet-ops',
+    'fleet-ops-bookings',
+    'fleet-ops-fleet',
+    'fleet-ops-maintenance',
+    'fleet-ops-tracking',
+    'fleet-ops-reports',
+    'fleet-ops-settings',
+    'fleet-ops-tools',
+    'ledger',
+    'pallet',
+    'iam',
+    'developers',
+    'ai',
+    'registry-bridge',
+    'workspace-settings',
+    'platform-administration',
+];
 
 const installedWorkspaceModules = [
-    { id: 'fleet-ops', extension: '@fleetbase/fleetops-engine', title: 'Transport operations', icon: 'truck-fast' },
-    { id: 'ledger', extension: '@fleetbase/ledger-engine', title: 'Finance', icon: 'file-invoice-dollar' },
-    { id: 'pallet', extension: '@fleetbase/pallet-engine', title: 'Warehouse', icon: 'warehouse' },
-    { id: 'iam', extension: '@fleetbase/iam-engine', title: 'Team and access', icon: 'users' },
-    { id: 'developers', extension: '@fleetbase/dev-engine', title: 'Integrations and API', icon: 'plug' },
+    { id: 'fleet-ops', extension: '@fleetbase/fleetops-engine', title: 'Bookings & Dispatch', icon: 'route' },
+    { id: 'ledger', extension: '@fleetbase/ledger-engine', title: 'Finance & Reporting', icon: 'file-invoice-dollar' },
+    { id: 'pallet', extension: '@fleetbase/pallet-engine', title: 'Warehouse & Stock', icon: 'warehouse' },
+    { id: 'iam', extension: '@fleetbase/iam-engine', title: 'Team & Access', icon: 'users' },
+    { id: 'developers', extension: '@fleetbase/dev-engine', title: 'Integrations & API', icon: 'plug' },
     { id: 'registry-bridge', extension: '@fleetbase/registry-bridge-engine', title: 'Extensions', icon: 'puzzle-piece' },
-    { id: 'ai', extension: '@fleetbase/ai-engine', title: 'AI and automation', icon: 'wand-magic-sparkles' },
+    { id: 'ai', extension: '@fleetbase/ai-engine', title: 'AI & Automation', icon: 'wand-magic-sparkles' },
 ];
 
 const workspaceModuleLinks = {
@@ -147,6 +164,41 @@ const workspaceModuleLinks = {
         ['Registry credentials', 'console.extensions.developers.credentials', 'Developer tools', 'key'],
     ],
     ai: [['AI assistant', 'console.ai.home', 'Assistant', 'wand-magic-sparkles']],
+};
+
+const fleetOpsWorkspaceGroups = [
+    { id: 'fleet-ops-bookings', title: 'Bookings & Dispatch', icon: 'route' },
+    { id: 'fleet-ops-fleet', title: 'Fleet & People', icon: 'truck-fast' },
+    { id: 'fleet-ops-maintenance', title: 'Maintenance', icon: 'wrench' },
+    { id: 'fleet-ops-tracking', title: 'Tracking & Devices', icon: 'satellite-dish' },
+    { id: 'fleet-ops-reports', title: 'Reports', icon: 'chart-line' },
+    { id: 'fleet-ops-settings', title: 'Operations Settings', icon: 'sliders' },
+    { id: 'fleet-ops-tools', title: 'Operations Tools', icon: 'toolbox' },
+];
+
+const fleetOpsWorkspaceGroupForChild = (child) => {
+    const route = child.route ?? '';
+
+    if (route === 'console.fleet-ops.management.index' || route.includes('.operations.') || child.section === 'Operations') {
+        return 'fleet-ops-bookings';
+    }
+    if (route.includes('.maintenance.') || child.section === 'Maintenance') {
+        return 'fleet-ops-maintenance';
+    }
+    if (route.includes('.connectivity.') || child.section === 'Connectivity') {
+        return 'fleet-ops-tracking';
+    }
+    if (route.includes('.analytics.') || child.section === 'Analytics') {
+        return 'fleet-ops-reports';
+    }
+    if (route.includes('.settings.') || child.section === 'Settings') {
+        return 'fleet-ops-settings';
+    }
+    if (route.includes('.management.') || child.section === 'Resources') {
+        return 'fleet-ops-fleet';
+    }
+
+    return 'fleet-ops-tools';
 };
 
 const fleetOpsRoutePermissions = {
@@ -737,7 +789,39 @@ export default class ConsoleController extends Controller {
             return rankDifference || (left.priority ?? 0) - (right.priority ?? 0);
         });
 
-        return directory;
+        return directory.flatMap((module) => {
+            if (module.id !== 'fleet-ops' || module.isRestricted) {
+                return [module];
+            }
+
+            const childrenByGroup = new Map(fleetOpsWorkspaceGroups.map((group) => [group.id, []]));
+            for (const child of module.children ?? []) {
+                const groupId = fleetOpsWorkspaceGroupForChild(child);
+                childrenByGroup.get(groupId).push(child);
+            }
+
+            const groups = fleetOpsWorkspaceGroups.flatMap((group) => {
+                const children = childrenByGroup.get(group.id);
+                if (!children.length) {
+                    return [];
+                }
+
+                return [{
+                    ...module,
+                    id: group.id,
+                    title: group.title,
+                    label: group.title,
+                    icon: group.icon,
+                    route: undefined,
+                    children,
+                    isRestricted: false,
+                    isUnavailable: false,
+                    restrictionReason: undefined,
+                }];
+            });
+
+            return groups.length ? groups : [module];
+        });
     }
 
     get workspaceDirectory() {

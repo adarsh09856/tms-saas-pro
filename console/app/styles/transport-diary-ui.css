@@ -1,22 +1,22 @@
-/* Transport Diary workspace theme: restrained NShine hierarchy with tactile, clay-like surfaces. */
+/* Transport Diary workspace theme: clean white surfaces, charcoal type, restrained cocoa accents. */
 :root {
-    --kodewaves-primary: #675548;
-    --kodewaves-primary-deep: #4b3b30;
-    --kodewaves-primary-soft: #eee7df;
-    --kodewaves-warm: #a96f4e;
-    --kodewaves-warm-soft: #f2e8de;
-    --kodewaves-paper: #f1eee8;
-    --kodewaves-surface: #fbfaf7;
-    --kodewaves-ink: #2b2925;
-    --kodewaves-muted: #6d665d;
-    --kodewaves-line: #ded8d0;
-    --kodewaves-action: #675548;
-    --kodewaves-action-hover: #4b3b30;
+    --kodewaves-primary: #544a41;
+    --kodewaves-primary-deep: #3a342e;
+    --kodewaves-primary-soft: #f1efed;
+    --kodewaves-warm: #8d6c4f;
+    --kodewaves-warm-soft: #f6f2ed;
+    --kodewaves-paper: #f7f8f8;
+    --kodewaves-surface: #ffffff;
+    --kodewaves-ink: #242424;
+    --kodewaves-muted: #616161;
+    --kodewaves-line: #e4e5e6;
+    --kodewaves-action: #4b433b;
+    --kodewaves-action-hover: #352f2a;
     --kodewaves-action-ink: #ffffff;
     --brand-primary-color: var(--kodewaves-primary);
-    --td-surface-shadow: 5px 5px 14px rgb(68 57 43 / 8%), -4px -4px 12px rgb(255 255 255 / 72%);
-    --td-surface-highlight: rgb(255 255 255 / 58%);
-    --td-overlay-shadow: 0 16px 38px rgb(48 43 35 / 20%), 0 3px 10px rgb(48 43 35 / 9%);
+    --td-surface-shadow: 0 2px 8px rgb(20 20 20 / 5%), 0 1px 2px rgb(20 20 20 / 4%);
+    --td-surface-highlight: rgb(255 255 255 / 72%);
+    --td-overlay-shadow: 0 16px 38px rgb(16 18 20 / 15%), 0 3px 10px rgb(16 18 20 / 7%);
     --td-header-height: 4.5rem;
 }
 
@@ -198,6 +198,32 @@ body[class*='console-'] :is(input, select, textarea, .form-input, .form-control)
 body[class*='console-'] :is(button, a, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--kodewaves-primary);
     outline-offset: 2px;
+}
+
+/* Dashboard tiles use one neutral surface; meaning stays in labels and status badges. */
+body[class*='console-'] :is(.fleet-ops-kpi-tile-pop, .fleet-ops-pulse-tile) {
+    border-color: var(--kodewaves-line) !important;
+    background-color: var(--kodewaves-surface) !important;
+    background-image: none !important;
+    color: var(--kodewaves-ink) !important;
+    box-shadow: var(--td-surface-shadow) !important;
+}
+
+body[class*='console-'] .fleet-ops-kpi-tile-pop .kpi-tile-value-row > span:first-child,
+body[class*='console-'] .fleet-ops-pulse-tile .fleet-ops-pulse-value {
+    color: var(--kodewaves-ink) !important;
+}
+
+body[class*='console-'] :is(.fleet-ops-kpi-tile-pop .kpi-tile-icon, .fleet-ops-pulse-icon) {
+    color: var(--kodewaves-muted) !important;
+}
+
+body[class*='console-'] .fleet-ops-pulse-stripe {
+    background-color: var(--kodewaves-primary) !important;
+}
+
+body[class*='console-'] .fleet-ops-pulse-icon {
+    background-color: var(--kodewaves-primary-soft) !important;
 }
 
 body[class*='console-'] :is(.next-view-container > nav.console-workspace-sidebar, .next-view-container > nav.next-sidebar) {
