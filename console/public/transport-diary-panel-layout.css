@@ -17,6 +17,13 @@
         overflow: clip;
     }
 
+    /* The tooltip host stays positioned while its inner content is hidden. */
+    body:has(.console-fleet-ops-operations-orders-index-new) > .ember-attacher[role='tooltip']:has(> .ember-attacher-hide) {
+        width: 0;
+        height: 0;
+        overflow: clip;
+    }
+
     body:has(.console-fleet-ops-operations-orders-index-new) header.next-view-header {
         position: relative;
         z-index: 1501;
