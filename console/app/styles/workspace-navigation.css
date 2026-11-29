@@ -20,6 +20,13 @@ body[data-theme] .console-primary-navigation-heading-row {
     gap: 0.4rem;
 }
 
+/* The hamburger belongs to the collapsed rail. In the expanded sidebar the
+   heading's chevron is the single collapse control; hiding this duplicate also
+   removes the empty strip above Workspace. */
+body[data-theme] .console-sidebar-rail {
+    display: none;
+}
+
 body[data-theme] .console-primary-navigation-heading {
     flex: 1 1 auto;
     padding-inline: 0.35rem;
@@ -139,7 +146,13 @@ body[data-theme] .console-navigation-directory {
     overflow-y: auto;
     padding-block: 0.25rem;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+}
+
+body[data-theme] .console-navigation-directory::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 body[data-theme] .console-navigation-directory :is(.next-nav-item, summary) {
