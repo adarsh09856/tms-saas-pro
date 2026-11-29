@@ -1,16 +1,16 @@
 /* Signed-in Transport Diary shell, matched to the NShine walkthrough's light ERP panels. */
 :root {
-    --kodewaves-primary: #b65b32;
+    --kodewaves-primary: #a84c2b;
     --kodewaves-primary-deep: #8e4325;
-    --kodewaves-primary-soft: #fff1e8;
+    --kodewaves-primary-soft: #fff0e9;
     --kodewaves-warm: #c8784e;
     --kodewaves-warm-soft: #fbf4ef;
-    --kodewaves-paper: #f5f6f5;
+    --kodewaves-paper: #f6f8fa;
     --kodewaves-surface: #fff;
-    --kodewaves-ink: #252522;
+    --kodewaves-ink: #17212e;
     --kodewaves-muted: #66645f;
-    --kodewaves-line: #e3e3df;
-    --kodewaves-action: #b65b32;
+    --kodewaves-line: #e1e6ec;
+    --kodewaves-action: var(--kodewaves-primary);
     --kodewaves-action-hover: #934526;
     --kodewaves-action-ink: #fff;
     --brand-primary-color: var(--kodewaves-primary);
@@ -22,31 +22,6 @@
     --td-surface-shadow: 0 1px 3px rgb(32 28 24 / 7%);
     --td-overlay-shadow: 0 10px 28px rgb(32 28 24 / 16%);
     --td-header-height: 4.5rem;
-
-    color-scheme: light;
-}
-
-/* Older per-user dark preferences must not turn this workspace into a dark console. */
-body[data-theme='dark'] {
-    --kodewaves-primary: #b65b32;
-    --kodewaves-primary-deep: #8e4325;
-    --kodewaves-primary-soft: #fff1e8;
-    --kodewaves-warm: #c8784e;
-    --kodewaves-warm-soft: #fbf4ef;
-    --kodewaves-paper: #f5f6f5;
-    --kodewaves-surface: #fff;
-    --kodewaves-ink: #252522;
-    --kodewaves-muted: #66645f;
-    --kodewaves-line: #e3e3df;
-    --kodewaves-action: #b65b32;
-    --kodewaves-action-hover: #934526;
-    --kodewaves-action-ink: #fff;
-    --brand-primary-color: var(--kodewaves-primary);
-    --route-atlas-primary: var(--kodewaves-action);
-    --route-atlas-primary-hover: var(--kodewaves-action-hover);
-    --route-atlas-primary-soft: var(--kodewaves-primary-soft);
-    --route-atlas-primary-border: var(--kodewaves-action);
-    --route-atlas-focus: rgb(182 91 50 / 25%);
 
     color-scheme: light;
 }
@@ -73,7 +48,7 @@ body[class*='console-'] header.next-view-header {
     position: relative;
     z-index: 100;
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 27rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 27rem) minmax(max-content, 1fr);
     align-items: center;
     gap: 1rem;
     min-height: var(--td-header-height);
@@ -124,14 +99,16 @@ body[class*='console-'] header.next-view-header .kodewaves-console-mark {
 }
 
 body[class*='console-'] .console-brand-wordmark {
-    color: #252522;
+    color: var(--kodewaves-ink);
     font-size: 0.98rem;
     font-weight: 700;
     letter-spacing: -0.025em;
     white-space: nowrap;
 }
 
-body[class*='console-'] header.next-view-header :is(a, button, [role='button'], .next-view-header-item, .next-org-button-trigger, .next-user-button-trigger, .console-org-name) {
+body[class*='console-']
+    header.next-view-header
+    :is(a, button, [role='button'], .next-view-header-item, .next-org-button-trigger, .next-user-button-trigger, .console-org-name):not(.console-header-create-booking) {
     color: var(--kodewaves-ink) !important;
 }
 
@@ -353,7 +330,7 @@ body[class*='console-'] .console-navigation-directory button.next-nav-item {
 
 body[class*='console-'] .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) {
     border-color: #f0d3c1;
-    background: #fff1e8 !important;
+    background: var(--kodewaves-primary-soft) !important;
     color: #8e4325 !important;
     font-weight: 650;
     box-shadow: none !important;
@@ -582,7 +559,7 @@ body[class*='console-'] :is(button, a, input, select, textarea, [role='button'])
 
 @media (width <= 1200px) and (width >= 768px) {
     body[class*='console-'] header.next-view-header {
-        grid-template-columns: minmax(11rem, 1fr) minmax(13rem, 23vw) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(8rem, 23vw) max-content;
         gap: 0.65rem;
         padding-inline: 0.75rem;
     }

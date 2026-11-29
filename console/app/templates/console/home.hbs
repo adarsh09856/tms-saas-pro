@@ -12,16 +12,7 @@
         @createWrapperClass="console-dashboard-create-wrapper"
         @stickyHeader={{true}}
         class="console-dashboard-page tms-company-dashboard"
-    >
-        <:actions>
-            {{#if this.canCreateBooking}}
-                <LinkTo @route="console.fleet-ops.operations.orders.index.new" class="tms-workspace-primary tms-company-dashboard-create">
-                    <FaIcon @icon="plus" />
-                    <span>Create booking</span>
-                </LinkTo>
-            {{/if}}
-        </:actions>
-    </Dashboard>
+    />
     <RegistryYield @registry="console:home:after-dashboard" as |RegistryComponent|>
         <RegistryComponent @controller={{this}} @position="after-dashboard" />
     </RegistryYield>
