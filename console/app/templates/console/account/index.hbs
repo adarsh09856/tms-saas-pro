@@ -1,11 +1,11 @@
 <Layout::Section::Header @title={{t "common.profile"}} />
 
 <Layout::Section::Body class="overflow-y-scroll h-full">
-    <div class="container mx-auto h-screen">
-        <div class="max-w-3xl my-10 mx-auto">
+    <div class="tms-settings-page">
+        <div class="tms-settings-content">
             <ContentPanel @title={{t "common.your-profile"}} @open={{true}} @wrapperClass="bordered-classic">
                 <form class="flex flex-col items-start md:flex-row" {{on "submit" (perform this.saveProfile)}}>
-                    <div class="w-32 flex flex-col justify-center mb-6 mr-6">
+                    <div class="w-32 flex flex-col justify-center mb-6 md:mr-6">
                         <Image src={{this.user.avatar_url}} @fallbackSrc={{config "defaultValues.userImage"}} alt={{this.user.name}} class="w-32 h-32 rounded-md mt-1" />
                         <FileUpload
                             @name={{t "console.account.index.photos"}}
@@ -31,7 +31,7 @@
                             </a>
                         </FileUpload>
                     </div>
-                    <div class="flex-1">
+                    <div class="flex-1 min-w-0 w-full">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 text-xs dark:text-gray-100">
                             <InputGroup @name={{t "common.name"}} @value={{this.user.name}} />
                             <InputGroup @name={{t "common.email"}} @type="email" @value={{this.user.email}} @disabled={{true}} />
@@ -62,7 +62,6 @@
                                 @size="lg"
                                 @icon="save"
                                 @text={{t "common.save-changes"}}
-                                @onClick={{perform this.saveProfile}}
                                 @isLoading={{not this.saveProfile.isIdle}}
                             />
                         </div>
@@ -71,5 +70,4 @@
             </ContentPanel>
         </div>
     </div>
-    <Spacer @height="500px" />
 </Layout::Section::Body>

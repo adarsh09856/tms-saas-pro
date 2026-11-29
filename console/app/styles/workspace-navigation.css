@@ -1,0 +1,387 @@
+/* Console workspace navigation only. Global theme tokens remain in kodewaves-theme.css. */
+body[data-theme] .console-primary-navigation {
+    display: flex;
+    min-width: 0;
+    max-height: calc(100dvh - 4.25rem);
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    padding: 0.35rem 0.5rem 0.75rem;
+    scrollbar-width: thin;
+}
+
+body[data-theme] .console-primary-navigation-heading-row {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+body[data-theme] .console-primary-navigation-heading {
+    flex: 1 1 auto;
+    padding-inline: 0.35rem;
+    color: var(--kodewaves-muted);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+body[data-theme] .console-sidebar-collapse,
+body[data-theme] .console-sidebar-rail button {
+    display: inline-flex;
+    width: 2.1rem;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--kodewaves-line);
+    border-radius: 0.625rem;
+    background: var(--kodewaves-surface, #fff);
+    color: var(--kodewaves-ink);
+    cursor: pointer;
+}
+
+body[data-theme] .console-sidebar-collapse:hover,
+body[data-theme] .console-sidebar-collapse:focus-visible,
+body[data-theme] .console-sidebar-rail button:hover,
+body[data-theme] .console-sidebar-rail button:focus-visible {
+    border-color: var(--kodewaves-primary);
+    background: var(--kodewaves-primary-soft);
+    color: var(--kodewaves-primary-deep);
+}
+
+body[data-theme] .console-navigation-search {
+    display: flex;
+    min-width: 0;
+    min-height: 2.65rem;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--kodewaves-line);
+    border-radius: 0.75rem;
+    background: var(--kodewaves-surface, #fff);
+    color: var(--kodewaves-muted);
+}
+
+body[data-theme] .console-sidebar-primary-action {
+    display: flex;
+    min-height: 2.75rem;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--kodewaves-primary);
+    border-radius: 0.7rem;
+    background: var(--kodewaves-primary);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgb(30 64 175 / 16%), inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+
+body[data-theme] .console-sidebar-primary-action:hover,
+body[data-theme] .console-sidebar-primary-action:focus-visible {
+    border-color: var(--kodewaves-primary-deep);
+    background: var(--kodewaves-primary-deep);
+    color: #fff;
+}
+
+body[data-theme] .console-navigation-search:focus-within {
+    border-color: var(--kodewaves-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kodewaves-primary) 14%, transparent);
+}
+
+body[data-theme] .console-navigation-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--kodewaves-ink);
+    font: inherit;
+}
+
+body[data-theme] .console-navigation-search input::placeholder {
+    color: var(--kodewaves-muted);
+}
+
+body[data-theme] .console-navigation-search kbd {
+    flex: 0 0 auto;
+    padding: 0.12rem 0.35rem;
+    border: 1px solid var(--kodewaves-line);
+    border-radius: 0.35rem;
+    background: var(--kodewaves-paper);
+    color: var(--kodewaves-muted);
+    font-family: inherit;
+    font-size: 0.68rem;
+    line-height: 1.4;
+}
+
+body[data-theme] .console-navigation-search button {
+    display: inline-flex;
+    width: 1.75rem;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: inherit;
+}
+
+body[data-theme] .console-navigation-directory {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    gap: 0.2rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-block: 0.25rem;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+body[data-theme] .console-navigation-directory :is(.next-nav-item, summary) {
+    display: flex;
+    min-height: 2.6rem;
+    min-width: 0;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.65rem;
+    overflow-wrap: anywhere;
+    color: var(--kodewaves-ink);
+    text-decoration: none;
+}
+
+body[data-theme] .console-navigation-directory button.next-nav-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+body[data-theme] .console-navigation-directory .next-nav-item > svg,
+body[data-theme] .console-navigation-directory summary > svg {
+    width: 1rem;
+    min-width: 1rem;
+    color: var(--kodewaves-muted);
+}
+
+body[data-theme] .console-navigation-directory .next-nav-item span,
+body[data-theme] .console-navigation-directory summary span {
+    min-width: 0;
+}
+
+body[data-theme] .console-navigation-directory summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-group > summary {
+    min-height: 2.65rem;
+    border: 1px solid transparent;
+    font-weight: 700;
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-group[open] > summary {
+    border-color: color-mix(in srgb, var(--kodewaves-primary) 20%, var(--kodewaves-line));
+    background: var(--kodewaves-primary-soft);
+    color: var(--kodewaves-primary-deep);
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-group[open] > summary > svg {
+    color: var(--kodewaves-primary);
+}
+
+body[data-theme] .console-navigation-directory summary::-webkit-details-marker {
+    display: none;
+}
+
+body[data-theme] .console-navigation-directory summary::after {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-start: auto;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    content: '';
+    transform: rotate(-45deg);
+}
+
+body[data-theme] .console-navigation-directory details[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+body[data-theme] .console-navigation-directory :is(summary:hover, a.next-nav-item:hover:not(.active, [aria-current='page'])) {
+    background: var(--kodewaves-primary-soft);
+    color: var(--kodewaves-primary-deep);
+}
+
+body[data-theme] .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) {
+    background: var(--kodewaves-primary-soft);
+    color: var(--kodewaves-primary-deep);
+    font-weight: 700;
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-group > .next-nav-item,
+body[data-theme] .console-navigation-directory .console-navigation-subgroup > .next-nav-item {
+    padding-inline-start: 1.8rem;
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-section-label {
+    min-height: 2rem;
+    padding: 0.55rem 0.65rem 0.1rem 1.45rem;
+    color: var(--kodewaves-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-subgroup > .next-nav-item {
+    min-height: 2.25rem;
+    padding-block: 0.35rem;
+    padding-inline-start: 1.45rem;
+    font-size: 0.86rem;
+}
+
+body[data-theme] .console-navigation-directory .console-navigation-section-label::after {
+    display: none;
+}
+
+body[data-theme] .console-navigation-empty {
+    margin: 0;
+    padding: 0.8rem 0.65rem;
+    color: var(--kodewaves-muted);
+    font-size: 0.875rem;
+}
+
+body[data-theme] :is(.console-navigation-directory a, .console-navigation-directory summary, .console-sidebar-collapse, .console-sidebar-rail button, .console-navigation-search button):focus-visible {
+    outline: 2px solid var(--kodewaves-primary);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    body[data-theme] .console-header-sidebar-toggle {
+        display: none;
+    }
+
+    body[data-theme] nav.console-workspace-sidebar.sidebar-hidden:has(.console-sidebar-rail button:enabled) {
+        position: fixed !important;
+        inset-block: 4.25rem 0;
+        inset-inline-start: 0;
+        height: auto;
+        z-index: 1100;
+        width: 3.25rem !important;
+        min-width: 3.25rem !important;
+        max-width: 3.25rem !important;
+        flex: 0 0 3.25rem !important;
+        transform: none;
+        margin-right: 0;
+        overflow: visible;
+        visibility: visible !important;
+        pointer-events: auto;
+        transition: width 160ms ease, max-width 160ms ease, box-shadow 160ms ease;
+    }
+
+    body[data-theme] nav.console-workspace-sidebar.sidebar-hidden:has(.console-sidebar-rail button:enabled):is(:hover, :focus-within) {
+        width: 18rem !important;
+        min-width: 18rem !important;
+        max-width: 18rem !important;
+        flex-basis: 18rem !important;
+        box-shadow: 12px 0 32px rgb(23 37 51 / 14%);
+    }
+
+    body[data-theme] nav.console-workspace-sidebar.sidebar-hidden:has(.console-sidebar-rail button:enabled):is(:hover, :focus-within) > .next-sidebar-content {
+        height: 100%;
+        overflow: visible;
+    }
+
+    body[data-theme] .console-workspace-sidebar.sidebar-hidden:is(:hover, :focus-within) > .next-sidebar-content {
+        width: 18rem;
+        max-width: 18rem;
+        background: var(--kodewaves-surface);
+        opacity: 1;
+    }
+
+    body[data-theme] .console-workspace-sidebar.sidebar-hidden .console-sidebar-rail {
+        display: block;
+        padding: 0.4rem;
+    }
+
+    body[data-theme] .console-workspace-sidebar.sidebar-hidden:not(:hover, :focus-within) :is(
+        .console-primary-navigation > :not(.console-sidebar-rail),
+        #sidebar-menu-items > :not(:has(.console-sidebar-rail)),
+        .next-sidebar-footer,
+        .gutter
+    ) {
+        visibility: hidden;
+    }
+}
+
+@media (max-width: 767px) {
+    body[data-theme] .console-header-sidebar-toggle {
+        display: inline-flex;
+    }
+
+    body[data-theme] .console-header-sidebar-toggle > button {
+        width: 2.4rem;
+        height: 2.4rem;
+        padding: 0.45rem;
+        border: 1px solid var(--kodewaves-line);
+        border-radius: 0.65rem;
+        background: var(--kodewaves-surface);
+    }
+
+    body[data-theme] nav.console-workspace-sidebar {
+        z-index: 1200;
+        width: min(21rem, calc(100vw - 2.75rem));
+        max-width: calc(100vw - 2.75rem);
+        box-shadow: var(--td-overlay-shadow);
+    }
+
+    body[data-theme] .console-sidebar-collapse,
+    body[data-theme] .console-sidebar-rail {
+        display: none;
+    }
+
+    body[data-theme] .console-primary-navigation {
+        max-height: calc(100dvh - 4.25rem);
+        overscroll-behavior: contain;
+    }
+}
+
+body[data-theme] .console-navigation-restricted {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) 1rem;
+    align-items: center;
+    gap: 0.4rem 0.55rem;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.45rem;
+    color: var(--kodewaves-muted);
+    font-size: 0.84rem;
+}
+
+body[data-theme] .console-navigation-restricted > span { min-width: 0; }
+body[data-theme] .console-navigation-restricted > small {
+    grid-column: 2 / -1;
+    color: var(--kodewaves-muted);
+    font-size: 0.68rem;
+    line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-theme] nav.console-workspace-sidebar {
+        transition: none !important;
+    }
+}

@@ -30,8 +30,8 @@ module('Unit | Route | console/admin', function (hooks) {
 
         await route.beforeModel();
 
-        assert.strictEqual(transitionedTo, 'console');
-        assert.deepEqual(route.notifications.errors, ['You do not have authorization to access admin!']);
+        assert.strictEqual(transitionedTo, 'console.home');
+        assert.deepEqual(route.notifications.errors, ['Platform administration requires administrator access.']);
     });
 
     test('beforeModel lets admins through', function (assert) {

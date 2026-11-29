@@ -9,7 +9,11 @@
         @showSidebarToggle={{true}}
     />
     <Layout::Main class={{this.currentRouteClass}}>
-        <Layout::Sidebar class="console-workspace-sidebar" @onSetup={{this.setupWorkspaceSidebar}} />
+        <Layout::Sidebar class="console-workspace-sidebar" @onSetup={{this.setupWorkspaceSidebar}}>
+            <:footer>
+                <TransportDiaryAttribution @placement="sidebar" />
+            </:footer>
+        </Layout::Sidebar>
         <EmberWormhole @to="sidebar-menu-items">
             <div class="console-primary-navigation">
                 <div class="console-sidebar-rail">
@@ -19,35 +23,76 @@
                 </div>
                 <div class="console-primary-navigation-heading-row">
                     <div class="console-primary-navigation-heading">Workspace</div>
-                    <Layout::Header::SmartNavMenu class="console-sidebar-nav-customizer" @maxVisible={{100}} />
+                    <button type="button" class="console-sidebar-collapse" aria-label="Collapse workspace navigation" disabled={{this.sidebar.isDisabled}} {{on "click" this.toggleWorkspaceNavigation}}>
+                        <FaIcon @icon="angles-left" @size="xs" />
+                    </button>
                 </div>
-                <Layout::Sidebar::Navigator class="console-navigation-search" @items={{this.mainNavigationItems}} @searchPlaceholder="Search workspace..." />
-                <div class="console-navigation-directory" aria-label="Workspace navigation">
-                    <LinkTo @route="console.home" class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>
-                        <FaIcon @icon="house" @size="xs" />
-                        <span>Dashboard</span>
+                {{#if this.canCreateWorkspaceBooking}}
+                    <LinkTo @route="console.fleet-ops.operations.orders.index.new" class="console-sidebar-primary-action" {{on "click" this.closeMobileWorkspaceNavigation}}>
+                        <FaIcon @icon="plus" @size="xs" />
+                        <span>Create booking</span>
                     </LinkTo>
+                {{/if}}
+                <div class="console-navigation-search">
+                    <FaIcon @icon="magnifying-glass" @size="xs" />
+                    <input type="search" value={{this.workspaceNavigationQuery}} placeholder="Search workspace..." aria-label="Search workspace navigation" aria-keyshortcuts="Control+K Meta+K" {{did-insert this.setupWorkspaceNavigationSearch}} {{will-destroy this.teardownWorkspaceNavigationSearch}} {{on "input" this.updateWorkspaceNavigationQuery}} />
+                    {{#unless this.workspaceNavigationQuery}}<kbd aria-hidden="true">Ctrl K</kbd>{{/unless}}
+                    {{#if this.workspaceNavigationQuery}}
+                        <button type="button" aria-label="Clear workspace navigation search" {{on "click" this.clearWorkspaceNavigationQuery}}>
+                            <FaIcon @icon="xmark" @size="xs" />
+                        </button>
+                    {{/if}}
+                </div>
+                <div class="console-navigation-directory" aria-label="Workspace navigation">
+                    {{#if this.showDashboardNavigationItem}}
+                        <LinkTo @route="console.home" class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>
+                            <FaIcon @icon="house" @size="xs" />
+                            <span>Dashboard</span>
+                        </LinkTo>
+                    {{/if}}
                     {{#each this.workspaceDirectory as |item|}}
-                        {{#if item.children.length}}
-                            <details open class="console-navigation-group">
+                        {{#if item.isRestricted}}
+                            <div class="console-navigation-restricted" role="note" aria-label={{or item.label item.title}} title={{or item.restrictionReason "Access managed by your administrator"}}>
+                                {{#if item.icon}}<FaIcon @icon={{item.icon}} @prefix={{item.iconPrefix}} @size="xs" />{{/if}}
+                                <span>{{or item.label item.title}}</span>
+                                <FaIcon @icon="lock" @size="xs" class="console-navigation-lock" />
+                            </div>
+                        {{else if item.children.length}}
+                            <details open={{or item.isActive item.isExpanded this.workspaceNavigationQuery}} class="console-navigation-group">
                                 <summary>
                                     {{#if item.icon}}<FaIcon @icon={{item.icon}} @prefix={{item.iconPrefix}} @size="xs" />{{/if}}
                                     <span>{{or item.label item.title}}</span>
                                 </summary>
                                 {{#each item.sections as |section|}}
                                     {{#if section.title}}
-                                        <details open class="console-navigation-subgroup">
+                                        <details open={{or section.isActive section.isExpanded this.workspaceNavigationQuery}} class="console-navigation-subgroup">
                                             <summary class="console-navigation-section-label">{{section.title}}</summary>
                                             {{#each section.links as |child|}}
                                                 {{#if child.route}}
-                                                    <LinkTo @route={{child.route}} @models={{child.routeParams}} @query={{child.queryParams}} class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>{{or child.label child.title}}</LinkTo>
+                                                    <LinkTo @route={{child.route}} @models={{child.routeParams}} @query={{child.queryParams}} class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>
+                                                        {{#if child.icon}}<FaIcon @icon={{child.icon}} @prefix={{child.iconPrefix}} @size="xs" />{{/if}}
+                                                        <span>{{or child.label child.title}}</span>
+                                                    </LinkTo>
+                                                {{else if child.onClick}}
+                                                    <button type="button" class="next-nav-item" data-workspace-nav-action {{on "click" (fn this.runWorkspaceNavigationItem child)}}>
+                                                        {{#if child.icon}}<FaIcon @icon={{child.icon}} @prefix={{child.iconPrefix}} @size="xs" />{{/if}}
+                                                        <span>{{or child.label child.title}}</span>
+                                                    </button>
                                                 {{/if}}
                                             {{/each}}
                                         </details>
                                     {{else}}
                                         {{#each section.links as |child|}}
                                             {{#if child.route}}
-                                                <LinkTo @route={{child.route}} @models={{child.routeParams}} @query={{child.queryParams}} class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>{{or child.label child.title}}</LinkTo>
+                                                <LinkTo @route={{child.route}} @models={{child.routeParams}} @query={{child.queryParams}} class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>
+                                                    {{#if child.icon}}<FaIcon @icon={{child.icon}} @prefix={{child.iconPrefix}} @size="xs" />{{/if}}
+                                                    <span>{{or child.label child.title}}</span>
+                                                </LinkTo>
+                                            {{else if child.onClick}}
+                                                <button type="button" class="next-nav-item" data-workspace-nav-action {{on "click" (fn this.runWorkspaceNavigationItem child)}}>
+                                                    {{#if child.icon}}<FaIcon @icon={{child.icon}} @prefix={{child.iconPrefix}} @size="xs" />{{/if}}
+                                                    <span>{{or child.label child.title}}</span>
+                                                </button>
                                             {{/if}}
                                         {{/each}}
                                     {{/if}}
@@ -60,16 +105,9 @@
                             </LinkTo>
                         {{/if}}
                     {{/each}}
-                    {{#if this.currentUser.isAdmin}}
-                        <LinkTo @route="console.admin" class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>
-                            <FaIcon @icon="shield-halved" @size="xs" />
-                            <span>Platform administration</span>
-                        </LinkTo>
-                    {{/if}}
-                    <LinkTo @route="console.settings" class="next-nav-item" {{on "click" this.closeMobileWorkspaceNavigation}}>
-                        <FaIcon @icon="gear" @size="xs" />
-                        <span>Settings</span>
-                    </LinkTo>
+                    {{#unless this.hasWorkspaceNavigationResults}}
+                        <p class="console-navigation-empty">No matching workspace pages.</p>
+                    {{/unless}}
                 </div>
             </div>
         </EmberWormhole>
@@ -77,9 +115,7 @@
             {{outlet}}
         </Layout::Section>
         <ResourceContextPanel />
-        <DocsPanel />
     </Layout::Main>
-    <Layout::MobileNavbar @menuItems={{this.menuItems}} @onAction={{this.onAction}} />
 </Layout::Container>
 <ChatContainer />
 <ConsoleWormhole />

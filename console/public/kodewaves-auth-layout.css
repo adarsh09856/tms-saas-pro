@@ -46,7 +46,7 @@
     width: min(252px, 100%);
     height: auto;
     object-fit: contain;
-    content: url('/images/transport-diary-logo.svg?v=20261127-diary');
+    content: url('/images/transport-diary-logo.svg?v=20261129-td3');
 }
 
 .auth-workspace-message {
@@ -265,7 +265,7 @@
 
 /* Cache-busted Transport Diary mark for existing compiled header references. */
 img.kodewaves-console-mark {
-    content: url('/images/transport-diary-icon.svg?v=20261127-diary');
+    content: url('/images/transport-diary-icon.svg?v=20261129-td3');
 }
 
 .auth-developer-attribution {
@@ -310,3 +310,4 @@ img.kodewaves-console-mark {
 }
 
 .auth-login-form button.btn-primary { border-radius: 999px; }
+

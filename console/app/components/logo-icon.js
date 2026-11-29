@@ -1,6 +1,6 @@
 import LogoIconComponent from '@fleetbase/ember-ui/components/logo-icon';
 
-const DEFAULT_DIARY_ICON = '/images/transport-diary-icon.svg?v=20261127-diary';
+const DEFAULT_DIARY_ICON = '/images/transport-diary-icon.svg?v=20261129-td3';
 
 function isSavedProductIcon(url) {
     if (!url) {
@@ -32,3 +32,4 @@ export default class TransportDiaryLogoIconComponent extends LogoIconComponent {
         return this.iconUrl === DEFAULT_DIARY_ICON ? 'Transport Diary' : 'Company logo';
     }
 }
+

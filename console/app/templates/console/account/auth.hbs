@@ -2,8 +2,8 @@
 <Layout::Section::Header @title="Account Auth" />
 
 <Layout::Section::Body class="overflow-y-scroll h-full">
-    <div class="container mx-auto h-screen">
-        <div class="max-w-3xl my-10 mx-auto space-y-6">
+    <div class="tms-settings-page">
+        <div class="tms-settings-content space-y-6">
             <ContentPanel @title="Change Email" @open={{true}} @wrapperClass="bordered-classic">
                 <form id="change-email-form" aria-label="change-email" {{on "submit" (perform this.changeEmail)}}>
                     <legend class="mb-3">Change Email</legend>

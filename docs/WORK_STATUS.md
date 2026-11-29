@@ -1,3 +1,12 @@
+## 2026-11-29 consolidated Transport Diary redesign — in progress
+
+- Main source tree: `E:\\ai\\aagent\\tms\\Kodewaves-TMS` on `main`. Release target: `https://tms.kodewaves.in` on VPS `50.6.44.226`; the current console still serves an older static release, so the working-tree changes have not appeared live yet.
+- The current revision replaces the scattered top-level module navigation with one role-aware left sidebar for Dashboard, Transport Operations, Finance, Warehouse, Team and Access, Integrations, Extensions, AI and Automation, Workspace Settings, and Platform Administration. It preserves route/API permission checks and keeps restricted module names visible without links.
+- The shared console styling now uses white/slate panels, a restrained steel-blue action color, soft surface depth, responsive sidebar collapse/hover behavior, and consistent dropdown/modal stacking. Public pages use the same Transport Diary identity and service-focused content; `/legal` redirects to sign-in, while source and license links remain available from sign-in and the workspace.
+- Release packaging now loads the final shared theme, navigation, header-layering, and auth styles after the legacy theme link. Production compose defaults now match the requested `tms.kodewaves.in` host. The active TMS services already report that host in their runtime environment.
+- Custom vendor-domain UI and the driver app remain deferred. No extra TMS Docker stack is planned; use the current static console mount and existing app/API services.
+- Still required before calling this release live: commit and push the UI/source changes; build the console on the VPS; validate the extension asset manifest, contact-request route, role menu, `/legal` redirect, public pages and asset responses; save a pre-deploy console/public backup; publish to the existing mount; and perform one combined desktop/mobile browser verification. The full platform acceptance goal remains open after this UI release.
+
 ## 2026-11-26 public theme publication and console candidate
 
 - Console theme CSS from pushed commit `0942528` was published as `transport-diary-theme-0942528.css` and linked last in the active console index on VPS `50.6.44.226`. The previous index is backed up at `/root/tms-console-backups/theme-0942528/index.html`. `/auth` contains the new link, the stylesheet returns HTTPS 200, and the server file SHA-256 is `753181df66926acbed339d4edbe45c3b1ccee396f23652b80d4c477dae758b7c`. This verifies delivery of the stylesheet, not visual quality or the full console source release.
@@ -5,6 +14,14 @@
 - Console theme commit `0942528` is pushed; focused Stylelint passes. It includes shared panel styling and removes the finishing layer's dark-token overrides and global button minimum height. Its stylesheet is live through the bridge above; the complete console bundle is still pending.
 - A diagnostic Docker candidate is building under `/root/tms-build-candidates/theme-0942528/`, using a copy of existing server source plus the committed theme and local patch inputs. This is not yet a reproducible release of all current repository changes: source and package reconciliation, build output, extension manifests and UI acceptance remain required before deployment.
 - The contact form source remains local and unpublished because its API endpoint is not deployed. Driver app and custom vendor domains remain deferred. The complete platform goal remains open.
+
+## 2026-11-27 NShine-style theme continuation — in progress
+
+- The user superseded the earlier Route Atlas forest/ivory color choice and requested a complete NShine-inspired redesign across the public site and every console panel. Active direction is white/blue/slate with the Transport Diary logo and product identity; semantic success/warning/error colors remain status colors.
+- Updated the source theme tokens, public stylesheet, console header/auth stylesheets, sign-in route graphic, Transport Diary logo assets, FleetOps map/order overlay/Kanban theme patch, Ledger theme fallbacks, and the design/plan notes. Removed the open-source link from marketing footers and added it to the sign-in footer. The standalone license page is now a minimal, no-index compliance notice and retains the required copyright, license text and source offer.
+- These are worktree edits only; no build from this revision, GitHub push, or production deploy has occurred yet. The loopback UI-review containers on `50.6.44.226` still serve the previous candidate; production containers were not restarted or replaced.
+- Read-only VPS inspection found the existing 52 MB `/source-code/tms-source.tar.gz` was generated on Nov 6 and includes `docs/WORK_STATUS.md`. Before publishing this UI revision, replace it with a matching source snapshot that excludes internal planning/status notes and secrets while retaining the corresponding covered source and license notices.
+- Next gates: validate package patches against their pinned bases; run the console build on the new VPS from a coherent source revision; capture desktop/mobile public and authenticated-panel renders; verify no green theme remains except semantic statuses and existing business content; sanitize and verify the source archive; then commit, push, deploy and verify the exact release on `50.6.44.226`.
 
 ## 2026-11-26 NShine UX review and live Console verification
 

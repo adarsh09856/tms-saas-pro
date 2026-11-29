@@ -289,14 +289,14 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             ddButtonText: false,
             ddButtonIcon: 'ellipsis-h',
             ddButtonIconPrefix: 'fas',
-            ddMenuLabel: 'Organization Actions',
+            ddMenuLabel: 'Company Actions',
             cellClassNames: 'overflow-visible',
             wrapperClass: 'flex items-center justify-end mx-2',
             sticky: 'right',
             width: 60,
             actions: [
                 {
-                    label: 'View Organization',
+                    label: 'View Company',
                     icon: 'eye',
                     fn: this.goToCompany,
                 },

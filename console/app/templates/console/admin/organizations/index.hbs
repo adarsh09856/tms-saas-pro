@@ -1,10 +1,10 @@
-{{page-title (t "console.admin.organizations.index.title")}}
+{{page-title "Companies"}}
 
 <Layout::Section::Header
-    @title={{t "console.admin.organizations.index.title"}}
+    @title="Companies"
     @searchQuery={{this.query}}
     @onSearch={{this.search}}
-    @searchPlaceholder="Search organizations, owners, email or phone"
+    @searchPlaceholder="Search companies, owners, email, or phone"
     @searchInputClass="admin-organization-resource-search"
     @actionsWrapperClass="space-x-1"
 >
@@ -51,7 +51,7 @@
         <div class="tms-admin-data-panel-intro">
             <div>
                 <h2>Company workspaces</h2>
-                <p>Review tenant status and onboarding, then open a company to manage its access and activity.</p>
+                <p>Find a tenant by company or owner, review access and billing status, then open its record for support actions and activity.</p>
             </div>
         </div>
         <Table
@@ -73,10 +73,10 @@
             "table/empty-state"
             variant="compact"
             icon="building"
-            title="No organizations found"
-            description="Search by organization or owner details, or adjust your filters."
-            filteredTitle="No organizations match your filters"
-            filteredDescription="Adjust the search, filters, or saved view to find another organization."
+            title="No companies found"
+            description="Search by company or owner details, or adjust your filters."
+            filteredTitle="No companies match your filters"
+            filteredDescription="Adjust the search, filters, or saved view to find another company."
             primaryText="Clear search and filters"
             primaryIcon="filter-circle-xmark"
             primaryAction=this.clearFilters

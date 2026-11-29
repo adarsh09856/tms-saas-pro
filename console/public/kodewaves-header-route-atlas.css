@@ -1,34 +1,8 @@
-/* Shared transport navigation follows a light header and Transport Diary active states. */
-body[class*='console-'] header.next-view-header {
-    background-color: #fff !important;
-    border-bottom-color: #e2e8f0 !important;
-    color: #0f172a !important;
-}
+/* Post-bundle interaction and stacking rules for the shared console shell. */
+body[class*='console-'] header.next-view-header,
+body[class*='console-'] header.next-view-header .next-view-header-left,
+body[class*='console-'] header.next-view-header .next-view-header-right { min-width: 0; }
 
-body[class*='console-'] header.next-view-header :is(a, button, [role='button'], .next-view-header-item) {
-    color: #0f172a !important;
-}
-
-body[class*='console-'] header.next-view-header .next-view-header-item:not(.active, .is-open) {
-    background-color: transparent !important;
-    border-color: transparent !important;
-}
-
-body[class*='console-'] header.next-view-header .next-view-header-item:hover,
-body[class*='console-'] header.next-view-header .next-view-header-item.active,
-body[class*='console-'] header.next-view-header .next-view-header-item.is-open {
-    background-color: #2458d3 !important;
-    border-color: #2458d3 !important;
-    color: #fff !important;
-}
-
-body[class*='console-'] header.next-view-header .next-view-header-item:focus-visible {
-    outline: 2px solid #f8fafc !important;
-    outline-offset: 2px;
-}
-
-/* Keep the icon centered and at the same size as its header hit area. The
-   upstream navbar stylesheet otherwise forces the image back to 32px. */
 body[class*='console-'] header.next-view-header a.kodewaves-console-brand {
     display: inline-flex;
     width: 40px;
@@ -37,6 +11,7 @@ body[class*='console-'] header.next-view-header a.kodewaves-console-brand {
     flex: 0 0 40px;
     align-items: center;
     justify-content: center;
+    margin-right: 0.5rem;
     padding: 0;
     line-height: 0;
 }
@@ -47,357 +22,78 @@ body[class*='console-'] header.next-view-header a.kodewaves-console-brand > img.
     min-width: 40px;
     height: 40px !important;
     flex: 0 0 40px;
+    border-radius: 0.7rem;
     object-fit: contain;
-    border-radius: 0.75rem;
 }
 
-/* stylelint-disable no-descending-specificity -- independent header and FleetOps selectors share SVG descendants only. */
-
-/* Keep navigation labels dark on the white header. */
-body[class*='console-'] header.next-view-header .next-view-header-item,
-body[class*='console-'] header.next-view-header .next-view-header-item > *,
-body[class*='console-'] header.next-view-header .next-view-header-item svg,
-body[class*='console-'] header.next-view-header .next-org-button-trigger,
-body[class*='console-'] header.next-view-header .next-org-button-trigger .text-gray-800,
-body[class*='console-'] header.next-view-header .next-user-button-trigger {
-    color: #0f172a !important;
+body[class*='console-'] header.next-view-header .next-view-header-item:not(.active, .is-open) { background: transparent !important; }
+body[class*='console-'] header.next-view-header .next-view-header-item:is(:hover, :focus-visible, .active, .is-open) {
+    border-color: var(--kodewaves-line) !important;
+    background: var(--kodewaves-primary-soft) !important;
+    color: var(--kodewaves-primary-deep) !important;
 }
 
-body[class*='console-'] header.next-view-header .next-org-button-trigger .org-badge {
-    border: 1px solid rgb(247 250 246 / 30%);
-    background-color: #2458d3 !important;
-    color: #fff !important;
-}
-
-/* Header dropdowns use a light floating surface, so keep their labels dark. */
-body[class*='console-'] .ember-basic-dropdown-content.console-header-dropdown-layer .next-dd-menu .next-dd-item {
-    color: #1e293b !important;
-}
-
-body[class*='console-'] .ember-basic-dropdown-content.console-header-dropdown-layer .next-dd-menu .next-dd-item:hover,
-body[class*='console-'] .ember-basic-dropdown-content.console-header-dropdown-layer .next-dd-menu .next-dd-item:focus-visible {
-    background-color: #2458d3 !important;
-    border-color: #2458d3 !important;
-    color: #fff !important;
-}
-
-/* The account menus and navigation customizer render through body-level portals. */
 body[class*='console-'] .ember-basic-dropdown-content.console-header-dropdown-layer {
-    /* Keep account/profile menus above drawers and chat, below modal dialogs. */
-    z-index: 1270 !important;
-    max-height: min(80vh, 40rem);
+    z-index: 1360 !important;
+    max-height: min(82dvh, 42rem);
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-body[class*='console-'] .snm-customizer-backdrop {
-    z-index: 10000 !important;
+body[class*='console-'] .ember-basic-dropdown-content.console-header-dropdown-layer .next-dd-menu .next-dd-item {
+    color: var(--kodewaves-ink) !important;
 }
 
-body[class*='console-'] .snm-customizer-panel {
-    z-index: 10001 !important;
+body[class*='console-'] .ember-basic-dropdown-content.console-header-dropdown-layer .next-dd-menu .next-dd-item:is(:hover, :focus-visible) {
+    border-color: var(--kodewaves-line) !important;
+    background: var(--kodewaves-primary-soft) !important;
+    color: var(--kodewaves-primary-deep) !important;
 }
 
-/* This stylesheet loads after the compiled engine CSS, so active states win in both themes. */
-body[class*='console-'] .next-map-container-view-switch > button.active,
-body[class*='console-'][data-theme='dark'] .next-map-container-view-switch > button.active {
-    background-color: var(--kodewaves-primary, #2458d3) !important;
-    border-color: var(--kodewaves-primary, #2458d3) !important;
-    color: #fff !important;
+body[class*='console-'] .snm-customizer-backdrop { z-index: 1600 !important; }
+body[class*='console-'] .snm-customizer-panel { z-index: 1601 !important; }
+body[class*='console-'] .next-content-overlay { z-index: 1400 !important; }
+body[class*='console-'] .chat-inbox-overlay { z-index: 1450 !important; }
+body[class*='console-'] .chat-compose-overlay { z-index: 1460 !important; }
+body[class*='console-'] .modal-backdrop { z-index: 1690 !important; }
+body[class*='console-'] .modal { z-index: 1700 !important; }
+
+body[class*='console-'] :is(.next-map-container-view-switch > button.active, .ui-tabs .nav-item.active, .ui-tabs .ui-tab.active, .nav-tabs .nav-link.active) {
+    border-color: var(--kodewaves-line) !important;
+    background: var(--kodewaves-primary-soft) !important;
+    color: var(--kodewaves-primary-deep) !important;
 }
 
-body[data-theme='dark'][class*='console-'] .next-map-container-view-switch > button.active {
-    color: #f8fafc !important;
-}
-
-body[class*='console-'] .next-map-container-view-switch > button:not(.active):hover,
-body[class*='console-'] .next-map-container-view-switch > button:not(.active):focus-visible {
-    background-color: var(--kodewaves-primary-soft, #edf3ff) !important;
-    color: var(--kodewaves-primary-deep, #1843a8) !important;
-}
-
-body[class*='console-'] .ui-tabs > ul .nav-item.active,
-body[class*='console-'] .ui-tabs > nav .nav-item.active,
-body[class*='console-'] .ui-tabs > ul .ui-tab.active,
-body[class*='console-'] .ui-tabs > nav .ui-tab.active,
-body[class*='console-'] .nav-tabs .nav-link.active {
-    background-color: var(--kodewaves-primary-soft, #edf3ff) !important;
-    border-color: var(--kodewaves-line, #e2e8f0) !important;
-    border-bottom-color: transparent !important;
-    color: var(--kodewaves-primary-deep, #1843a8) !important;
-}
-
-body[class*='console-'] .ui-tabs > ul .nav-item:not(.active):hover,
-body[class*='console-'] .ui-tabs > nav .nav-item:not(.active):hover,
-body[class*='console-'] .ui-tabs > ul .ui-tab:not(.active):hover,
-body[class*='console-'] .ui-tabs > nav .ui-tab:not(.active):hover,
-body[class*='console-'] .nav-tabs .nav-link:not(.active):hover {
-    color: var(--kodewaves-primary, #2458d3) !important;
-}
-
-body[data-theme='dark'][class*='console-'] .ui-tabs > ul .nav-item.active,
-body[data-theme='dark'][class*='console-'] .ui-tabs > nav .nav-item.active,
-body[data-theme='dark'][class*='console-'] .ui-tabs > ul .ui-tab.active,
-body[data-theme='dark'][class*='console-'] .ui-tabs > nav .ui-tab.active,
-body[data-theme='dark'][class*='console-'] .nav-tabs .nav-link.active {
-    background-color: var(--kodewaves-primary-soft, #20372b) !important;
-    border-color: var(--kodewaves-line, #334155) !important;
-    border-bottom-color: transparent !important;
-    color: var(--kodewaves-primary, #8fb6a1) !important;
-}
-
-/* Informational FleetOps surfaces use blue; status tones keep their meaning. */
-body[class*='console-'] .fleet-ops-control-hub-tone-blue {
-    background:
-        linear-gradient(135deg, color-mix(in srgb, var(--kodewaves-primary, #2458d3) 12%, transparent), color-mix(in srgb, var(--kodewaves-primary, #2458d3) 3%, transparent) 52%, #fff 100%),
-        #fff !important;
-    border-color: color-mix(in srgb, var(--kodewaves-primary, #2458d3) 28%, #fff) !important;
+body[class*='console-'] :is(.next-map-container-view-switch > button:not(.active):hover, .ui-tabs .nav-item:not(.active):hover, .ui-tabs .ui-tab:not(.active):hover, .nav-tabs .nav-link:not(.active):hover) {
+    color: var(--kodewaves-primary-deep) !important;
 }
 
 body[class*='console-'] .fleet-ops-control-hub-tone-blue .fleet-ops-control-hub-kpi-icon,
-body[class*='console-'] .fleet-ops-control-hub-tone-blue .fleet-ops-control-hub-link-icon,
-body[class*='console-'] .fleet-ops-control-hub-action.fleet-ops-control-hub-tone-blue svg,
-body[class*='console-'] .fleet-ops-control-hub-action.fleet-ops-control-hub-tone-info svg {
-    color: var(--kodewaves-primary, #2458d3) !important;
+body[class*='console-'] .fleet-ops-control-hub-tone-blue .fleet-ops-control-hub-link-icon { color: var(--kodewaves-primary-deep) !important; }
+
+body[class*='console-'] .fleet-ops-control-hub-tone-blue :is(.fleet-ops-control-hub-kpi-icon, .fleet-ops-control-hub-link-icon) {
+    background: var(--kodewaves-primary-soft) !important;
 }
 
-body[class*='console-'] .fleet-ops-control-hub-tone-blue .fleet-ops-control-hub-kpi-icon,
-body[class*='console-'] .fleet-ops-control-hub-tone-blue .fleet-ops-control-hub-link-icon {
-    background-color: var(--kodewaves-primary-soft, #edf3ff) !important;
+body[class*='console-'] :is(.btn.btn-primary, .fb-button-primary, .fleetbase-pagination .page-item.active, .fleetbase-pagination .direction-button.active, .fleetbase-pagination .page-item-arrow.active, .order-filter-chip.active, .filter-row.filter-is-active .filter-row-header) {
+    --route-atlas-primary: var(--kodewaves-primary);
+    --route-atlas-primary-hover: var(--kodewaves-primary-deep);
+    --route-atlas-primary-soft: var(--kodewaves-primary-soft);
 }
 
-body[data-theme='dark'][class*='console-'] .fleet-ops-control-hub-tone-blue {
-    background:
-        linear-gradient(
-            135deg,
-            color-mix(in srgb, var(--kodewaves-primary, #8fb6a1) 20%, transparent),
-            color-mix(in srgb, var(--kodewaves-primary, #8fb6a1) 6%, transparent) 52%,
-            #1f2937 100%
-        ),
-        #1f2937 !important;
-    border-color: color-mix(in srgb, var(--kodewaves-primary, #8fb6a1) 45%, transparent) !important;
-}
-/* stylelint-enable no-descending-specificity */
-
-/* Keep the desktop header contents from colliding as the viewport narrows. */
-body[class*='console-'] header.next-view-header,
-body[class*='console-'] header.next-view-header .next-view-header-left,
-body[class*='console-'] header.next-view-header .next-view-header-right {
-    min-width: 0;
-}
-
-@media (width <= 1100px) {
-    body[class*='console-'] header.next-view-header {
-        padding-right: 12px;
-        padding-left: 12px;
-    }
-
-    body[class*='console-'] header.next-view-header .next-view-header-left {
-        flex: 1 1 auto;
-        overflow: visible;
-    }
-
-    body[class*='console-'] header.next-view-header .next-view-header-right {
-        flex: 0 1 auto;
-    }
-
-    body[class*='console-'] header.next-view-header .next-catalog-menu-items {
-        min-width: 0;
-    }
-}
-
-/* Keep the full header useful on tablets: preserve icon actions and move labels
-   into SmartNavMenu's accessible overflow list instead of clipping the logo. */
-@media (width >= 768px) and (width <= 1100px) {
-    body[class*='console-'] header.next-view-header .snm-item {
-        width: 38px;
-        min-width: 38px;
-        margin-right: 4px;
-        padding-right: 0;
-        padding-left: 0;
-    }
-
-    body[class*='console-'] header.next-view-header .snm-item > span {
-        display: none;
-    }
-
-    body[class*='console-'] header.next-view-header .kodewaves-console-brand {
-        margin-right: 8px;
-    }
-}
-
-body[class*='console-'] .next-content-overlay {
-    z-index: 1200 !important;
-}
-
-body[class*='console-'] .modal {
-    z-index: 1300 !important;
-}
-
-body[class*='console-'] .chat-inbox-overlay {
-    z-index: 1250 !important;
-}
-
-body[class*='console-'] .chat-compose-overlay {
-    z-index: 1260 !important;
-}
-
-/* Route Atlas control tokens apply after dynamically loaded engine styles. */
-body[class*='console-'] {
-    --route-atlas-primary: #2458d3;
-    --route-atlas-primary-hover: #1843a8;
-    --route-atlas-primary-soft: #edf3ff;
-    --route-atlas-primary-border: #315641;
-    --route-atlas-focus: rgb(66 107 87 / 38%);
-}
-
-body[data-theme='dark'][class*='console-'] {
-    --route-atlas-primary: #8fb6a1;
-    --route-atlas-primary-hover: #c9dccd;
-    --route-atlas-primary-soft: #20372b;
-    --route-atlas-primary-border: #536b5b;
-    --route-atlas-focus: rgb(96 165 250 / 42%);
-}
-
-/* Shared primary actions, excluding status-specific success/warning/danger classes. */
-body[class*='console-'] .btn.btn-primary:not(.btn-success, .btn-warning, .btn-danger),
-body[class*='console-'] a.btn.btn-primary:not(.btn-success, .btn-warning, .btn-danger),
-body[class*='console-'] button.btn-primary:not(.btn-success, .btn-warning, .btn-danger),
-body[class*='console-'] .fb-button-primary,
-body[class*='console-'] .next-sidebar-navigator-primary-action,
-body[class*='console-'] .fleet-ops-control-hub-primary-action,
-body[class*='console-'] .next-sidebar-navigator-primary-action.fleet-ops-sidebar-primary-action {
-    background-color: var(--route-atlas-primary) !important;
-    border-color: var(--route-atlas-primary) !important;
-    color: #fff !important;
-}
-
-body[data-theme='dark'][class*='console-'] .btn.btn-primary:not(.btn-success, .btn-warning, .btn-danger),
-body[data-theme='dark'][class*='console-'] .fb-button-primary,
-body[data-theme='dark'][class*='console-'] .next-sidebar-navigator-primary-action,
-body[data-theme='dark'][class*='console-'] .fleet-ops-control-hub-primary-action,
-body[data-theme='dark'][class*='console-'] .next-sidebar-navigator-primary-action.fleet-ops-sidebar-primary-action {
-    color: #f8fafc !important;
-}
-
-body[class*='console-'] .btn.btn-primary:hover:not(:disabled, .btn-success, .btn-warning, .btn-danger),
-body[class*='console-'] .fb-button-primary:hover:not(:disabled),
-body[class*='console-'] .next-sidebar-navigator-primary-action:hover:not(:disabled),
-body[class*='console-'] .fleet-ops-control-hub-primary-action:hover,
-body[class*='console-'] .next-sidebar-navigator-primary-action.fleet-ops-sidebar-primary-action:hover {
-    background-color: var(--route-atlas-primary-hover) !important;
-    border-color: var(--route-atlas-primary-hover) !important;
-    color: #fff !important;
-}
-
-body[data-theme='dark'][class*='console-'] .btn.btn-primary:hover:not(:disabled, .btn-success, .btn-warning, .btn-danger),
-body[data-theme='dark'][class*='console-'] .fb-button-primary:hover:not(:disabled),
-body[data-theme='dark'][class*='console-'] .next-sidebar-navigator-primary-action:hover:not(:disabled),
-body[data-theme='dark'][class*='console-'] .fleet-ops-control-hub-primary-action:hover,
-body[data-theme='dark'][class*='console-'] .next-sidebar-navigator-primary-action.fleet-ops-sidebar-primary-action:hover {
-    color: #f8fafc !important;
-}
-
-/* Primary keyboard focus and form focus use the same visible blue ring. */
 body[class*='console-'] :is(button, a, input, select, textarea, [role='button']):focus-visible {
-    outline: 2px solid var(--route-atlas-primary) !important;
+    outline: 2px solid var(--kodewaves-primary) !important;
     outline-offset: 2px;
-    box-shadow: 0 0 0 3px var(--route-atlas-focus) !important;
 }
 
-body[class*='console-'] .form-input:focus,
-body[class*='console-'] .form-select:focus,
-body[class*='console-'] input:focus-visible,
-body[class*='console-'] textarea:focus-visible,
-body[class*='console-'] select:focus-visible {
-    border-color: var(--route-atlas-primary) !important;
-}
-
-/* Map drawing controls use blue only for actionable hover states. */
 body[class*='console-'] .next-map-container.next-map-container-layout-map .next-map-container-toolbar-container .toolbar-button.is-action:hover,
 body[class*='console-'] .next-map-container.next-map-container-layout-map .next-map-container-toolbar-container .toolbar-button.is-action:hover svg {
-    background-color: var(--route-atlas-primary) !important;
+    background: var(--kodewaves-primary) !important;
     color: #fff !important;
 }
 
-body[data-theme='dark'][class*='console-'] header.next-view-header {
-    background-color: #0f172a !important;
-    border-bottom-color: #334155 !important;
-    color: #f8fafc !important;
-}
-
-body[data-theme='dark'][class*='console-'] header.next-view-header :is(a, button, [role='button'], .next-view-header-item),
-body[data-theme='dark'][class*='console-'] header.next-view-header .next-org-button-trigger,
-body[data-theme='dark'][class*='console-'] header.next-view-header .next-user-button-trigger {
-    color: #f8fafc !important;
-}
-
-body[data-theme='dark'][class*='console-'] header.next-view-header .next-view-header-item:hover,
-body[data-theme='dark'][class*='console-'] header.next-view-header .next-view-header-item.active,
-body[data-theme='dark'][class*='console-'] header.next-view-header .next-view-header-item.is-open {
-    background-color: #2458d3 !important;
-    border-color: #2458d3 !important;
-    color: #fff !important;
-}
-
-/* The blue info panel and selected records are branded accents, not status colors. */
-body[class*='console-'] .ui-input-info-block:not(.success, .warning, .danger, .error, .magic) {
-    background-color: var(--route-atlas-primary-soft) !important;
-    border-color: var(--route-atlas-primary-border) !important;
-    color: var(--kodewaves-ink, #0f172a) !important;
-}
-
-body[class*='console-'] .ui-input-info-block.info:not(.success, .warning, .danger, .error, .magic),
-body[class*='console-'] .ui-input-info-block.base:not(.success, .warning, .danger, .error, .magic) {
-    background-color: var(--route-atlas-primary-soft) !important;
-    border-color: var(--route-atlas-primary-border) !important;
-    color: var(--kodewaves-ink, #0f172a) !important;
-}
-
-body[class*='console-'] .ui-input-info-block:not(.success, .warning, .danger, .error, .magic) p {
-    color: var(--kodewaves-ink, #0f172a) !important;
-}
-
-body[class*='console-'] .ui-input-info-block.info:not(.success, .warning, .danger, .error, .magic) p,
-body[class*='console-'] .ui-input-info-block.base:not(.success, .warning, .danger, .error, .magic) p {
-    color: var(--kodewaves-ink, #0f172a) !important;
-}
-
-body[class*='console-'] .fleetbase-pagination .direction-button:focus,
-body[class*='console-'] .fleetbase-pagination .page-item:focus,
-body[class*='console-'] .fleetbase-pagination .page-item-arrow:focus {
-    border-color: var(--route-atlas-primary) !important;
-    outline: 2px solid var(--route-atlas-primary) !important;
-    outline-offset: 2px;
-}
-
-body[class*='console-'] .fleetbase-pagination .page-item.active,
-body[class*='console-'] .fleetbase-pagination .direction-button.active,
-body[class*='console-'] .fleetbase-pagination .page-item-arrow.active {
-    background-color: var(--route-atlas-primary-soft) !important;
-    border-color: var(--route-atlas-primary) !important;
-    color: var(--kodewaves-primary-deep, #1843a8) !important;
-}
-
-body[data-theme='dark'][class*='console-'] .fleetbase-pagination .page-item.active,
-body[data-theme='dark'][class*='console-'] .fleetbase-pagination .direction-button.active,
-body[data-theme='dark'][class*='console-'] .fleetbase-pagination .page-item-arrow.active {
-    color: var(--route-atlas-primary) !important;
-}
-
-body[class*='console-'] .order-filter-chip.active,
-body[class*='console-'] .filter-row.filter-is-active .filter-row-header {
-    background-color: var(--route-atlas-primary-soft) !important;
-    border-color: var(--route-atlas-primary) !important;
-    color: var(--kodewaves-primary-deep, #1843a8) !important;
-}
-
-body[data-theme='dark'][class*='console-'] .order-filter-chip.active,
-body[data-theme='dark'][class*='console-'] .filter-row.filter-is-active .filter-row-header {
-    color: var(--route-atlas-primary) !important;
-}
-
-body[class*='console-'] .next-content-overlay-panel.orders-panel .order-listings-row.selected {
-    background-color: var(--route-atlas-primary-soft) !important;
-    color: var(--kodewaves-ink, #0f172a) !important;
+@media (max-width: 1100px) {
+    body[class*='console-'] header.next-view-header { padding-inline: 0.75rem; }
+    body[class*='console-'] header.next-view-header .next-view-header-left,
+    body[class*='console-'] header.next-view-header .next-view-header-right { flex: 0 1 auto; }
 }

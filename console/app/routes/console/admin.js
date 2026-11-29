@@ -8,8 +8,8 @@ export default class ConsoleAdminRoute extends Route {
 
     beforeModel() {
         if (!this.currentUser.isAdmin) {
-            return this.router.transitionTo('console').then(() => {
-                this.notifications.error('You do not have authorization to access admin!');
+            return this.router.transitionTo('console.home').then(() => {
+                this.notifications.error('Platform administration requires administrator access.');
             });
         }
     }

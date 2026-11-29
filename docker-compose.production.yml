@@ -3,9 +3,9 @@ x-runtime-environment: &runtime-environment
   APP_ENV: production
   APP_KEY: ${APP_KEY:?APP_KEY must be set in deployment .env}
   APP_DEBUG: "false"
-  APP_URL: https://tms.touratbhutan.info
-  CONSOLE_HOST: https://tms.touratbhutan.info
-  SESSION_DOMAIN: tms.touratbhutan.info
+  APP_URL: https://tms.kodewaves.in
+  CONSOLE_HOST: https://tms.kodewaves.in
+  SESSION_DOMAIN: tms.kodewaves.in
   SESSION_SECURE_COOKIE: "true"
   DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in deployment .env}
   DB_CONNECTION: mysql
@@ -18,7 +18,7 @@ x-runtime-environment: &runtime-environment
   MAIL_MAILER: log
   BILLING_ENFORCEMENT_ENABLED: "false"
   OSRM_HOST: https://router.project-osrm.org
-  SOCKETCLUSTER_ORIGIN: https://tms.touratbhutan.info
+  SOCKETCLUSTER_ORIGIN: https://tms.kodewaves.in
 services:
   database:
     ports: !override []
@@ -31,7 +31,7 @@ services:
   socket:
     ports: !override ["127.0.0.1:38080:8000"]
     environment:
-      SOCKETCLUSTER_OPTIONS: '{"origins":"https://tms.touratbhutan.info:*,wss://tms.touratbhutan.info:*"}'
+      SOCKETCLUSTER_OPTIONS: '{"origins":"https://tms.kodewaves.in:*,wss://tms.kodewaves.in:*"}'
       SOCKETCLUSTER_AUTH_MODE: log
   scheduler:
     entrypoint: []
@@ -59,16 +59,16 @@ services:
       args:
         ENVIRONMENT: production
     environment:
-      API_HOST: https://tms.touratbhutan.info
+      API_HOST: https://tms.kodewaves.in
       API_NAMESPACE: int/v1
       DISABLE_FLEETBASE_ATTRIBUTION: "true"
-      SOCKETCLUSTER_HOST: tms.touratbhutan.info
+      SOCKETCLUSTER_HOST: tms.kodewaves.in
       SOCKETCLUSTER_PATH: /socketcluster/
       SOCKETCLUSTER_SECURE: "true"
       SOCKETCLUSTER_PORT: "443"
     ports: !override ["127.0.0.1:14200:4200"]
     volumes: !override
-      - ./releases/ui-20261127-diary/console-stage:/usr/share/nginx/html:ro
+      - ./releases/ui-e492977/console-stage:/usr/share/nginx/html:ro
   application:
     image: kodewaves/transport-erp-api:api-scope-candidate-20261107-v3
     build:

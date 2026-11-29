@@ -1,14 +1,14 @@
 /* stylelint-disable no-descending-specificity -- Theme and interaction states intentionally override upstream console selectors. */
 :root {
-    --kodewaves-primary: #2458d3;
-    --kodewaves-primary-deep: #1843a8;
-    --kodewaves-primary-soft: #edf3ff;
-    --kodewaves-warm: #2458d3;
-    --kodewaves-warm-soft: #e4edff;
-    --kodewaves-paper: #f8fafc;
-    --kodewaves-ink: #0f172a;
-    --kodewaves-muted: #64748b;
-    --kodewaves-line: #e2e8f0;
+    --kodewaves-primary: #41638f;
+    --kodewaves-primary-deep: #304d74;
+    --kodewaves-primary-soft: #edf2f7;
+    --kodewaves-warm: #47745f;
+    --kodewaves-warm-soft: #eaf2ed;
+    --kodewaves-paper: #f4f6f7;
+    --kodewaves-ink: #1b2533;
+    --kodewaves-muted: #617083;
+    --kodewaves-line: #dbe2e8;
     --brand-primary-color: var(--kodewaves-primary);
 }
 
@@ -39,6 +39,28 @@
     width: 100%;
     max-width: 64rem;
     margin-inline: auto;
+    min-width: 0;
+}
+
+.tms-membership-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tms-membership-row > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tms-membership-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .tms-settings-content .next-content-panel {
@@ -99,7 +121,7 @@ body[data-theme='light'] {
     width: 0.42rem;
     height: 0.42rem;
     border-radius: 50%;
-    background: var(--kodewaves-primary, #2458d3);
+    background: var(--kodewaves-primary, #536f93);
     animation: kodewaves-route-dot 1.15s ease-in-out infinite;
 }
 
@@ -194,7 +216,7 @@ body[data-theme='light'] {
     justify-content: center;
     padding: 0.65rem 1rem;
     border-radius: 0.625rem;
-    background: var(--kodewaves-primary, #2458d3);
+    background: var(--kodewaves-primary, #536f93);
     color: #fff;
     font-weight: 650;
     text-decoration: none;
@@ -205,7 +227,7 @@ body[data-theme='light'] {
 }
 
 .kodewaves-route-error-card a:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--kodewaves-primary, #2458d3) 32%, transparent);
+    outline: 3px solid color-mix(in srgb, var(--kodewaves-primary, #536f93) 32%, transparent);
     outline-offset: 3px;
 }
 
@@ -403,7 +425,7 @@ html:has(.auth-shell) body {
 
 .auth-login-field input:focus {
     border-color: var(--kodewaves-primary);
-    box-shadow: 0 0 0 3px rgb(66 107 87 / 14%);
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 14%);
     outline: none;
 }
 
@@ -863,7 +885,7 @@ body[data-theme] .tms-workspace-overview {
     padding: clamp(1.25rem, 2.5vw, 2rem);
     border: 1px solid #dbe4f0;
     border-radius: 1rem;
-    background: linear-gradient(112deg, #f8fafc 0%, #fff 56%, #edf3ff 100%);
+    background: #fff;
     color: var(--kodewaves-ink);
 }
 
@@ -931,7 +953,7 @@ body[data-theme] .tms-platform-task {
 body[data-theme] .tms-workflow-step:hover,
 body[data-theme] .tms-platform-task:hover {
     transform: translateY(-1px);
-    border-color: #b7d3bf;
+    border-color: #93c5fd;
     box-shadow: 0 8px 22px rgb(15 23 42 / 8%);
 }
 body[data-theme] .tms-workflow-step > span:nth-child(2),
@@ -955,7 +977,7 @@ body[data-theme] .tms-platform-task-icon {
 }
 body[data-theme] .tms-workflow-step > svg:last-child,
 body[data-theme] .tms-platform-task > svg:last-child { margin-left: auto; flex: 0 0 auto; color: #64748b; font-size: 0.75rem; }
-body[data-theme] .tms-platform-task-primary { border-color: #c9dccd; background: #edf3ff; }
+body[data-theme] .tms-platform-task-primary { border-color: #bfdbfe; background: #edf3ff; }
 body[data-theme] .tms-company-admin-shell { background: var(--kodewaves-paper); color: var(--kodewaves-ink); }
 body[data-theme] .tms-company-admin-header {
     border-bottom: 1px solid var(--kodewaves-line);
@@ -1006,15 +1028,15 @@ body[data-theme] .tms-plan-form textarea { max-width: 100%; }
 body[data-theme='dark'] .tms-plan-management .content-panel,
 body[data-theme='dark'] .tms-plan-management .bordered-classic { border-color: #334155; background: #0f172a; }
 body[data-theme='dark'] .tms-plan-management .content-panel-header,
-body[data-theme='dark'] .tms-plan-management .panel-heading { border-color: #334155; background: #20372b; color: #f8fafc; }
-body[data-theme='dark'] .tms-plan-guidance { background: #20372b; color: #dce9dd; }
-body[data-theme='dark'] .tms-workspace-overview { border-color: #334155; background: linear-gradient(112deg, #20372b, #0f172a 65%, #1e3a8a); color: #f8fafc; }
-body[data-theme='dark'] .tms-workspace-primary { background: #8fb6a1; color: #f8fafc; }
+body[data-theme='dark'] .tms-plan-management .panel-heading { border-color: #334155; background: #172b4d; color: #f8fafc; }
+body[data-theme='dark'] .tms-plan-guidance { background: #172b4d; color: #dbeafe; }
+body[data-theme='dark'] .tms-workspace-overview { border-color: #334155; background: #172b4d; color: #f8fafc; }
+body[data-theme='dark'] .tms-workspace-primary { background: var(--kodewaves-primary); color: #f8fafc; }
 body[data-theme='dark'] .tms-workflow-step,
 body[data-theme='dark'] .tms-platform-task { border-color: #334155; background: #0f172a; color: #f8fafc; }
-body[data-theme='dark'] .tms-platform-task-primary { background: #20372b; }
+body[data-theme='dark'] .tms-platform-task-primary { background: #172b4d; }
 body[data-theme='dark'] .tms-workflow-number,
-body[data-theme='dark'] .tms-platform-task-icon { background: #1e3a8a; color: #c9dccd; }
+body[data-theme='dark'] .tms-platform-task-icon { background: #1e3a8a; color: #bfdbfe; }
 body[data-theme='dark'] .tms-company-admin-shell { background: #0f172a; color: #f8fafc; }
 body[data-theme='dark'] .tms-company-admin-header,
 body[data-theme='dark'] .tms-company-detail-card { border-color: #334155; background: #0f172a; }
@@ -1028,24 +1050,24 @@ body[data-theme] .tms-admin-schedule-view { display: grid; gap: 1rem; padding: 1
 body[data-theme] .tms-admin-schedule-view .next-table-wrapper { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 body[data-theme] .tms-admin-schedule-view table { min-width: 48rem; width: 100%; }
 body[data-theme] .tms-admin-data-panel { overflow: hidden; border: 1px solid var(--kodewaves-line); border-radius: 0.875rem; background: #fff; box-shadow: 0 3px 14px rgb(15 23 42 / 5%); }
-body[data-theme] .tms-admin-data-panel-intro { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--kodewaves-line); background: linear-gradient(105deg, #f8fafc, #fff); }
+body[data-theme] .tms-admin-data-panel-intro { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--kodewaves-line); background: #f8fafc; }
 body[data-theme] .tms-admin-data-panel-intro h2 { margin: 0; color: var(--kodewaves-ink); font-size: 0.98rem; font-weight: 730; letter-spacing: -0.015em; }
 body[data-theme] .tms-admin-data-panel-intro p { margin: 0.3rem 0 0; color: var(--kodewaves-muted); font-size: 0.8rem; line-height: 1.5; }
 body[data-theme] .tms-admin-page .table-wrapper { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 body[data-theme] .tms-admin-page .bordered-classic,
 body[data-theme] .tms-admin-page .content-panel { border-color: var(--kodewaves-line); border-radius: 0.875rem; }
-body[data-theme] .tms-walkthrough-intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.35rem; border: 1px solid #dbe4f0; border-radius: 0.875rem; background: linear-gradient(110deg, #f8fafc, #fff 70%); }
+body[data-theme] .tms-walkthrough-intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.35rem; border: 1px solid #dbe4f0; border-radius: 0.875rem; background: #fff; }
 body[data-theme] .tms-walkthrough-intro h2 { margin: 0; color: var(--kodewaves-ink); font-size: 1.1rem; font-weight: 740; }
 body[data-theme] .tms-walkthrough-intro p:not(.tms-workspace-eyebrow) { max-width: 42rem; margin: 0.35rem 0 0; color: var(--kodewaves-muted); font-size: 0.82rem; line-height: 1.5; }
 body[data-theme] .tms-walkthrough-total { display: grid; min-width: 7rem; place-items: center; padding: 0.7rem; border: 1px solid var(--kodewaves-line); border-radius: 0.75rem; background: #fff; }
 body[data-theme] .tms-walkthrough-total strong { color: var(--kodewaves-primary-deep); font-size: 1.35rem; line-height: 1.15; }
 body[data-theme] .tms-walkthrough-total span { margin-top: 0.25rem; color: var(--kodewaves-muted); font-size: 0.67rem; }
 body[data-theme='dark'] .tms-admin-data-panel { border-color: #334155; background: #0f172a; }
-body[data-theme='dark'] .tms-admin-data-panel-intro { border-color: #334155; background: linear-gradient(105deg, #20372b, #0f172a); }
+body[data-theme='dark'] .tms-admin-data-panel-intro { border-color: #334155; background: #172b4d; }
 body[data-theme='dark'] .tms-admin-data-panel-intro h2 { color: #f8fafc; }
 body[data-theme='dark'] .tms-company-subpage-heading h2 { color: #f8fafc; }
 body[data-theme='dark'] .tms-company-settings .tms-admin-danger-panel { border-color: #684b45; }
-body[data-theme='dark'] .tms-walkthrough-intro { border-color: #334155; background: linear-gradient(110deg, #20372b, #0f172a 70%); }
+body[data-theme='dark'] .tms-walkthrough-intro { border-color: #334155; background: #172b4d; }
 body[data-theme='dark'] .tms-walkthrough-intro h2,
 body[data-theme='dark'] .tms-walkthrough-total strong { color: #f8fafc; }
 body[data-theme='dark'] .tms-walkthrough-total { border-color: #334155; background: #0f172a; }
@@ -1080,13 +1102,13 @@ body[data-theme='dark'] .tms-overview-intro {
 
 body[data-theme='dark'] .tms-overview-action {
     background: #1e293b;
-    color: #dce9dd;
+    color: #dbeafe;
 }
 
 body[data-theme='dark'] .tms-overview-action-primary,
 body[data-theme='dark'] .tms-overview-action-primary:hover {
-    border-color: #8fb6a1;
-    background: #8fb6a1;
+    border-color: var(--kodewaves-primary);
+    background: var(--kodewaves-primary);
     color: #f8fafc;
 }
 
@@ -1106,15 +1128,15 @@ body[data-theme='dark'] .tms-overview-action-primary:hover {
 }
 
 body[data-theme='dark'] {
-    --kodewaves-primary: #8fb6a1;
-    --kodewaves-primary-deep: #c9dccd;
-    --kodewaves-primary-soft: #20372b;
-    --kodewaves-warm: #8fb6a1;
-    --kodewaves-warm-soft: #1e3a8a;
-    --kodewaves-paper: #0f172a;
+    --kodewaves-primary: #9bb7df;
+    --kodewaves-primary-deep: #c4d5ee;
+    --kodewaves-primary-soft: #253449;
+    --kodewaves-warm: #8bb9a0;
+    --kodewaves-warm-soft: #22352d;
+    --kodewaves-paper: #151d26;
     --kodewaves-ink: #f8fafc;
     --kodewaves-muted: #cbd5e1;
-    --kodewaves-line: #334155;
+    --kodewaves-line: #374553;
     --brand-primary-color: var(--kodewaves-primary);
 }
 
@@ -1154,7 +1176,7 @@ body[data-theme='dark'] .next-sidebar-navigator-primary-action:hover:not(:disabl
 body[data-theme='dark'] .next-sidebar-navigator-item.is-active,
 body[data-theme='dark'] .next-sidebar-navigator-item.is-parent-active {
     background-color: var(--kodewaves-primary-soft) !important;
-    color: #dce9dd !important;
+    color: #dbeafe !important;
 }
 
 body[data-theme='dark'] .next-sidebar-navigator-item.is-active svg,
@@ -1434,7 +1456,7 @@ body[data-theme] header.next-view-header .next-view-header-item.is-open {
 }
 
 body[data-theme] header.next-view-header .next-view-header-item:focus-visible {
-    outline: 2px solid #2458d3 !important;
+    outline: 2px solid var(--kodewaves-primary) !important;
     outline-offset: 2px;
 }
 
@@ -1450,7 +1472,7 @@ body[data-theme] header.next-view-header .next-user-button-trigger {
 
 body[data-theme] header.next-view-header .next-org-button-trigger .org-badge {
     border: 1px solid rgb(247 250 246 / 30%);
-    background-color: #2458d3 !important;
+    background-color: var(--kodewaves-primary) !important;
     color: #fff !important;
 }
 
@@ -1462,8 +1484,7 @@ body[data-theme] header.next-view-header .next-org-button-trigger .org-badge {
 
 /* Keep Fleet-Ops control-hub information accents inside the Kodewaves palette. */
 .fleet-ops-control-hub-tone-blue {
-    background:
-        linear-gradient(135deg, color-mix(in srgb, var(--kodewaves-primary) 12%, transparent), color-mix(in srgb, var(--kodewaves-primary) 3%, transparent) 52%, #fff 100%), #fff !important;
+    background: #f4f8ff !important;
     border-color: color-mix(in srgb, var(--kodewaves-primary) 28%, #fff) !important;
 }
 
@@ -1487,8 +1508,7 @@ body[data-theme] header.next-view-header .next-org-button-trigger .org-badge {
 }
 
 body[data-theme='dark'] .fleet-ops-control-hub-tone-blue {
-    background:
-        linear-gradient(135deg, color-mix(in srgb, var(--kodewaves-primary) 20%, transparent), color-mix(in srgb, var(--kodewaves-primary) 6%, transparent) 52%, #1f2937 100%), #1f2937 !important;
+    background: #172b4d !important;
     border-color: color-mix(in srgb, var(--kodewaves-primary) 45%, transparent) !important;
 }
 
@@ -1537,7 +1557,7 @@ body[data-theme] header.next-view-header {
     max-width: 100%;
     box-sizing: border-box;
     background-color: var(--kodewaves-primary-deep) !important;
-    border-bottom-color: #1843a8 !important;
+    border-bottom-color: #1e40af !important;
     color: #f8fafc !important;
 }
 
@@ -2109,178 +2129,4 @@ body[data-theme] .next-map-container-view-switch > button:focus-visible {
     }
 }
 
-/* Shared workspace depth. Keep tabular content and nested rows flat. */
-body[data-theme] {
-    --td-clay-raised: 4px 6px 16px rgb(42 66 112 / 12%), inset 1px 2px 4px #fff, inset -2px -3px 6px rgb(121 152 213 / 13%);
-    --td-clay-inset: inset 2px 3px 6px rgb(46 78 136 / 14%), inset -1px -2px 4px #fff;
-}
-body[data-theme='dark'] {
-    --td-clay-raised: 4px 6px 16px rgb(0 0 0 / 28%), inset 1px 2px 3px rgb(178 202 255 / 12%), inset -2px -3px 5px rgb(0 0 0 / 22%);
-    --td-clay-inset: inset 2px 3px 6px rgb(0 0 0 / 30%), inset -1px -2px 3px rgb(178 202 255 / 8%);
-}
-body[data-theme] :is(.console-dashboard-widget, .admin-dashboard-widget, .fleet-ops-control-hub-kpi, .fleet-ops-control-hub-card, .next-content-card, .modal .modal-content) {
-    border-radius: 1rem;
-    box-shadow: var(--td-clay-raised);
-}
-body[data-theme='light'] :is(.console-dashboard-widget, .admin-dashboard-widget, .fleet-ops-control-hub-kpi) {
-    background: #f5f8ff;
-}
-body[data-theme] .next-view-container > nav.next-sidebar a.next-nav-item:is(.active, [aria-current='page']) {
-    border-radius: 0.75rem;
-    box-shadow: var(--td-clay-inset);
-}
-body[data-theme] :is(.next-sidebar-navigator-primary-action, .btn-primary) {
-    border-radius: 0.75rem;
-    box-shadow: 0 3px 7px rgb(24 59 128 / 22%), inset 0 2px 3px rgb(255 255 255 / 24%), inset 0 -2px 4px rgb(17 37 77 / 26%);
-}
-body[data-theme] :is(.btn-primary, .next-sidebar-navigator-primary-action, a.next-nav-item):focus-visible {
-    outline: 2px solid var(--kodewaves-primary);
-    outline-offset: 2px;
-}
-
-body[data-theme] .console-navigation-search .next-sidebar-navigator-viewport,
-.console-sidebar-rail {
-    display: none;
-}
-
-.console-navigation-directory {
-    display: grid;
-    gap: 0.25rem;
-    padding-block: 0.5rem;
-}
-
-.console-navigation-directory :is(.next-nav-item, summary) {
-    min-height: 2.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding-inline: 0.625rem;
-    overflow-wrap: anywhere;
-}
-
-.console-navigation-directory summary {
-    cursor: pointer;
-    font-weight: 650;
-}
-
-.console-navigation-directory summary::after {
-    content: '';
-    width: 0.45rem;
-    height: 0.45rem;
-    margin-inline-start: auto;
-    flex: none;
-    border: solid currentColor;
-    border-width: 0 1px 1px 0;
-    transform: rotate(-45deg);
-}
-
-.console-navigation-directory details[open] > summary::after {
-    transform: rotate(45deg);
-}
-
-body[data-theme] .console-navigation-directory .console-navigation-group a.next-nav-item {
-    padding-inline-start: 1.75rem;
-}
-
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-    body[data-theme] nav.console-workspace-sidebar.sidebar-hidden:has(.console-sidebar-rail button:enabled) {
-        transform: none;
-        margin-right: 0;
-        pointer-events: auto;
-        transition: none;
-    }
-
-    body[data-theme] nav.console-workspace-sidebar.sidebar-hidden:has(.console-sidebar-rail button:enabled):not(:hover, :focus-within) {
-        width: 3rem !important;
-    }
-
-    .console-workspace-sidebar.sidebar-hidden .console-sidebar-rail {
-        display: block;
-    }
-
-    .console-sidebar-rail button {
-        width: 2rem;
-        min-height: 2.5rem;
-        border-radius: 0.625rem;
-        color: inherit;
-    }
-
-    .console-workspace-sidebar.sidebar-hidden:not(:hover, :focus-within) :is(
-        .console-primary-navigation > :not(.console-sidebar-rail),
-        #sidebar-menu-items > :not(:has(.console-sidebar-rail)),
-        .next-sidebar-footer,
-        .gutter
-    ) {
-        visibility: hidden;
-    }
-}
-
-/* Use the same surface depth in operational, settings and administration screens. */
-body[data-theme] :is(
-    .tms-company-detail-card,
-    .tms-admin-data-panel,
-    .tms-admin-page .content-panel,
-    .tms-plan-management .content-panel,
-    .fleet-ops-control-hub-panel,
-    .next-content-overlay-panel,
-    .ember-basic-dropdown-content
-) {
-    border-radius: 1rem;
-    box-shadow: var(--td-clay-raised);
-}
-
-body[data-theme] :is(.console-navigation-directory summary, .console-navigation-directory a.next-nav-item):focus-visible {
-    outline: 2px solid var(--kodewaves-primary);
-    outline-offset: -2px;
-}
-
-body[data-theme] .console-navigation-section-label {
-    padding: 0.75rem 0.625rem 0.25rem 1.75rem;
-    color: var(--kodewaves-muted);
-    font-size: 0.72rem;
-    font-weight: 650;
-}
-
-/* Rounded controls and small color accents carry the application reference across modules. */
-body[data-theme] :is(.btn-primary, .tms-workspace-primary, .next-sidebar-navigator-primary-action) {
-    border-radius: 999px;
-}
-
-body[data-theme] .console-navigation-directory a.next-nav-item.active {
-    background: var(--kodewaves-primary-soft);
-    color: var(--kodewaves-primary);
-    border-radius: 999px;
-}
-
-body[data-theme] .console-navigation-directory summary {
-    border-radius: 999px;
-}
-
-body[data-theme='light'] .console-navigation-directory summary:hover {
-    background: #edf3ff;
-}
-
-body[data-theme] .tms-workspace-heading {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-body[data-theme] :is(.tms-workspace-overview, .tms-workflow-step, .tms-platform-task) {
-    box-shadow: var(--td-clay-raised);
-}
-
-body[data-theme='light'] .tms-workspace-overview {
-    background: #eef3ff;
-}
-
-body[data-theme='light'] .admin-dashboard-widget:nth-child(3n + 2) {
-    background: #eef8f5;
-}
-
-body[data-theme='light'] .admin-dashboard-widget:nth-child(3n + 3) {
-    background: #f4effc;
-}
+/* Shared panel and navigation styling is maintained in transport-diary-ui.css and workspace-navigation.css. */

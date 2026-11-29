@@ -38,10 +38,23 @@ const integrity = ['sha256','sha512'].map(name=>`${name}-${crypto.createHash(nam
 fs.writeFileSync(newFile, content);
 html = html.replace(script[0], `<script src="${newSrc}" integrity="${integrity}"></script>`);
 html = html.replace('initial-scale=1, maximum-scale=1','initial-scale=1').replace('<title>Kodewaves Transport ERP</title>','<title>Transport Diary</title>').replace('<title>Kodewaves TMS</title>','<title>Transport Diary</title>').replace('content="#0b1220"','content="#294b3a"').replace('color="#16b8a6"','color="#426b57"');
-const themeName = `kodewaves-theme-${releaseId}.css`;
-fs.copyFileSync('console/app/styles/kodewaves-theme.css', path.join(dist,themeName));
-html = html.replace(/<link[^>]*id="kodewaves-theme-link"[^>]*>/g,'');
-html = html.replace('</head>', `<link id="kodewaves-theme-link" rel="stylesheet" href="/${themeName}"></head>`);
+const releaseStyles = [
+    ['kodewaves-theme', 'console/app/styles/kodewaves-theme.css'],
+    ['transport-diary-ui', 'console/app/styles/transport-diary-ui.css'],
+    ['workspace-navigation', 'console/app/styles/workspace-navigation.css'],
+    ['kodewaves-header-route-atlas', 'console/public/kodewaves-header-route-atlas.css'],
+    ['kodewaves-auth-layout', 'console/public/kodewaves-auth-layout.css'],
+].map(([name, source]) => {
+    const file = `${name}-${releaseId}.css`;
+    fs.copyFileSync(source, path.join(dist, file));
+    return { name, file };
+});
+html = html.replace(/<link[^>]*id="kodewaves-theme-link"[^>]*>/g, '');
+html = html.replace(/<link[^>]*data-transport-diary-release-style="[^"]*"[^>]*>/g, '');
+const styleLinks = releaseStyles
+    .map(({ name, file }) => `<link data-transport-diary-release-style="${name}" rel="stylesheet" href="/${file}">`)
+    .join('');
+html = html.replace('</head>', `${styleLinks}</head>`);
 fs.writeFileSync(indexFile,html);
 const runtimeConfig = { API_HOST:host.origin, API_NAMESPACE:'int/v1', SOCKETCLUSTER_HOST:host.hostname, SOCKETCLUSTER_PATH:'/socketcluster/', SOCKETCLUSTER_SECURE:true, SOCKETCLUSTER_PORT:443 };
 fs.writeFileSync(path.join(dist,'fleetbase.config.json'),JSON.stringify(runtimeConfig,null,2));
@@ -71,6 +84,6 @@ for (const [, uri] of html.matchAll(/(?:src|href)="(\/[^\"]+)"/g)) {
     assert(fs.existsSync(file) && fs.statSync(file).isFile(), `Missing Console entry asset: ${uri}`);
 }
 
-const report = { release:releaseId, preparedAt:new Date().toISOString(), script:newSrc, scriptSha256:crypto.createHash('sha256').update(content).digest('hex'), theme:themeName, extensions };
+const report = { release:releaseId, preparedAt:new Date().toISOString(), script:newSrc, scriptSha256:crypto.createHash('sha256').update(content).digest('hex'), styles:releaseStyles, extensions };
 fs.writeFileSync(path.join(dist,'release.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify({release:report.release,script:report.script,theme:report.theme}));

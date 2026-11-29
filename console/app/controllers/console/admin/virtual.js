@@ -8,7 +8,7 @@ import { tracked } from '@glimmer/tracking';
  * A `wrapperClass` without that flag is added to the default column.
  */
 export default class ConsoleAdminVirtualController extends Controller {
-    static DEFAULT_WRAPPER_CLASS = 'max-w-3xl my-10 mx-auto';
+    static DEFAULT_WRAPPER_CLASS = 'tms-admin-config-content';
     static FULL_BLEED_WRAPPER_CLASS = 'flex flex-col flex-1 min-h-0 min-w-0';
 
     @tracked view;
@@ -23,7 +23,7 @@ export default class ConsoleAdminVirtualController extends Controller {
     }
 
     get containerClass() {
-        return 'container mx-auto h-screen';
+        return 'tms-admin-config-page';
     }
 
     get wrapperClass() {

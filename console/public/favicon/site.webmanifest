@@ -1,10 +1,11 @@
 {
     "name": "Transport Diary",
     "short_name": "Transport Diary",
-    "theme_color": "#294b3a",
+    "theme_color": "#f4f6f7",
     "background_color": "#f8fafc",
     "icons": [
-        { "src": "/images/transport-diary-icon.svg?v=20261127-diary", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+        { "src": "/images/transport-diary-icon.svg?v=20261129-td3", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
     ],
     "display": "standalone"
 }
+

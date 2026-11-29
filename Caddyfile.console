@@ -13,6 +13,16 @@ http://:8000 {
 
 http://:4200 {
 	root * /fleetbase/console/dist
+	@home path /
+	rewrite @home /transport-diary-site/index.html
+	@services path /services
+	rewrite @services /transport-diary-site/services.html
+	@about path /about
+	rewrite @about /transport-diary-site/about.html
+	@contact path /contact
+	rewrite @contact /transport-diary-site/contact.html
+	@legal path /legal
+	redir @legal /auth 302
 	try_files {path} /
 	encode zstd gzip
 	file_server

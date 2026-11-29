@@ -1,21 +1,37 @@
 <div class="tms-plan-management space-y-5">
-    <ContentPanel @title="Published plans" @open={{true}} @wrapperClass="bordered-classic tms-plan-catalog">
-        <p class="tms-plan-guidance text-sm text-gray-600 mb-4">Plan edits publish a new version. Existing subscriptions keep their saved entitlement snapshot. Use a Stripe Price ID for paid plans; zero-price plans activate directly.</p>
-        <div class="table-wrapper table-fluid tms-plan-table"><table class="table table-striped table-hover"><thead><tr><th>Plan</th><th>Price</th><th>Version</th><th>Included access</th><th>Status</th><th></th></tr></thead><tbody>
+    <div class="tms-plan-guidance rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        Plan changes publish a new version. Existing subscriptions keep their saved entitlement snapshot. New plan prices use INR; existing amounts and currencies remain unchanged. Add a Stripe Price ID for paid plans, or leave it blank for a zero-price plan.
+    </div>
+
+    <ContentPanel @title="Plan catalog" @open={{true}} @wrapperClass="bordered-classic tms-plan-catalog">
+        <div class="table-wrapper table-fluid tms-plan-table">
+            <table class="table table-striped table-hover" aria-label="Published service plans">
+                <thead>
+                    <tr>
+                        <th scope="col">Plan</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Version</th>
+                        <th scope="col">Included access</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
             {{#each this.plans as |plan|}}
-                <tr>
-                    <td><strong>{{plan.name}}</strong><div class="text-xs text-gray-500">{{plan.slug}}</div></td>
+                <tr data-test-plan-row={{plan.slug}}>
+                    <td><strong class="text-slate-900 dark:text-slate-100">{{plan.name}}</strong><div class="mt-1 break-all font-mono text-xs text-slate-500 dark:text-slate-400">{{plan.slug}}</div></td>
                     <td>
                         {{#if plan.requiresInrSetup}}
-                            <span>INR setup required</span>
-                            <div class="text-xs text-gray-500" data-test-legacy-plan-note>Existing currency and amounts are preserved. Create a new INR plan to replace it.</div>
+                            <span class="font-medium">INR setup required</span>
+                            <div class="mt-1 max-w-xs text-xs leading-5 text-slate-500 dark:text-slate-400" data-test-legacy-plan-note>Existing currency and amounts are preserved. Create a new INR plan to replace it.</div>
                         {{else}}
-                            {{plan.displayAmount}} / {{plan.interval}}
+                            <span class="whitespace-nowrap font-medium tabular-nums">{{plan.displayAmount}}</span>
+                            <div class="mt-1 text-xs capitalize text-slate-500 dark:text-slate-400">{{plan.interval}}</div>
                         {{/if}}
                     </td>
-                    <td>{{plan.version}}</td>
-                    <td class="text-xs">{{plan.entitlementSummary}}</td>
-                    <td>{{if plan.is_active "Published" "Archived"}}</td>
+                    <td class="tabular-nums">{{plan.version}}</td>
+                    <td class="max-w-sm break-words text-xs leading-5">{{n-a plan.entitlementSummary}}</td>
+                    <td><Badge @status={{if plan.is_active "success" "default"}} @hideStatusDot={{true}}>{{if plan.is_active "Published" "Archived"}}</Badge></td>
                     <td>
                         <Button
                             @type="default"
@@ -29,24 +45,28 @@
                         />
                     </td>
                 </tr>
-            {{else}}<tr><td colspan="6" class="text-center text-gray-500">No SaaS plans yet.</td></tr>{{/each}}
-        </tbody></table></div>
+            {{else}}
+                <tr><td colspan="6" class="py-8 text-center text-sm text-slate-500 dark:text-slate-400">No service plans yet.</td></tr>
+            {{/each}}
+                </tbody>
+            </table>
+        </div>
     </ContentPanel>
 
-    <ContentPanel @title={{if this.form.id "Publish plan version" "Create plan"}} @open={{true}} @wrapperClass="bordered-classic tms-plan-editor">
+    <ContentPanel @title={{if this.form.id "Publish plan version" "Create a plan"}} @open={{true}} @wrapperClass="bordered-classic tms-plan-editor">
         <form class="tms-plan-form space-y-3" {{on "submit" this.save}}>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <InputGroup @name="Plan name"><Input @value={{this.form.name}} {{on "input" (fn this.update "name")}} required /></InputGroup>
                 <InputGroup @name="Unique slug"><Input @value={{this.form.slug}} {{on "input" (fn this.update "slug")}} required /></InputGroup>
                 <InputGroup @name="Price (major currency units)"><Input @type="number" min="0" step="0.01" @value={{this.form.amount}} {{on "input" (fn this.update "amount")}} required /></InputGroup>
-                <InputGroup @name="Currency"><Input @value="INR" readonly aria-label="Indian Rupee" /></InputGroup>
+                <InputGroup @name="Currency (INR)"><Input @value="INR" readonly aria-label="Indian Rupee" /></InputGroup>
                 <InputGroup @name="Billing interval"><select class="form-select form-input" value={{this.form.interval}} {{on "change" (fn this.update "interval")}}><option value="month">Monthly</option><option value="year">Yearly</option></select></InputGroup>
                 <InputGroup @name="Trial days"><Input @type="number" min="0" max="365" step="1" @value={{this.form.trial_days}} {{on "input" (fn this.update "trial_days")}} /></InputGroup>
                 <InputGroup @name="Stripe Price ID"><Input @value={{this.form.stripe_price_id}} placeholder="price_… (blank for free plan)" {{on "input" (fn this.update "stripe_price_id")}} /></InputGroup>
             </div>
             <InputGroup @name="Description"><Textarea @value={{this.form.description}} rows="2" {{on "input" (fn this.update "description")}} /></InputGroup>
             <InputGroup @name="Entitlements JSON" @helpText="Resource limits and module switches are saved with the subscription. Keys: seats, drivers, storage_bytes, api_requests, modules."><Textarea @value={{this.form.entitlements}} rows="8" class="font-mono text-xs" {{on "input" (fn this.update "entitlements")}} /></InputGroup>
-            <label class="flex items-center gap-2 text-sm"><Input @type="checkbox" @checked={{this.form.is_active}} {{on "change" (fn this.update "is_active")}} /> Publish for new subscriptions</label>
+            <label class="flex items-center gap-2 text-sm"><Input @type="checkbox" @checked={{this.form.is_active}} {{on "change" (fn this.update "is_active")}} /> Publish this plan for new subscriptions</label>
             <div class="flex justify-end gap-2"><Button @type="default" @text="Reset" @onClick={{this.reset}} /><Button @type="primary" @icon="save" @text={{if this.form.id "Publish version" "Create plan"}} @buttonType="submit" /></div>
         </form>
     </ContentPanel>

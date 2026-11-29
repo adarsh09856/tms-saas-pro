@@ -9,14 +9,14 @@ module('Integration | Component | logo-icon', function (hooks) {
     test('it replaces a saved legacy Kodewaves mark with the Transport Diary product mark', async function (assert) {
         await render(hbs`<LogoIcon @brand={{hash icon_url="/images/kodewaves-icon.svg?v=20261108-forest"}} />`);
 
-        assert.dom('img').hasAttribute('src', '/images/transport-diary-icon.svg?v=20261125-mark4');
+        assert.dom('img').hasAttribute('src', '/images/transport-diary-icon.svg?v=20261129-td3');
         assert.dom('img').hasAttribute('alt', 'Transport Diary');
     });
 
     test('it refreshes a saved stale Transport Diary asset version', async function (assert) {
         await render(hbs`<LogoIcon @brand={{hash icon_url="/images/transport-diary-icon.svg?v=20261124-brand"}} />`);
 
-        assert.dom('img').hasAttribute('src', '/images/transport-diary-icon.svg?v=20261125-mark4');
+        assert.dom('img').hasAttribute('src', '/images/transport-diary-icon.svg?v=20261129-td3');
         assert.dom('img').hasAttribute('alt', 'Transport Diary');
     });
 
@@ -27,3 +27,4 @@ module('Integration | Component | logo-icon', function (hooks) {
         assert.dom('img').hasAttribute('alt', 'Company logo');
     });
 });
+

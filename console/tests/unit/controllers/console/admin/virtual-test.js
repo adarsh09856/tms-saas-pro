@@ -10,8 +10,8 @@ module('Unit | Controller | console/admin/virtual', function (hooks) {
 
         assert.false(controller.isFullBleed);
         assert.strictEqual(controller.bodyClass, 'overflow-y-scroll h-full');
-        assert.strictEqual(controller.containerClass, 'container mx-auto h-screen');
-        assert.strictEqual(controller.wrapperClass, 'max-w-3xl my-10 mx-auto');
+        assert.strictEqual(controller.containerClass, 'tms-admin-config-page');
+        assert.strictEqual(controller.wrapperClass, 'tms-admin-config-content');
     });
 
     test('a wrapperClass alone is added to the default column', function (assert) {
@@ -19,7 +19,7 @@ module('Unit | Controller | console/admin/virtual', function (hooks) {
         controller.model = { wrapperClass: 'pb-12' };
 
         assert.false(controller.isFullBleed);
-        assert.strictEqual(controller.wrapperClass, 'max-w-3xl my-10 mx-auto pb-12');
+        assert.strictEqual(controller.wrapperClass, 'tms-admin-config-content pb-12');
     });
 
     test('overwriteWrapperClass makes the item fill the page without page scrolling', function (assert) {

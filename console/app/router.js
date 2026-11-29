@@ -110,24 +110,24 @@ Router.map(function () {
             });
         });
 
-        this.mount('@fleetbase/dev-engine', {
-            as: 'developers',
-            path: 'developers'
-        });
-
         this.mount('@fleetbase/ai-engine', {
             as: 'ai',
             path: 'ai'
         });
 
-        this.mount('@fleetbase/iam-engine', {
-            as: 'iam',
-            path: 'iam'
+        this.mount('@fleetbase/dev-engine', {
+            as: 'developers',
+            path: 'developers'
         });
 
         this.mount('@fleetbase/fleetops-engine', {
             as: 'fleet-ops',
             path: 'fleet-ops'
+        });
+
+        this.mount('@fleetbase/iam-engine', {
+            as: 'iam',
+            path: 'iam'
         });
 
         this.mount('@fleetbase/ledger-engine', {

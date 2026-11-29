@@ -1,0 +1,15 @@
+{{#if (eq @placement "sidebar")}}
+    <div class="console-sidebar-attribution">
+        <span><strong>Transport Diary</strong><small>Built by Kodewaves</small></span>
+        <a href="/source-code/tms-source.tar.gz">Source code</a>
+    </div>
+{{else}}
+    <footer class="auth-shell-footer">
+        <div class="auth-shell-footer-inner">
+            <span class="auth-developer-attribution">© {{format-date-fns (now) "yyyy"}} Transport Diary · Built by Kodewaves</span>
+            <a class="auth-license-link" href="/source-code/tms-source.tar.gz" aria-label="Download corresponding source code">Source code</a>
+            <a class="auth-license-link" href="/public-assets/AGPL-3.0-or-later.txt" aria-label="Read the AGPL license">License</a>
+        </div>
+    </footer>
+{{/if}}
+
