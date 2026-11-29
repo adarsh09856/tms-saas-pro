@@ -135,14 +135,14 @@ Router.map(function () {
             path: 'ledger'
         });
 
-        this.mount('@fleetbase/pallet-engine', {
-            as: 'pallet',
-            path: 'pallet'
-        });
-
         this.mount('@fleetbase/registry-bridge-engine', {
             as: 'extensions',
             path: 'extensions'
+        });
+
+        this.mount('@fleetbase/pallet-engine', {
+            as: 'pallet',
+            path: 'pallet'
         });
 
         this.mount('@fleetbase/valhalla-engine', {

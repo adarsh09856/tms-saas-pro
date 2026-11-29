@@ -1,0 +1,67 @@
+/* Keep the order composer aligned with the signed-in shell at every viewport. */
+@media (width >= 768px) {
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel > .next-content-overlay-panel-container {
+        width: min(32rem, calc(100vw - 17rem)) !important;
+        max-width: 100%;
+    }
+}
+
+@media (width <= 767px) {
+    body.console-fleet-ops-operations-orders-index-new {
+        overflow-x: hidden;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new header.next-view-header {
+        position: relative;
+        z-index: 1501;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel {
+        inset: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel > .next-content-overlay-panel-container {
+        inset: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel > .next-content-overlay-panel-container > .next-content-overlay-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-header {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.5rem 0.6rem;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-header .next-view-header-left {
+        min-width: 0;
+        flex: 1 1 10rem;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-header .next-view-header-right {
+        min-width: 0;
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-title {
+        min-width: 0;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    body.console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-body {
+        min-width: 0;
+        overflow: hidden auto;
+    }
+}

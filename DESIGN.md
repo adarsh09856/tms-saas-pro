@@ -1,51 +1,45 @@
-# Transport Diary design system
+# Transport Diary signed-in design system
 
 ## Direction
 
-Build a clean white operations workspace. Use the Claymorphism reference for subtle raised surfaces and quiet inset highlights; use the NShine screenshots and walkthroughs for clear page hierarchy, operational grouping, and readable density. Keep surfaces white, text charcoal, and borders light gray. Use muted cocoa only for primary actions and selected navigation; do not use blue, green, pink, or amber as decorative accents. The result belongs to Transport Diary and must not copy NShine's name, logo, claims, prices, or media.
+Redesign the authenticated Transport Diary workspace from the supplied NShine transport-app walkthrough. Follow its light ERP surfaces, compact data density, persistent sidebar, task-oriented page hierarchy, and orange/peach interaction cues. The NShine walkthrough is the UI reference; Claymorphism is not part of this design.
 
-Use white and soft neutral gray surfaces with restrained cocoa accents. Reserve status colors for real status and validation states. Avoid decorative gradients, glass effects, oversized hero cards, repeated shortcut grids, and nested cards that compete with working data.
+Keep the product's own identity, labels, data, routes, and permission model. Do not copy NShine assets, brand, claims, prices, or customer data. This design scope is the post-sign-in console: dashboard, operational modules, finance, warehouse, tracking, administration, settings, forms, and details. Public-site work is separate.
 
-Transport Diary is the client-facing brand. Kodewaves appears only as software author/developer attribution where applicable. The public site explains the service, features, and INR plans. Private company operations stay in tenant workspaces; platform-owner controls stay in Platform Admin. No customer portal or customer sign-in.
+## Color and surfaces
 
-## Palette
+| Token | Value | Use |
+| --- | --- | --- |
+| App canvas | #F5F6F5 | Main workspace background |
+| Panel | #FFFFFF | Sidebar, forms, tables, menus, and detail views |
+| Primary action | #B65B32 | Create, save, and other primary actions |
+| Primary hover | #934526 | Hover/pressed action |
+| Active navigation | #FFF1E8 | Selected sidebar row |
+| Active ink | #8E4325 | Selected row text and icon |
+| Text | #252522 | Main content |
+| Muted text | #66645F | Supporting text and labels |
+| Divider | #E3E3DF | Table rules and panel boundaries |
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| Primary ink/accent | `#544A41` | `#D0B18F` | Active links, selected controls, focus |
-| Deep accent | `#3A342E` | `#E6C9A7` | Text on light accent surfaces |
-| Accent surface | `#F1EFED` | `#3B3028` | Quiet selection and icon surfaces |
-| Clay | `#8D6C4F` | `#CF936C` | Small emphasis and active-route marker |
-| Page paper | `#FFFFFF` | `#1C1A17` | Workspace and public-site background |
-| Raised surface | `#FFFFFF` | `#27241F` | Forms, records, menus, and panels |
-| Rule | `#E4E5E6` | `#45413A` | Tables and separators |
-| Body ink | `#242424` | `#F2ECE4` | Primary text |
-| Secondary ink | `#616161` | `#BBB1A5` | Supporting text |
+Keep status colors semantic for success, warning, failure, and validation. Existing blue links/toggles may remain where their function uses them; blue is not the brand color or primary button fill. Use no dark console theme, decorative gradients, glass, oversized soft cards, inset clay effects, or ornamental shadows.
 
-Primary actions use a dark cocoa fill with white text. Dashboard metrics use neutral white cards; semantic status labels retain their meaning. Preserve accessible contrast and keyboard focus.
+## Signed-in shell and navigation
 
-## Type and layout
+- Keep one persistent white sidebar and one slim top header across authenticated panels.
+- Start the sidebar with Dashboard, followed by always-visible section headings and direct page links. Use one level only; do not nest accordions or hide pages behind section toggles.
+- Keep role filtering authoritative: inaccessible pages must not become links. Show a restricted module only as a locked label where useful.
+- Remove the sidebar “Workspace” label, sidebar booking button, and sidebar collapse control. Search belongs in the center of the top bar; put permission-gated Create booking there in place of the locale selector.
+- Place the Transport Diary wordmark beside its mark in the header. Keep organization, notifications, messages, and profile controls in the header.
+- On narrow screens, retain the menu button and drawer. Keep all pages available through the same one-level sections.
 
-- Use the platform's system sans-serif stack for a familiar, readable operations UI.
-- Keep company scope and primary actions visible in the top shell; place every product module in one persistent sidebar.
-- Show modules as peer rows at the sidebar root. A module expands to its direct pages only. Do not put section accordions inside modules or duplicate module navigation in page content.
-- Keep dashboard hierarchy focused on current work, real activity, and next actions. Avoid duplicate cards that only repeat sidebar destinations.
-- Tables, maps, forms, and detail panels stay flat enough for scanning; use raised depth selectively for menus and distinct working surfaces.
-- At narrow widths, use the existing drawer, reflow filters and actions, preserve identifiers/status/next action, and horizontally scroll tables that cannot become readable rows.
-- Keep headers, dropdowns, drawers, dialogs, messages, and navigation customization above the workspace and usable with keyboard, mouse, and touch.
+## Panel patterns
 
-## Components and behavior
+- Use a clear page title, relevant primary action, then the page's filters and table/form. Keep a record's key state and permitted next action close to its details.
+- Use compact, readable ERP tables with persistent identifiers, status, filters, pagination, and row actions. Use tabs for related records such as maintenance history and documents.
+- Use white panels with thin neutral borders and only a shallow shadow where separation needs it. Avoid repeated shortcut-card grids and nested card stacks.
+- Every panel must have named loading, empty, error, validation, and access-denied states. Never use invented sample records as live data.
+- Keep actions aligned with existing abilities and backend authorization. Hide or disable controls the current role cannot use; a visible menu entry never grants access.
+- Preserve keyboard focus, readable contrast, reduced motion, and table overflow behavior at phone widths.
 
-- Use the same warm clay system across the public site, sign-in, company console, finance, warehouse, AI, settings, and Platform Admin while retaining role-specific tasks.
-- Tables keep sortable headers and clear labels. Empty, delayed, failed, loading, and disabled states remain visible and named.
-- Existing route and API ability checks remain the access boundary. Sidebar visibility must never grant access.
-- Destructive actions retain confirmation. Status colors remain semantic rather than becoming brand colors.
-- Startup and in-app loading use the Transport Diary route mark and respect reduced-motion preferences.
-- Retain required copyright, license, and corresponding-source access without promoting upstream products or exposing internal operator data on marketing pages.
+## Product and attribution
 
-## Product constraints
-
-- Keep existing Admin, vendor, driver-tool, finance, and warehouse workflows and feature gates. The native driver app remains deferred for this release sequence.
-- Do not add customer sign-in, a customer portal, Storefront, or commerce.
-- New financial records use INR; historical values preserve their stored currency and amount.
-- Route illustrations and dashboard figures must be backed by real data or clearly marked as sample data.
+Transport Diary is the client-facing product name. Keep Kodewaves in required software-author/copyright attribution, not as the workspace brand. Preserve third-party notices, upstream identifiers needed by the code, and required corresponding-source access.

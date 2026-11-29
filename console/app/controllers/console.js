@@ -17,24 +17,56 @@ const workspaceModuleTitles = {
     ai: 'AI & Automation',
 };
 
-const defaultWorkspaceModuleOrder = [
-    'fleet-ops',
-    'fleet-ops-bookings',
-    'fleet-ops-fleet',
-    'fleet-ops-maintenance',
-    'fleet-ops-tracking',
-    'fleet-ops-reports',
-    'fleet-ops-settings',
-    'fleet-ops-tools',
-    'ledger',
-    'pallet',
-    'iam',
-    'developers',
-    'ai',
-    'registry-bridge',
-    'workspace-settings',
-    'platform-administration',
+const defaultWorkspaceModuleOrder = ['fleet-ops', 'ledger', 'pallet', 'iam', 'developers', 'registry-bridge', 'ai', 'workspace-settings', 'platform-administration'];
+
+const workspaceNavigationGroups = [
+    { id: 'bookings', title: 'Bookings & Dispatch', icon: 'route' },
+    { id: 'people', title: 'People', icon: 'users' },
+    { id: 'fleet', title: 'Fleet', icon: 'truck' },
+    { id: 'maintenance', title: 'Maintenance', icon: 'wrench' },
+    { id: 'tracking', title: 'Tracking & Devices', icon: 'satellite-dish' },
+    { id: 'finance', title: 'Finance', icon: 'file-invoice-dollar' },
+    { id: 'warehouse', title: 'Warehouse & Stock', icon: 'warehouse' },
+    { id: 'reports', title: 'Reports', icon: 'chart-column' },
+    { id: 'access', title: 'Team & Access', icon: 'user-shield' },
+    { id: 'ai', title: 'AI & Automation', icon: 'wand-magic-sparkles' },
+    { id: 'integrations', title: 'Integrations & API', icon: 'plug' },
+    { id: 'extensions', title: 'Extensions', icon: 'puzzle-piece' },
+    { id: 'settings', title: 'Settings', icon: 'gear' },
+    { id: 'platform-administration', title: 'Platform administration', icon: 'shield-halved' },
 ];
+
+function workspaceSectionForNavigationItem(moduleId, item) {
+    const route = item.route ?? '';
+    const label = `${item.label ?? item.title ?? ''}`.toLocaleLowerCase();
+
+    if (moduleId === 'platform-administration') return 'platform-administration';
+    if (moduleId === 'workspace-settings' || route.startsWith('console.account') || route.startsWith('console.settings')) return 'settings';
+    if (moduleId === 'pallet') return 'warehouse';
+    if (moduleId === 'ledger') return route.includes('.reports.') ? 'reports' : 'finance';
+    if (moduleId === 'iam') return 'access';
+    if (moduleId === 'ai' || route.startsWith('console.ai.')) return 'ai';
+    if (moduleId === 'registry-bridge' || route.startsWith('console.extensions.')) return 'extensions';
+    if (moduleId === 'developers' || route.startsWith('console.developers.')) return 'integrations';
+    if (route.includes('.settings.') || route.startsWith('console.settings') || route.startsWith('console.account')) return 'settings';
+    if (route.includes('.maintenance.') || route.includes('.management.issues')) return 'maintenance';
+    if (route.includes('.connectivity.') || label === 'radar' || label.includes('telematics')) return 'tracking';
+    if (route.includes('.analytics.') || label.includes('report') || label.includes('analytics')) return 'reports';
+    if (route.includes('.operations.')) return 'bookings';
+
+    if (route.includes('.management.')) {
+        if (/driver|customer|contact|vendor|supplier|employee/.test(label)) return 'people';
+        if (label.includes('fuel report')) return 'reports';
+        if (label.includes('fuel transaction')) return 'finance';
+        if (label.includes('issue')) return 'maintenance';
+        return 'fleet';
+    }
+
+    if (/invoice|payment|wallet|transaction|accounting|ledger|bank|cash|expense/.test(label)) return 'finance';
+    if (/warehouse|inventory|stock|product|purchase order|sales order|cycle count|pick list|transfer|reservation/.test(label)) return 'warehouse';
+    if (/user|group|role|policy|access/.test(label)) return 'access';
+    return 'bookings';
+}
 
 const installedWorkspaceModules = [
     { id: 'fleet-ops', extension: '@fleetbase/fleetops-engine', title: 'Bookings & Dispatch', icon: 'route' },
@@ -164,41 +196,6 @@ const workspaceModuleLinks = {
         ['Registry credentials', 'console.extensions.developers.credentials', 'Developer tools', 'key'],
     ],
     ai: [['AI assistant', 'console.ai.home', 'Assistant', 'wand-magic-sparkles']],
-};
-
-const fleetOpsWorkspaceGroups = [
-    { id: 'fleet-ops-bookings', title: 'Bookings & Dispatch', icon: 'route' },
-    { id: 'fleet-ops-fleet', title: 'Fleet & People', icon: 'truck-fast' },
-    { id: 'fleet-ops-maintenance', title: 'Maintenance', icon: 'wrench' },
-    { id: 'fleet-ops-tracking', title: 'Tracking & Devices', icon: 'satellite-dish' },
-    { id: 'fleet-ops-reports', title: 'Reports', icon: 'chart-line' },
-    { id: 'fleet-ops-settings', title: 'Operations Settings', icon: 'sliders' },
-    { id: 'fleet-ops-tools', title: 'Operations Tools', icon: 'toolbox' },
-];
-
-const fleetOpsWorkspaceGroupForChild = (child) => {
-    const route = child.route ?? '';
-
-    if (route === 'console.fleet-ops.management.index' || route.includes('.operations.') || child.section === 'Operations') {
-        return 'fleet-ops-bookings';
-    }
-    if (route.includes('.maintenance.') || child.section === 'Maintenance') {
-        return 'fleet-ops-maintenance';
-    }
-    if (route.includes('.connectivity.') || child.section === 'Connectivity') {
-        return 'fleet-ops-tracking';
-    }
-    if (route.includes('.analytics.') || child.section === 'Analytics') {
-        return 'fleet-ops-reports';
-    }
-    if (route.includes('.settings.') || child.section === 'Settings') {
-        return 'fleet-ops-settings';
-    }
-    if (route.includes('.management.') || child.section === 'Resources') {
-        return 'fleet-ops-fleet';
-    }
-
-    return 'fleet-ops-tools';
 };
 
 const fleetOpsRoutePermissions = {
@@ -386,8 +383,6 @@ export default class ConsoleController extends Controller {
     @tracked userMenuItems = [];
     @tracked organizationMenuItems = [];
     @tracked workspaceNavigationQuery = '';
-    @tracked expandedWorkspaceModuleId = null;
-    @tracked workspaceModuleExpansionWasChanged = false;
     workspaceNavigationShortcutHandler = null;
     workspaceNavigationShortcutWindow = null;
 
@@ -407,24 +402,12 @@ export default class ConsoleController extends Controller {
         this.sidebar.toggle();
     }
 
-    @action expandWorkspaceNavigation() {
-        this.sidebar.show();
-    }
-
     @action updateWorkspaceNavigationQuery(event) {
         this.workspaceNavigationQuery = event.target.value;
     }
 
     @action clearWorkspaceNavigationQuery() {
         this.workspaceNavigationQuery = '';
-        this.workspaceModuleExpansionWasChanged = false;
-        this.expandedWorkspaceModuleId = null;
-    }
-
-    @action toggleWorkspaceModule(moduleId) {
-        const currentlyExpanded = this.workspaceDirectory.find((item) => item.id === moduleId)?.isExpanded ?? false;
-        this.workspaceModuleExpansionWasChanged = true;
-        this.expandedWorkspaceModuleId = currentlyExpanded ? null : moduleId;
     }
 
     @action setupWorkspaceNavigationSearch(input) {
@@ -436,7 +419,6 @@ export default class ConsoleController extends Controller {
         this.workspaceNavigationShortcutHandler = (event) => {
             if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === 'k') {
                 event.preventDefault();
-                this.sidebar.show();
                 input.focus();
                 input.select();
             } else if (event.key === 'Escape' && input.ownerDocument.activeElement === input && this.workspaceNavigationQuery) {
@@ -462,8 +444,6 @@ export default class ConsoleController extends Controller {
     }
 
     @action closeMobileWorkspaceNavigation(event) {
-        this.workspaceModuleExpansionWasChanged = false;
-        this.expandedWorkspaceModuleId = null;
         if (globalThis.window?.matchMedia?.('(max-width: 767px)')?.matches && event.target.closest('a[href], [data-workspace-nav-action]')) {
             this.sidebar.hide();
         }
@@ -789,114 +769,74 @@ export default class ConsoleController extends Controller {
             return rankDifference || (left.priority ?? 0) - (right.priority ?? 0);
         });
 
-        return directory.flatMap((module) => {
-            if (module.id !== 'fleet-ops' || module.isRestricted) {
-                return [module];
-            }
-
-            const childrenByGroup = new Map(fleetOpsWorkspaceGroups.map((group) => [group.id, []]));
-            for (const child of module.children ?? []) {
-                const groupId = fleetOpsWorkspaceGroupForChild(child);
-                childrenByGroup.get(groupId).push(child);
-            }
-
-            const groups = fleetOpsWorkspaceGroups.flatMap((group) => {
-                const children = childrenByGroup.get(group.id);
-                if (!children.length) {
-                    return [];
-                }
-
-                return [{
-                    ...module,
-                    id: group.id,
-                    title: group.title,
-                    label: group.title,
-                    icon: group.icon,
-                    route: undefined,
-                    children,
-                    isRestricted: false,
-                    isUnavailable: false,
-                    restrictionReason: undefined,
-                }];
-            });
-
-            return groups.length ? groups : [module];
-        });
+        return directory;
     }
 
     get workspaceDirectory() {
         const query = this.workspaceNavigationQuery.trim().toLocaleLowerCase();
-        const currentRouteName = this.router.currentRouteName ?? '';
-        const isRouteActive = (route) => Boolean(route && (currentRouteName === route || currentRouteName.startsWith(`${route}.`)));
+        const sections = new Map(workspaceNavigationGroups.map((section) => [section.id, { ...section, children: [], searchTerms: new Set() }]));
 
-        // Keep every module at the sidebar's first level. Each opens one flat list
-        // of pages; do not reintroduce the engine's nested section accordions.
-        return this.mainNavigationItems
-            .map((module) => {
-                const moduleTitle = module.label ?? module.title;
-                const moduleText = `${moduleTitle ?? ''}`.toLocaleLowerCase();
-                const children = module.children ?? [];
-                const moduleMatches = !query || moduleText.includes(query);
+        for (const module of this.mainNavigationItems) {
+            const moduleTitle = module.label ?? module.title ?? '';
+            const pages = module.children?.length ? module.children : [module];
 
-                const isKnownModule = defaultWorkspaceModuleOrder.includes(module.id);
-                if (module.isRestricted || (!children.length && isKnownModule)) {
-                    const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
-                    return !query || moduleMatches || label.includes(query)
-                        ? {
-                              ...module,
-                              children: [],
-                              isRestricted: true,
-                              restrictionReason: module.restrictionReason ?? 'No pages are available for this module in your workspace',
-                              isModuleGroup: false,
-                          }
-                        : null;
+            for (const page of pages) {
+                const sectionId = workspaceSectionForNavigationItem(module.id, page);
+                const section = sections.get(sectionId) ?? sections.get('bookings');
+                if (moduleTitle) section.searchTerms.add(moduleTitle.toLocaleLowerCase());
+
+                if (module.isRestricted || page.isRestricted) {
+                    section.children.push({
+                        ...page,
+                        id: page.id ?? module.id,
+                        label: page.label ?? page.title ?? moduleTitle,
+                        title: page.title ?? page.label ?? moduleTitle,
+                        isRestricted: true,
+                        route: undefined,
+                        onClick: undefined,
+                        restrictionReason: page.restrictionReason ?? module.restrictionReason,
+                    });
+                    continue;
                 }
 
-                if (!children.length) {
-                    const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
-                    return !query || moduleMatches || label.includes(query) ? { ...module, isModuleGroup: false } : null;
-                }
+                if (!page.route && !page.onClick) continue;
 
-                const visibleChildren = children.filter((child) => {
-                    if (moduleMatches) {
-                        return true;
-                    }
-                    return `${child.label ?? ''} ${child.title ?? ''} ${(child.keywords ?? []).join(' ')}`.toLocaleLowerCase().includes(query);
+                section.children.push({
+                    ...page,
+                    label: page.label ?? page.title ?? moduleTitle,
+                    title: page.title ?? page.label ?? moduleTitle,
+                    moduleTitle,
+                });
+            }
+        }
+
+        return workspaceNavigationGroups
+            .map((definition) => {
+                const section = sections.get(definition.id);
+                const sectionTerms = `${section.title} ${[...section.searchTerms].join(' ')}`.toLocaleLowerCase();
+                const sectionMatches = !query || sectionTerms.includes(query);
+                const children = section.children.filter((child) => {
+                    if (sectionMatches) return true;
+                    return `${child.label ?? ''} ${child.title ?? ''} ${child.moduleTitle ?? ''} ${(child.keywords ?? []).join(' ')}`.toLocaleLowerCase().includes(query);
                 });
 
-                if (!moduleMatches && !visibleChildren.length) {
-                    return null;
-                }
-
-                const moduleHasActiveRoute = children.some((child) => isRouteActive(child.route));
-                const isExpanded = this.workspaceModuleExpansionWasChanged ? this.expandedWorkspaceModuleId === module.id : !query && moduleHasActiveRoute;
                 return {
-                    ...module,
-                    children: visibleChildren,
-                    panelId: `workspace-module-pages-${module.id}`,
-                    isModuleGroup: true,
-                    isActive: moduleHasActiveRoute,
-                    isExpanded,
-                    isCollapsed: !isExpanded,
+                    id: section.id,
+                    title: section.title,
+                    label: section.title,
+                    icon: section.icon,
+                    children,
                 };
             })
-            .filter(Boolean);
+            .filter((section) => section.children.length > 0);
     }
 
     get showDashboardNavigationItem() {
         return !this.workspaceNavigationQuery.trim() || 'dashboard'.includes(this.workspaceNavigationQuery.trim().toLocaleLowerCase());
     }
 
-    get showPlatformAdministrationNavigationItem() {
-        return this.currentUser.isAdmin && (!this.workspaceNavigationQuery.trim() || 'platform administration'.includes(this.workspaceNavigationQuery.trim().toLocaleLowerCase()));
-    }
-
-    get showSettingsNavigationItem() {
-        return !this.workspaceNavigationQuery.trim() || 'settings'.includes(this.workspaceNavigationQuery.trim().toLocaleLowerCase());
-    }
-
     get hasWorkspaceNavigationResults() {
-        return this.showDashboardNavigationItem || this.showPlatformAdministrationNavigationItem || this.showSettingsNavigationItem || this.workspaceDirectory.length > 0;
+        return this.showDashboardNavigationItem || this.workspaceDirectory.length > 0;
     }
 
     get registeredFleetOpsWorkspaceLinks() {

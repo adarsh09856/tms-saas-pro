@@ -12,46 +12,46 @@ assert(/^[a-zA-Z0-9-]+$/.test(releaseId));
 const dist = path.resolve(distArg);
 const indexFile = path.join(dist, 'index.html');
 let html = fs.readFileSync(indexFile, 'utf8');
-const script = html.match(/<script\s+src="([^"]*assets\/@fleetbase\/console-[^"]+\.js)"[^>]*><\/script>/);
-assert(script, 'Expected one fingerprinted console application script');
+const script = html.match(/<script\s+src="([^"]*assets\/@fleetbase\/console(?:-[^"/]+)?\.js)"[^>]*><\/script>/);
+assert(script, 'Expected one console application script');
 const oldSrc = script[1];
 const oldFile = path.resolve(dist, `.${oldSrc}`);
 assert(oldFile.startsWith(dist + path.sep));
 let js = fs.readFileSync(oldFile, 'utf8');
-const marker = 'define("@fleetbase/console/config/environment",';
-const start = js.lastIndexOf(marker);
+const markers = ['define("@fleetbase/console/config/environment",', "define('@fleetbase/console/config/environment',"];
+const start = Math.max(...markers.map((marker) => js.lastIndexOf(marker)));
 assert(start >= 0, 'Embedded build configuration was not found');
 let configTail = js.slice(start);
-assert(configTail.includes('disableRuntimeConfig:!0') || configTail.includes('disableRuntimeConfig:!1'));
-configTail = configTail.replace('disableRuntimeConfig:!0', 'disableRuntimeConfig:!1');
-const socket = configTail.match(/socket:\{[^}]+\}/);
-assert(socket && socket[0].includes('secure:!0'), 'Release requires secure WebSocket defaults');
-const updatedSocket = socket[0].replace(/port:(?:"38000"|38000|"443"|443)/, 'port:443');
-assert(updatedSocket.includes('port:443'));
+assert(/["']?environment["']?\s*:\s*["']production["']/.test(configTail), 'Console release must be built with the production environment');
+const runtimeConfigFlag = configTail.match(/(["']?disableRuntimeConfig["']?\s*:\s*)(true|false|!0|!1)/);
+assert(runtimeConfigFlag, 'Embedded build must declare disableRuntimeConfig');
+configTail = configTail.replace(runtimeConfigFlag[0], `${runtimeConfigFlag[1]}${runtimeConfigFlag[2] === '!0' ? '!1' : 'false'}`);
+const socket = configTail.match(/(["']?socket["']?\s*:\s*\{[^{}]+\})/);
+assert(socket, 'Embedded build must declare secure socket settings');
+let updatedSocket = socket[0];
+const secure = updatedSocket.match(/(["']?secure["']?\s*:\s*)(true|false|!0|!1)/);
+const port = updatedSocket.match(/(["']?port["']?\s*:\s*)(?:"\d+"|'\d+'|\d+)/);
+assert(secure && port, 'Embedded socket settings must include secure and port values');
+updatedSocket = updatedSocket.replace(secure[0], `${secure[1]}true`).replace(port[0], `${port[1]}443`);
 configTail = configTail.replace(socket[0], updatedSocket);
 js = js.slice(0,start) + configTail;
 const content = Buffer.from(js);
 const fingerprint = crypto.createHash('md5').update(content).digest('hex');
-const newSrc = oldSrc.replace(/console-[a-f0-9]+\.js$/, `console-${fingerprint}.js`);
+const newSrc = oldSrc.replace(/console(?:-[a-f0-9]+)?\.js$/, `console-${fingerprint}.js`);
 const newFile = path.resolve(dist, `.${newSrc}`);
 const integrity = ['sha256','sha512'].map(name=>`${name}-${crypto.createHash(name).update(content).digest('base64')}`).join(' ');
 fs.writeFileSync(newFile, content);
 html = html.replace(script[0], `<script src="${newSrc}" integrity="${integrity}"></script>`);
-html = html.replace('initial-scale=1, maximum-scale=1','initial-scale=1').replace('<title>Kodewaves Transport ERP</title>','<title>Transport Diary</title>').replace('<title>Kodewaves TMS</title>','<title>Transport Diary</title>').replace('content="#0b1220"','content="#675548"').replace('color="#16b8a6"','color="#675548"').replace('color="#426b57"','color="#675548"');
+html = html.replace('initial-scale=1, maximum-scale=1','initial-scale=1').replace('<title>Kodewaves Transport ERP</title>','<title>Transport Diary</title>').replace('<title>Kodewaves TMS</title>','<title>Transport Diary</title>').replace('content="#0b1220"','content="#f5f6f5"').replace('color="#16b8a6"','color="#b65b32"').replace('color="#426b57"','color="#b65b32"');
 const releaseStyles = [
-    ['kodewaves-theme', 'console/app/styles/kodewaves-theme.css'],
-    ['transport-diary-ui', 'console/app/styles/transport-diary-ui.css'],
-    ['workspace-navigation', 'console/app/styles/workspace-navigation.css'],
-    ['kodewaves-header-route-atlas', 'console/public/kodewaves-header-route-atlas.css'],
     ['kodewaves-auth-layout', 'console/public/kodewaves-auth-layout.css'],
+    ['transport-diary-panel-layout', 'console/public/transport-diary-panel-layout.css'],
 ].map(([name, source]) => {
     const file = `${name}-${releaseId}.css`;
     fs.copyFileSync(source, path.join(dist, file));
     return { name, file };
 });
-html = html.replace(/<link[^>]*id="kodewaves-theme-link"[^>]*>/g, '');
 html = html.replace(/<link[^>]*data-transport-diary-release-style="[^"]*"[^>]*>/g, '');
-html = html.replace(/<link[^>]*href="[^"]*kodewaves-header-route-atlas\.css(?:\?[^"]*)?"[^>]*>/g, '');
 html = html.replace(/<link[^>]*href="[^"]*kodewaves-auth-layout\.css(?:\?[^"]*)?"[^>]*>/g, '');
 const styleLinks = releaseStyles
     .map(({ name, file }) => `<link data-transport-diary-release-style="${name}" rel="stylesheet" href="/${file}">`)

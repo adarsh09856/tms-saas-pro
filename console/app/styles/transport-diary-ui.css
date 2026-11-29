@@ -1,43 +1,23 @@
-/* Transport Diary workspace theme: clean white surfaces, charcoal type, restrained cocoa accents. */
+/* Transport Diary shared panel styles: light surfaces with restrained terracotta actions. */
 :root {
-    --kodewaves-primary: #544a41;
-    --kodewaves-primary-deep: #3a342e;
-    --kodewaves-primary-soft: #f1f2f2;
-    --kodewaves-warm: #8d6c4f;
-    --kodewaves-warm-soft: #f5f6f6;
-    --kodewaves-paper: #ffffff;
-    --kodewaves-surface: #ffffff;
-    --kodewaves-ink: #242424;
-    --kodewaves-muted: #616161;
-    --kodewaves-line: #e4e5e6;
-    --kodewaves-action: #4b433b;
-    --kodewaves-action-hover: #352f2a;
-    --kodewaves-action-ink: #ffffff;
+    --kodewaves-primary: #b65b32;
+    --kodewaves-primary-deep: #8e4325;
+    --kodewaves-primary-soft: #fff1e8;
+    --kodewaves-warm: #c8784e;
+    --kodewaves-warm-soft: #fbf4ef;
+    --kodewaves-paper: #f5f6f5;
+    --kodewaves-surface: #fff;
+    --kodewaves-ink: #252522;
+    --kodewaves-muted: #66645f;
+    --kodewaves-line: #e3e3df;
+    --kodewaves-action: #b65b32;
+    --kodewaves-action-hover: #934526;
+    --kodewaves-action-ink: #fff;
     --brand-primary-color: var(--kodewaves-primary);
-    --td-surface-shadow: 0 2px 8px rgb(20 20 20 / 5%), 0 1px 2px rgb(20 20 20 / 4%);
-    --td-surface-highlight: rgb(255 255 255 / 72%);
-    --td-overlay-shadow: 0 16px 38px rgb(16 18 20 / 15%), 0 3px 10px rgb(16 18 20 / 7%);
+    --td-surface-shadow: 0 1px 3px rgb(32 28 24 / 7%);
+    --td-surface-highlight: #fff;
+    --td-overlay-shadow: 0 10px 28px rgb(32 28 24 / 16%);
     --td-header-height: 4.5rem;
-}
-
-body[data-theme='dark'] {
-    --kodewaves-primary: #d0b18f;
-    --kodewaves-primary-deep: #e6c9a7;
-    --kodewaves-primary-soft: #3b3028;
-    --kodewaves-warm: #cf936c;
-    --kodewaves-warm-soft: #3e2f24;
-    --kodewaves-paper: #1c1a17;
-    --kodewaves-surface: #27241f;
-    --kodewaves-ink: #f2ece4;
-    --kodewaves-muted: #bbb1a5;
-    --kodewaves-line: #45413a;
-    --kodewaves-action: #806247;
-    --kodewaves-action-hover: #98764f;
-    --kodewaves-action-ink: #ffffff;
-    --brand-primary-color: var(--kodewaves-primary);
-    --td-surface-shadow: 5px 6px 15px rgb(0 0 0 / 30%), -4px -4px 12px rgb(255 255 255 / 3%);
-    --td-surface-highlight: rgb(255 255 255 / 7%);
-    --td-overlay-shadow: 0 18px 44px rgb(0 0 0 / 50%), 0 3px 8px rgb(0 0 0 / 24%);
 }
 
 body[class*='console-'] {
@@ -46,6 +26,7 @@ body[class*='console-'] {
     --route-atlas-primary-soft: var(--kodewaves-primary-soft);
     --route-atlas-primary-border: var(--kodewaves-action);
     --route-atlas-focus: color-mix(in srgb, var(--kodewaves-primary) 32%, transparent);
+
     background: var(--kodewaves-paper);
     color: var(--kodewaves-ink);
 }
@@ -82,19 +63,20 @@ body[class*='console-'] :is(.next-view-section-header, .next-view-section-subhea
 }
 
 /* Raised surfaces keep the reference's soft depth without flattening semantic states. */
-body[class*='console-'] :is(
-    .next-content-panel,
-    .content-panel,
-    .next-content-card,
-    .console-dashboard-widget,
-    .admin-dashboard-widget,
-    .tms-admin-data-panel,
-    .tms-company-detail-card,
-    .fleet-ops-control-hub-card,
-    .fleet-ops-control-hub-kpi,
-    .tms-workflow-step,
-    .tms-platform-task
-) {
+body[class*='console-']
+    :is(
+        .next-content-panel,
+        .content-panel,
+        .next-content-card,
+        .console-dashboard-widget,
+        .admin-dashboard-widget,
+        .tms-admin-data-panel,
+        .tms-company-detail-card,
+        .fleet-ops-control-hub-card,
+        .fleet-ops-control-hub-kpi,
+        .tms-workflow-step,
+        .tms-platform-task
+    ) {
     border-radius: 0.9rem;
     box-shadow: var(--td-surface-shadow);
 }
@@ -136,7 +118,10 @@ body[class*='console-'] :is(.tms-workflow-step, .tms-platform-task) {
     border-color: var(--kodewaves-line);
     background: var(--kodewaves-surface);
     color: var(--kodewaves-ink);
-    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
 }
 
 body[class*='console-'] :is(.tms-workflow-step:hover, .tms-platform-task:hover) {
@@ -150,28 +135,55 @@ body[class*='console-'] :is(.tms-workflow-number, .tms-platform-task-icon) {
     color: var(--kodewaves-primary-deep);
 }
 
-body[class*='console-'] :is(.btn-primary, .btn-magic, .tms-workspace-primary, .console-sidebar-primary-action, .next-sidebar-navigator-primary-action, .fleet-ops-control-hub-primary-action) {
+body[class*='console-']
+    :is(.btn-primary, .btn-magic, .tms-workspace-primary, .console-sidebar-primary-action, .next-sidebar-navigator-primary-action, .fleet-ops-control-hub-primary-action) {
     min-height: 2.45rem;
     border-color: var(--kodewaves-action);
     border-radius: 0.65rem;
     background: var(--kodewaves-action);
     color: var(--kodewaves-action-ink);
-    box-shadow: 2px 3px 7px color-mix(in srgb, var(--kodewaves-action-hover) 22%, transparent), inset 0 1px 0 rgb(255 255 255 / 18%);
+    box-shadow:
+        2px 3px 7px color-mix(in srgb, var(--kodewaves-action-hover) 22%, transparent),
+        inset 0 1px 0 rgb(255 255 255 / 18%);
 }
 
-body[class*='console-'] :is(.btn-primary:hover:not(:disabled), .btn-magic:hover:not(:disabled), .tms-workspace-primary:hover, .console-sidebar-primary-action:hover, .next-sidebar-navigator-primary-action:hover:not(:disabled), .fleet-ops-control-hub-primary-action:hover) {
+body[class*='console-']
+    :is(
+        .btn-primary:hover:not(:disabled),
+        .btn-magic:hover:not(:disabled),
+        .tms-workspace-primary:hover,
+        .console-sidebar-primary-action:hover,
+        .next-sidebar-navigator-primary-action:hover:not(:disabled),
+        .fleet-ops-control-hub-primary-action:hover
+    ) {
     border-color: var(--kodewaves-action-hover);
     background: var(--kodewaves-action-hover);
     color: var(--kodewaves-action-ink);
 }
 
-body[class*='console-'] :is(.btn-primary:focus, .btn-magic:focus, .tms-workspace-primary:focus, .console-sidebar-primary-action:focus, .next-sidebar-navigator-primary-action:focus, .fleet-ops-control-hub-primary-action:focus) {
+body[class*='console-']
+    :is(
+        .btn-primary:focus,
+        .btn-magic:focus,
+        .tms-workspace-primary:focus,
+        .console-sidebar-primary-action:focus,
+        .next-sidebar-navigator-primary-action:focus,
+        .fleet-ops-control-hub-primary-action:focus
+    ) {
     border-color: var(--kodewaves-action);
     box-shadow: 0 0 0 3px var(--route-atlas-focus);
     outline: 0;
 }
 
-body[class*='console-'] :is(.btn-primary:active, .btn-magic:active, .tms-workspace-primary:active, .console-sidebar-primary-action:active, .next-sidebar-navigator-primary-action:active, .fleet-ops-control-hub-primary-action:active) {
+body[class*='console-']
+    :is(
+        .btn-primary:active,
+        .btn-magic:active,
+        .tms-workspace-primary:active,
+        .console-sidebar-primary-action:active,
+        .next-sidebar-navigator-primary-action:active,
+        .fleet-ops-control-hub-primary-action:active
+    ) {
     border-color: var(--kodewaves-action-hover);
     background: var(--kodewaves-action-hover);
     color: var(--kodewaves-action-ink);
@@ -256,11 +268,25 @@ body[class*='console-'] .ember-basic-dropdown-content:is(.notification-tray-pane
     overscroll-behavior: contain;
 }
 
-body[class*='console-'] .modal-backdrop { z-index: 1490; }
-body[class*='console-'] .modal { z-index: 1500 !important; }
-body[class*='console-'] .chat-inbox-overlay { z-index: 1450 !important; }
-body[class*='console-'] .chat-compose-overlay { z-index: 1460 !important; }
-body[class*='console-'] .next-content-overlay { z-index: 1400 !important; }
+body[class*='console-'] .modal-backdrop {
+    z-index: 1490;
+}
+
+body[class*='console-'] .modal {
+    z-index: 1500 !important;
+}
+
+body[class*='console-'] .chat-inbox-overlay {
+    z-index: 1450 !important;
+}
+
+body[class*='console-'] .chat-compose-overlay {
+    z-index: 1460 !important;
+}
+
+body[class*='console-'] .next-content-overlay {
+    z-index: 1400 !important;
+}
 
 body[class*='console-'] :is(.table-responsive, .table-wrapper, .table-container, .next-table-wrapper, .overflow-x-auto) {
     max-width: 100%;
@@ -274,11 +300,29 @@ body[class*='console-'] :is(table, .table, .next-table) {
     font-variant-numeric: tabular-nums;
 }
 
-body[class*='console-'] :is(table, .table, .next-table) :is(th, td) { border-color: var(--kodewaves-line); }
-body[class*='console-'] :is(table, .table, .next-table) thead { background: color-mix(in srgb, var(--kodewaves-paper) 72%, var(--kodewaves-surface)); }
-body[class*='console-'] ::selection { background: color-mix(in srgb, var(--kodewaves-primary) 24%, white); color: var(--kodewaves-ink); }
-body[class*='console-'] .tms-plan-guidance { border-color: color-mix(in srgb, var(--kodewaves-primary) 24%, var(--kodewaves-line)); border-radius: 0.7rem; background: var(--kodewaves-primary-soft); color: var(--kodewaves-ink); }
-body[class*='console-'] :is(.tms-admin-data-panel-intro, .tms-plan-management .content-panel-header) { background: color-mix(in srgb, var(--kodewaves-paper) 68%, var(--kodewaves-surface)); }
+body[class*='console-'] :is(table, .table, .next-table) :is(th, td) {
+    border-color: var(--kodewaves-line);
+}
+
+body[class*='console-'] :is(table, .table, .next-table) thead {
+    background: color-mix(in srgb, var(--kodewaves-paper) 72%, var(--kodewaves-surface));
+}
+
+body[class*='console-'] ::selection {
+    background: color-mix(in srgb, var(--kodewaves-primary) 24%, white);
+    color: var(--kodewaves-ink);
+}
+
+body[class*='console-'] .tms-plan-guidance {
+    border-color: color-mix(in srgb, var(--kodewaves-primary) 24%, var(--kodewaves-line));
+    border-radius: 0.7rem;
+    background: var(--kodewaves-primary-soft);
+    color: var(--kodewaves-ink);
+}
+
+body[class*='console-'] :is(.tms-admin-data-panel-intro, .tms-plan-management .content-panel-header) {
+    background: color-mix(in srgb, var(--kodewaves-paper) 68%, var(--kodewaves-surface));
+}
 
 body[class*='console-'] .tms-company-dashboard .fleetbase-dashboard-grid {
     margin: 0.75rem 1.25rem 1rem;
@@ -295,35 +339,137 @@ body[class*='console-'] .tms-company-dashboard .console-dashboard-title h1 {
     letter-spacing: -0.02em;
 }
 
-body[class*='console-'] .tms-company-dashboard .console-dashboard-actions { flex-wrap: wrap; gap: 0.5rem; }
-body[class*='console-'] .tms-company-dashboard-create { min-height: 2.3rem; border-radius: 0.6rem; white-space: nowrap; }
-body[class*='console-'] .tms-admin-config-content .content-panel { border-color: var(--kodewaves-line); border-radius: 0.9rem; box-shadow: var(--td-surface-shadow); }
-body[class*='console-'] .tms-settings-page { width: 100%; padding: 1.5rem clamp(0.75rem, 2vw, 2rem); }
-body[class*='console-'] .tms-settings-content { width: 100%; max-width: 70rem; min-width: 0; margin-inline: auto; }
-body[class*='console-'] .tms-membership-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-body[class*='console-'] .tms-membership-row > div:first-child { min-width: 0; overflow-wrap: anywhere; }
-body[class*='console-'] .tms-membership-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; }
-body[class*='console-'] .console-sidebar-attribution { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--kodewaves-muted); font-size: 0.7rem; }
-body[class*='console-'] .console-sidebar-attribution > span { display: grid; min-width: 0; line-height: 1.3; }
-body[class*='console-'] .console-sidebar-attribution strong { color: var(--kodewaves-ink); font-size: 0.72rem; font-weight: 700; }
-body[class*='console-'] .console-sidebar-attribution small { color: var(--kodewaves-muted); font-size: 0.65rem; }
-body[class*='console-'] .console-sidebar-attribution a { flex: 0 0 auto; color: var(--kodewaves-muted); text-decoration: underline; text-underline-offset: 2px; }
+body[class*='console-'] .tms-company-dashboard .console-dashboard-actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
 
-html:has(.auth-shell), html:has(.auth-shell) body, .auth-shell, .onboard-route-wrapper { background: var(--kodewaves-paper, #f4f6f7); }
-.auth-workspace { border-color: var(--kodewaves-line); border-radius: 1rem; box-shadow: 0 14px 40px rgb(23 37 51 / 10%), inset 0 1px 0 #fff; }
-.auth-workspace-story { background: var(--kodewaves-paper); }
-.auth-workspace-form { background: var(--kodewaves-surface, #fff); }
-.auth-login-heading h2, .auth-login-field label { color: var(--kodewaves-ink); }
-.auth-login-field input { min-height: 2.9rem; border-color: var(--kodewaves-line); border-radius: 0.65rem; }
-.auth-login-field input:focus { border-color: var(--kodewaves-primary); box-shadow: 0 0 0 3px var(--route-atlas-focus); }
-.auth-login-form :is(button[type='submit'], button.btn-primary) { min-height: 2.9rem; border-color: var(--kodewaves-primary); border-radius: 0.65rem; background: var(--kodewaves-primary); box-shadow: var(--td-surface-shadow); }
+body[class*='console-'] .tms-company-dashboard-create {
+    min-height: 2.3rem;
+    border-radius: 0.6rem;
+    white-space: nowrap;
+}
 
-@media (max-width: 767px) {
-    body[class*='console-'] .tms-company-dashboard .fleetbase-dashboard-grid { margin: 0.5rem 0.75rem 0.75rem; padding: 0.6rem 0.75rem; }
-    body[class*='console-'] .tms-settings-page { padding: 1rem 0.75rem 4rem; }
-    body[class*='console-'] :is(.tms-admin-data-panel, .tms-plan-management .content-panel, .next-content-panel, .content-panel) { min-width: 0; }
+body[class*='console-'] .tms-admin-config-content .content-panel {
+    border-color: var(--kodewaves-line);
+    border-radius: 0.9rem;
+    box-shadow: var(--td-surface-shadow);
+}
+
+body[class*='console-'] .tms-settings-page {
+    width: 100%;
+    padding: 1.5rem clamp(0.75rem, 2vw, 2rem);
+}
+
+body[class*='console-'] .tms-settings-content {
+    width: 100%;
+    max-width: 70rem;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+body[class*='console-'] .tms-membership-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+body[class*='console-'] .tms-membership-row > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+body[class*='console-'] .tms-membership-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+html:has(.auth-shell),
+html:has(.auth-shell) body,
+.auth-shell,
+.onboard-route-wrapper {
+    background: var(--kodewaves-paper, #f4f6f7);
+}
+
+.auth-workspace {
+    border-color: var(--kodewaves-line);
+    border-radius: 1rem;
+    box-shadow:
+        0 14px 40px rgb(23 37 51 / 10%),
+        inset 0 1px 0 #fff;
+}
+
+.auth-workspace-story {
+    background: var(--kodewaves-paper);
+}
+
+.auth-workspace-form {
+    background: var(--kodewaves-surface, #fff);
+}
+
+.auth-login-heading h2,
+.auth-login-field label {
+    color: var(--kodewaves-ink);
+}
+
+.auth-login-field input {
+    min-height: 2.9rem;
+    border-color: var(--kodewaves-line);
+    border-radius: 0.65rem;
+}
+
+.auth-login-field input:focus {
+    border-color: var(--kodewaves-primary);
+    box-shadow: 0 0 0 3px var(--route-atlas-focus);
+}
+
+.auth-login-form :is(button[type='submit'], button.btn-primary) {
+    min-height: 2.9rem;
+    border-color: var(--kodewaves-primary);
+    border-radius: 0.65rem;
+    background: var(--kodewaves-primary);
+    box-shadow: var(--td-surface-shadow);
+}
+
+@media (width <= 767px) {
+    body[class*='console-'] .tms-company-dashboard .fleetbase-dashboard-grid {
+        margin: 0.5rem 0.75rem 0.75rem;
+        padding: 0.6rem 0.75rem;
+    }
+
+    body[class*='console-'] .tms-settings-page {
+        padding: 1rem 0.75rem 4rem;
+    }
+
+    body[class*='console-'] :is(.tms-admin-data-panel, .tms-plan-management .content-panel, .next-content-panel, .content-panel) {
+        min-width: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body[class*='console-'] *, body[class*='console-'] *::before, body[class*='console-'] *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    body[class*='console-'] *,
+    body[class*='console-'] *::before,
+    body[class*='console-'] *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Keep Warehouse utility accents within the same restrained light palette. */
+body[class*='console-'] .pallet-dashboard-widget :is(.bg-blue-50, .bg-blue-100) {
+    background: var(--kodewaves-primary-soft) !important;
+}
+
+body[class*='console-'] .pallet-dashboard-widget :is(.text-blue-400, .text-blue-500, .text-blue-600, .text-blue-700) {
+    color: var(--kodewaves-primary-deep) !important;
+}
+
+body[class*='console-'] .tab-content.tab-items .bg-blue-50 {
+    background: var(--kodewaves-warm-soft) !important;
 }

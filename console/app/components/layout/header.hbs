@@ -2,6 +2,7 @@
     <div class="next-view-header-left">
         <LinkToExternal @route="console.home" class="logo navbar-logo kodewaves-console-brand mr-4" aria-label="Transport Diary home">
             <img src="/images/transport-diary-icon.svg?v=20261129-td3" alt="" width="40" height="40" class="kodewaves-console-mark" />
+            <span class="console-brand-wordmark">Transport Diary</span>
         </LinkToExternal>
         {{#if @showSidebarToggle}}
             <Layout::Header::SidebarToggle class="console-header-sidebar-toggle mr-2" @onToggle={{@onSidebarToggle}} @disabled={{eq @sidebarToggleEnabled false}} />
@@ -9,6 +10,25 @@
         <div id="view-header-left-content-a"></div>
         {{yield}}
         <div id="view-header-left-content-b"></div>
+    </div>
+    <div class="console-header-search" role="search">
+        <FaIcon @icon="magnifying-glass" @size="xs" aria-hidden="true" />
+        <input
+            type="search"
+            value={{@workspaceNavigationQuery}}
+            placeholder="Search pages and modules"
+            aria-label="Search workspace pages and modules"
+            aria-keyshortcuts="Control+K Meta+K"
+            {{did-insert @setupWorkspaceNavigationSearch}}
+            {{will-destroy @teardownWorkspaceNavigationSearch}}
+            {{on "input" @onWorkspaceNavigationInput}}
+        />
+        {{#unless @workspaceNavigationQuery}}<kbd aria-hidden="true">Ctrl K</kbd>{{/unless}}
+        {{#if @workspaceNavigationQuery}}
+            <button type="button" aria-label="Clear workspace search" {{on "click" @onWorkspaceNavigationClear}}>
+                <FaIcon @icon="xmark" @size="xs" />
+            </button>
+        {{/if}}
     </div>
     <div class="next-view-header-right">
         <Layout::Header::LoadingIndicator />
@@ -18,12 +38,25 @@
                 <RegistryYield @registry="header-tray-items" as |RegistryComponent|>
                     <RegistryComponent @header={{this}} />
                 </RegistryYield>
-                <LocaleSelectorTray />
+                {{#if @canCreateBooking}}
+                    <LinkTo @route="console.fleet-ops.operations.orders.index.new" class="console-header-create-booking">
+                        <FaIcon @icon="plus" @size="xs" />
+                        <span>Create booking</span>
+                    </LinkTo>
+                {{/if}}
                 <NotificationTray @registerAPI={{@registerNotificationTrayApi}} @onClickNotification={{@onClickNotification}} />
                 <ChatTray />
             </div>
             <div class="console-header-company">
-                <Layout::Header::Dropdown @items={{this.organizationMenuItems}} @onAction={{@onAction}} @renderInPlace={{false}} @contentClass="console-header-dropdown-layer" class="flex-shrink-0" @triggerClass="flex-shrink-0" as |dd|>
+                <Layout::Header::Dropdown
+                    @items={{this.organizationMenuItems}}
+                    @onAction={{@onAction}}
+                    @renderInPlace={{false}}
+                    @contentClass="console-header-dropdown-layer"
+                    class="flex-shrink-0"
+                    @triggerClass="flex-shrink-0"
+                    as |dd|
+                >
                     <div class="next-org-button-trigger flex-shrink-0 {{if dd.isOpen 'is-open'}}">
                         <div class="org-badge">{{first-char this.currentUser.companyName}}</div>
                         <div class="console-org-name text-sm truncate text-gray-800 dark:text-white">{{this.currentUser.companyName}}</div>
@@ -31,7 +64,15 @@
                 </Layout::Header::Dropdown>
             </div>
             <div class="console-header-profile">
-                <Layout::Header::Dropdown @items={{this.userMenuItems}} @onAction={{@onAction}} @renderInPlace={{false}} @contentClass="console-header-dropdown-layer" class="flex-shrink-0" @triggerClass="flex-shrink-0" as |dd|>
+                <Layout::Header::Dropdown
+                    @items={{this.userMenuItems}}
+                    @onAction={{@onAction}}
+                    @renderInPlace={{false}}
+                    @contentClass="console-header-dropdown-layer"
+                    class="flex-shrink-0"
+                    @triggerClass="flex-shrink-0"
+                    as |dd|
+                >
                     <div class="next-user-button-trigger flex-shrink-0 {{if dd.isOpen 'is-open'}}">
                         <Image
                             class="rounded-full h-5 w-5 shadow-sm flex-shrink-0"
@@ -47,4 +88,3 @@
         </div>
     </div>
 </header>
-

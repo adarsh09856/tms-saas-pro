@@ -38,7 +38,7 @@ export default class ConsoleAdminBrandingController extends Controller {
      *
      * @memberof ConsoleAdminBrandingController
      */
-    @tracked themeOptions = ['light', 'dark'];
+    @tracked themeOptions = ['light'];
 
     /**
      * Set the default theme
@@ -46,9 +46,9 @@ export default class ConsoleAdminBrandingController extends Controller {
      * @param {String} theme
      * @memberof ConsoleAdminBrandingController
      */
-    @action setTheme(theme) {
-        this.model.default_theme = theme;
-        this.theme.setTheme(theme);
+    @action setTheme() {
+        this.model.default_theme = 'light';
+        this.theme.setTheme('light');
     }
 
     /**
@@ -166,4 +166,3 @@ export default class ConsoleAdminBrandingController extends Controller {
         );
     }
 }
-
