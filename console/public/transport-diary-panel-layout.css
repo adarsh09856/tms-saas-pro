@@ -7,8 +7,14 @@
 }
 
 @media (width <= 767px) {
-    body:has(.console-fleet-ops-operations-orders-index-new) {
-        overflow-x: hidden;
+    html:has(.console-fleet-ops-operations-orders-index-new),
+    body:has(.console-fleet-ops-operations-orders-index-new) > .fleetbase-next-container {
+        overflow-x: clip;
+    }
+
+    .console-fleet-ops-operations-orders-index-new .next-content-overlay:not(.is-open):has(.orders-panel) {
+        visibility: hidden;
+        overflow: clip;
     }
 
     body:has(.console-fleet-ops-operations-orders-index-new) header.next-view-header {
