@@ -516,17 +516,16 @@ export default class ConsoleController extends Controller {
             .map((item) => {
                 const registeredChildren = shortcuts.get(item.id) ?? [];
                 const registeredRoutes = new Set(registeredChildren.map((child) => child.route).filter(Boolean));
-                const staticLinks = (workspaceModuleLinks[item.id] ?? [])
-                    .map(([label, route, section, icon]) => ({
-                        id: `${item.id}-${dasherize(label)}`,
-                        label,
-                        title: label,
-                        icon,
-                        route,
-                        section,
-                        routeParams: [],
-                        queryParams: {},
-                    }));
+                const staticLinks = (workspaceModuleLinks[item.id] ?? []).map(([label, route, section, icon]) => ({
+                    id: `${item.id}-${dasherize(label)}`,
+                    label,
+                    title: label,
+                    icon,
+                    route,
+                    section,
+                    routeParams: [],
+                    queryParams: {},
+                }));
                 const extensionLinks = item.id === 'fleet-ops' ? this.registeredFleetOpsWorkspaceLinks : [];
                 const extras = [...staticLinks, ...extensionLinks].filter((child) => !child.route || !registeredRoutes.has(child.route));
                 const children = (item.isRestricted ? [] : [...registeredChildren, ...extras]).filter((child) => {
@@ -623,7 +622,7 @@ export default class ConsoleController extends Controller {
                 if (!menuItem || menuItem.visible === false || (menuItem.permission && !canViewWorkspaceRoute(this.abilities, menuItem.permission))) {
                     return;
                 }
-                const label = menuItem.intl ? this.intl.t(menuItem.intl) : menuItem.label ?? menuItem.title;
+                const label = menuItem.intl ? this.intl.t(menuItem.intl) : (menuItem.label ?? menuItem.title);
                 if (!label) {
                     return;
                 }
@@ -647,7 +646,7 @@ export default class ConsoleController extends Controller {
                 if (panel?.visible === false || (panel?.permission && !canViewWorkspaceRoute(this.abilities, panel.permission))) {
                     continue;
                 }
-                const section = panel.intl ? this.intl.t(panel.intl) : panel.title ?? fallbackSection;
+                const section = panel.intl ? this.intl.t(panel.intl) : (panel.title ?? fallbackSection);
                 for (const menuItem of panel.items ?? []) {
                     appendItem(menuItem, section);
                 }
@@ -680,7 +679,7 @@ export default class ConsoleController extends Controller {
                 if (menuItem?.visible === false || !adminCan(menuItem.permission)) {
                     continue;
                 }
-                const label = menuItem.intl ? this.intl.t(menuItem.intl) : menuItem.label ?? menuItem.title;
+                const label = menuItem.intl ? this.intl.t(menuItem.intl) : (menuItem.label ?? menuItem.title);
                 if (!label) {
                     continue;
                 }
@@ -692,8 +691,8 @@ export default class ConsoleController extends Controller {
                     icon: menuItem.icon,
                     permission: menuItem.permission,
                     route: menuItem.route,
-                    routeParams: menuItem.route ? menuItem.routeParams ?? [] : undefined,
-                    queryParams: menuItem.route ? menuItem.queryParams ?? {} : undefined,
+                    routeParams: menuItem.route ? (menuItem.routeParams ?? []) : undefined,
+                    queryParams: menuItem.route ? (menuItem.queryParams ?? {}) : undefined,
                     onClick: menuItem.route ? undefined : () => this.universe.transitionMenuItem('console.admin.virtual', menuItem),
                 });
             }
@@ -701,12 +700,12 @@ export default class ConsoleController extends Controller {
                 if (panel?.visible === false || !adminCan(panel.permission)) {
                     continue;
                 }
-                const section = panel.intl ? this.intl.t(panel.intl) : panel.title ?? 'Extensions';
+                const section = panel.intl ? this.intl.t(panel.intl) : (panel.title ?? 'Extensions');
                 for (const menuItem of panel.items ?? []) {
                     if (menuItem?.visible === false || !adminCan(menuItem.permission)) {
                         continue;
                     }
-                    const label = menuItem.intl ? this.intl.t(menuItem.intl) : menuItem.label ?? menuItem.title;
+                    const label = menuItem.intl ? this.intl.t(menuItem.intl) : (menuItem.label ?? menuItem.title);
                     if (!label) {
                         continue;
                     }
@@ -748,56 +747,56 @@ export default class ConsoleController extends Controller {
 
         // Keep every module at the sidebar's first level. Each opens one flat list
         // of pages; do not reintroduce the engine's nested section accordions.
-        return this.mainNavigationItems.map((module) => {
-            const moduleTitle = module.label ?? module.title;
-            const moduleText = `${moduleTitle ?? ''}`.toLocaleLowerCase();
-            const children = module.children ?? [];
-            const moduleMatches = !query || moduleText.includes(query);
+        return this.mainNavigationItems
+            .map((module) => {
+                const moduleTitle = module.label ?? module.title;
+                const moduleText = `${moduleTitle ?? ''}`.toLocaleLowerCase();
+                const children = module.children ?? [];
+                const moduleMatches = !query || moduleText.includes(query);
 
-            const isKnownModule = defaultWorkspaceModuleOrder.includes(module.id);
-            if (module.isRestricted || (!children.length && isKnownModule)) {
-                const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
-                return !query || moduleMatches || label.includes(query)
-                    ? {
-                          ...module,
-                          children: [],
-                          isRestricted: true,
-                          restrictionReason: module.restrictionReason ?? 'No pages are available for this module in your workspace',
-                          isModuleGroup: false,
-                      }
-                    : null;
-            }
-
-            if (!children.length) {
-                const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
-                return !query || moduleMatches || label.includes(query) ? { ...module, isModuleGroup: false } : null;
-            }
-
-            const visibleChildren = children.filter((child) => {
-                if (moduleMatches) {
-                    return true;
+                const isKnownModule = defaultWorkspaceModuleOrder.includes(module.id);
+                if (module.isRestricted || (!children.length && isKnownModule)) {
+                    const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
+                    return !query || moduleMatches || label.includes(query)
+                        ? {
+                              ...module,
+                              children: [],
+                              isRestricted: true,
+                              restrictionReason: module.restrictionReason ?? 'No pages are available for this module in your workspace',
+                              isModuleGroup: false,
+                          }
+                        : null;
                 }
-                return `${child.label ?? ''} ${child.title ?? ''} ${(child.keywords ?? []).join(' ')}`.toLocaleLowerCase().includes(query);
-            });
 
-            if (!moduleMatches && !visibleChildren.length) {
-                return null;
-            }
+                if (!children.length) {
+                    const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
+                    return !query || moduleMatches || label.includes(query) ? { ...module, isModuleGroup: false } : null;
+                }
 
-            const moduleHasActiveRoute = children.some((child) => isRouteActive(child.route));
-            const isExpanded = this.workspaceModuleExpansionWasChanged
-                ? this.expandedWorkspaceModuleId === module.id
-                : !query && moduleHasActiveRoute;
-            return {
-                ...module,
-                children: visibleChildren,
-                panelId: `workspace-module-pages-${module.id}`,
-                isModuleGroup: true,
-                isActive: moduleHasActiveRoute,
-                isExpanded,
-                isCollapsed: !isExpanded,
-            };
-        }).filter(Boolean);
+                const visibleChildren = children.filter((child) => {
+                    if (moduleMatches) {
+                        return true;
+                    }
+                    return `${child.label ?? ''} ${child.title ?? ''} ${(child.keywords ?? []).join(' ')}`.toLocaleLowerCase().includes(query);
+                });
+
+                if (!moduleMatches && !visibleChildren.length) {
+                    return null;
+                }
+
+                const moduleHasActiveRoute = children.some((child) => isRouteActive(child.route));
+                const isExpanded = this.workspaceModuleExpansionWasChanged ? this.expandedWorkspaceModuleId === module.id : !query && moduleHasActiveRoute;
+                return {
+                    ...module,
+                    children: visibleChildren,
+                    panelId: `workspace-module-pages-${module.id}`,
+                    isModuleGroup: true,
+                    isActive: moduleHasActiveRoute,
+                    isExpanded,
+                    isCollapsed: !isExpanded,
+                };
+            })
+            .filter(Boolean);
     }
 
     get showDashboardNavigationItem() {
@@ -823,7 +822,7 @@ export default class ConsoleController extends Controller {
                 return;
             }
 
-            const label = item.intl ? this.intl.t(item.intl) : item.title ?? item.label;
+            const label = item.intl ? this.intl.t(item.intl) : (item.title ?? item.label);
             if (!label) {
                 return;
             }
@@ -852,7 +851,7 @@ export default class ConsoleController extends Controller {
                 }
 
                 for (const item of panel.items ?? []) {
-                    registerItem(item, panel.intl ? this.intl.t(panel.intl) : panel.title ?? panel.label ?? 'Extensions');
+                    registerItem(item, panel.intl ? this.intl.t(panel.intl) : (panel.title ?? panel.label ?? 'Extensions'));
                 }
             }
         } catch (_) {
@@ -922,7 +921,7 @@ export default class ConsoleController extends Controller {
                         return later(
                             this,
                             () => {
-            globalThis.window.location.reload();
+                                globalThis.window.location.reload();
                             },
                             900
                         );
@@ -946,7 +945,7 @@ export default class ConsoleController extends Controller {
                     return later(
                         this,
                         () => {
-            globalThis.window.location.reload();
+                            globalThis.window.location.reload();
                         },
                         900
                     );
@@ -983,7 +982,7 @@ export default class ConsoleController extends Controller {
                     return later(
                         this,
                         () => {
-            globalThis.window.location.reload();
+                            globalThis.window.location.reload();
                         },
                         900
                     );
