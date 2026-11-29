@@ -201,7 +201,7 @@ body[class*='console-'] :is(button, a, input, select, textarea, [tabindex]):focu
 }
 
 /* Dashboard tiles use one neutral surface; meaning stays in labels and status badges. */
-body[class*='console-'] :is(.fleet-ops-kpi-tile-pop, .fleet-ops-pulse-tile) {
+body[class*='console-'] :is(.fleet-ops-kpi-tile-pop, .fleet-ops-pulse-tile, .ledger-kpi-tile) {
     border: 1px solid var(--kodewaves-line) !important;
     border-color: var(--kodewaves-line) !important;
     background-color: var(--kodewaves-surface) !important;
