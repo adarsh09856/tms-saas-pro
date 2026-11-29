@@ -27,6 +27,12 @@ body[data-theme] .console-sidebar-rail {
     display: none;
 }
 
+/* Keep the workspace navigation focused on company work. Developer and source
+   links remain available in the legal/authentication footer where required. */
+body[data-theme] .console-sidebar-attribution {
+    display: none !important;
+}
+
 body[data-theme] .console-primary-navigation-heading {
     flex: 1 1 auto;
     padding-inline: 0.35rem;
