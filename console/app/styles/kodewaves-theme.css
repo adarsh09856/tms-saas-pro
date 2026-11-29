@@ -1490,7 +1490,7 @@ body[data-theme] header.next-view-header .next-org-button-trigger .org-badge {
 
 /* Keep Fleet-Ops control-hub information accents inside the Kodewaves palette. */
 .fleet-ops-control-hub-tone-blue {
-    background: #f4f8ff !important;
+    background: var(--kodewaves-primary-soft) !important;
     border-color: color-mix(in srgb, var(--kodewaves-primary) 28%, #fff) !important;
 }
 
@@ -1514,7 +1514,7 @@ body[data-theme] header.next-view-header .next-org-button-trigger .org-badge {
 }
 
 body[data-theme='dark'] .fleet-ops-control-hub-tone-blue {
-    background: #172b4d !important;
+    background: var(--kodewaves-primary-soft) !important;
     border-color: color-mix(in srgb, var(--kodewaves-primary) 45%, transparent) !important;
 }
 

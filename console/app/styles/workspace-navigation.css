@@ -80,7 +80,7 @@ body[data-theme] .console-sidebar-primary-action {
     font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 2px 5px rgb(30 64 175 / 16%), inset 0 1px 0 rgb(255 255 255 / 16%);
+    box-shadow: 0 2px 5px color-mix(in srgb, var(--kodewaves-primary-deep) 12%, transparent);
 }
 
 body[data-theme] .console-sidebar-primary-action:hover,
