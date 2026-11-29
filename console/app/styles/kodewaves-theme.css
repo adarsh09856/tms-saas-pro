@@ -1,14 +1,17 @@
 /* stylelint-disable no-descending-specificity -- Theme and interaction states intentionally override upstream console selectors. */
 :root {
-    --kodewaves-primary: #41638f;
-    --kodewaves-primary-deep: #304d74;
-    --kodewaves-primary-soft: #edf2f7;
-    --kodewaves-warm: #47745f;
-    --kodewaves-warm-soft: #eaf2ed;
-    --kodewaves-paper: #f4f6f7;
-    --kodewaves-ink: #1b2533;
-    --kodewaves-muted: #617083;
-    --kodewaves-line: #dbe2e8;
+    --kodewaves-primary: #675548;
+    --kodewaves-primary-deep: #4b3b30;
+    --kodewaves-primary-soft: #eee7df;
+    --kodewaves-warm: #a96f4e;
+    --kodewaves-warm-soft: #f2e8de;
+    --kodewaves-paper: #f1eee8;
+    --kodewaves-ink: #2b2925;
+    --kodewaves-muted: #6d665d;
+    --kodewaves-line: #ded8d0;
+    --kodewaves-action: #675548;
+    --kodewaves-action-hover: #4b3b30;
+    --kodewaves-action-ink: #ffffff;
     --brand-primary-color: var(--kodewaves-primary);
 }
 
@@ -425,7 +428,7 @@ html:has(.auth-shell) body {
 
 .auth-login-field input:focus {
     border-color: var(--kodewaves-primary);
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 14%);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kodewaves-primary) 18%, transparent);
     outline: none;
 }
 
@@ -534,13 +537,13 @@ body[data-theme='light'] .next-view-container {
 }
 
 body[data-theme='light'] .next-view-header {
-    background-color: #1843a8;
-    border-bottom-color: #1843a8;
-    color: #f8fafc;
+    background-color: var(--kodewaves-surface);
+    border-bottom-color: var(--kodewaves-line);
+    color: var(--kodewaves-ink);
 }
 
 body[data-theme='light'] .next-view-header :is(a, button, [role='button'], .next-view-header-item) {
-    color: #f8fafc;
+    color: var(--kodewaves-ink);
 }
 
 body[data-theme='light'] .next-view-container > nav.next-sidebar a.next-nav-item:hover,
@@ -1128,15 +1131,18 @@ body[data-theme='dark'] .tms-overview-action-primary:hover {
 }
 
 body[data-theme='dark'] {
-    --kodewaves-primary: #9bb7df;
-    --kodewaves-primary-deep: #c4d5ee;
-    --kodewaves-primary-soft: #253449;
-    --kodewaves-warm: #8bb9a0;
-    --kodewaves-warm-soft: #22352d;
-    --kodewaves-paper: #151d26;
-    --kodewaves-ink: #f8fafc;
-    --kodewaves-muted: #cbd5e1;
-    --kodewaves-line: #374553;
+    --kodewaves-primary: #d0b18f;
+    --kodewaves-primary-deep: #e6c9a7;
+    --kodewaves-primary-soft: #3b3028;
+    --kodewaves-warm: #cf936c;
+    --kodewaves-warm-soft: #3e2f24;
+    --kodewaves-paper: #1c1a17;
+    --kodewaves-ink: #f2ece4;
+    --kodewaves-muted: #bbb1a5;
+    --kodewaves-line: #45413a;
+    --kodewaves-action: #806247;
+    --kodewaves-action-hover: #98764f;
+    --kodewaves-action-ink: #ffffff;
     --brand-primary-color: var(--kodewaves-primary);
 }
 
@@ -1176,7 +1182,7 @@ body[data-theme='dark'] .next-sidebar-navigator-primary-action:hover:not(:disabl
 body[data-theme='dark'] .next-sidebar-navigator-item.is-active,
 body[data-theme='dark'] .next-sidebar-navigator-item.is-parent-active {
     background-color: var(--kodewaves-primary-soft) !important;
-    color: #dbeafe !important;
+    color: var(--kodewaves-primary-deep) !important;
 }
 
 body[data-theme='dark'] .next-sidebar-navigator-item.is-active svg,
@@ -1557,7 +1563,7 @@ body[data-theme] header.next-view-header {
     max-width: 100%;
     box-sizing: border-box;
     background-color: var(--kodewaves-primary-deep) !important;
-    border-bottom-color: #1e40af !important;
+    border-bottom-color: var(--kodewaves-line) !important;
     color: #f8fafc !important;
 }
 

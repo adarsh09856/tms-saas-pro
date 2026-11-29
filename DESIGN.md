@@ -2,46 +2,50 @@
 
 ## Direction
 
-Use the supplied NShine ERP screenshots and walkthroughs as the product UI reference: a light, white-and-slate interface, confident blue actions, clear business sections, dense but readable operational cards, and consistent navigation. Keep Transport Diary’s own route-and-diary identity and product copy; do not reuse NShine’s name, logo, customer claims, prices, or media.
+Build a calm, tactile operations workspace. Use the Claymorphism reference for quiet raised surfaces, careful inset highlights, and grounded dark controls; use the NShine screenshots and walkthroughs for page hierarchy, operational grouping, and readable density. The result belongs to Transport Diary and must not copy NShine's name, logo, claims, prices, or media.
 
-Transport Diary is the client-facing brand. Kodewaves appears as developer attribution where appropriate. The public site explains the service and plans; private company work stays in tenant workspaces, and platform-owner controls stay in Platform Admin. Preserve the existing role-specific navigation and business workflows while making each panel use the same visual system.
+Use warm paper, chalk, charcoal, and clay tones. Blue and green are not brand accents. Reserve semantic colors for real status and validation states. Avoid decorative gradients, glass effects, oversized hero cards, repeated shortcut grids, and nested cards that compete with working data.
+
+Transport Diary is the client-facing brand. Kodewaves appears only as software author/developer attribution where applicable. The public site explains the service, features, and INR plans. Private company operations stay in tenant workspaces; platform-owner controls stay in Platform Admin. No customer portal or customer sign-in.
 
 ## Palette
 
-| Token | Value | Use |
-| --- | --- | --- |
-| Primary blue | `#2563EB` | Primary actions, selected controls, active tabs and focus |
-| Deep blue | `#1E40AF` | High-contrast headings, secondary actions and hover states |
-| Blue tint | `#EFF6FF` | Selection context, icon surfaces and supporting panels |
-| Pale blue | `#DBEAFE` | Subtle feature and hero gradients |
-| Page background | `#F8FAFC` | Public and console workspace background |
-| Surface | `#FFFFFF` | Forms, records, cards and overlay content |
-| Rule | `#E2E8F0` | Tables, form boundaries and separators |
-| Body ink | `#0F172A` | Primary text |
-| Secondary ink | `#64748B` | Supporting text on light surfaces |
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| Primary ink/accent | `#675548` | `#D0B18F` | Active links, selected controls, focus |
+| Deep accent | `#4B3B30` | `#E6C9A7` | Text on light accent surfaces |
+| Accent surface | `#EEE7DF` | `#3B3028` | Quiet selection and icon surfaces |
+| Clay | `#AA714D` | `#CF936C` | Small emphasis and active-route marker |
+| Page paper | `#F1EEE8` | `#1C1A17` | Workspace and public-site background |
+| Raised surface | `#FBFAF7` | `#27241F` | Forms, records, menus, and panels |
+| Rule | `#DED8D0` | `#45413A` | Tables and separators |
+| Body ink | `#2B2925` | `#F2ECE4` | Primary text |
+| Secondary ink | `#6D665D` | `#BBB1A5` | Supporting text |
 
-Dark mode uses navy/slate surfaces and readable light text. Operational success, warning, and danger states keep their semantic colors and must also use a label, icon, or shape. Do not apply a forest-green theme to primary navigation or controls.
+Primary actions use a dark cocoa fill with white text in both themes. Keep success, warning, danger, and informational feedback distinct and labeled. Preserve accessible contrast and keyboard focus.
 
 ## Type and layout
 
 - Use bundled Inter with system sans-serif fallbacks.
-- Keep navigation stable, company scope visible, and primary actions near the work they affect.
-- Use clear page headings, grouped business sections, compact KPI cards, readable data tables, and task-focused side panels.
-- Keep route graphics for real location or handoff information; mark public dashboard figures as illustrative.
-- At narrow widths, reflow filters and actions, preserve the order identifier/status/next action, and allow tables to scroll when they cannot become a readable row layout.
-- Keep headers, dropdowns, drawers, dialogs, and navigation customization layered so popups remain clickable and visible.
+- Keep company scope and primary actions visible in the top shell; place every product module in one persistent sidebar.
+- Show modules as peer rows at the sidebar root. A module expands to its direct pages only. Do not put section accordions inside modules or duplicate module navigation in page content.
+- Keep dashboard hierarchy focused on current work, real activity, and next actions. Avoid duplicate cards that only repeat sidebar destinations.
+- Tables, maps, forms, and detail panels stay flat enough for scanning; use raised depth selectively for menus and distinct working surfaces.
+- At narrow widths, use the existing drawer, reflow filters and actions, preserve identifiers/status/next action, and horizontally scroll tables that cannot become readable rows.
+- Keep headers, dropdowns, drawers, dialogs, messages, and navigation customization above the workspace and usable with keyboard, mouse, and touch.
 
 ## Components and behavior
 
-- The shared console, Platform Admin, vendor operations, sign-in, and public pages use the same blue/white/slate palette while retaining their role-specific task structures.
-- Tables keep sortable headers and clear column labels. Empty, delayed, failed, loading, and disabled states remain visible and named.
-- Destructive actions retain confirmation. Success, warning, and error colors stay semantic rather than becoming brand colors.
+- Use the same warm clay system across the public site, sign-in, company console, finance, warehouse, AI, settings, and Platform Admin while retaining role-specific tasks.
+- Tables keep sortable headers and clear labels. Empty, delayed, failed, loading, and disabled states remain visible and named.
+- Existing route and API ability checks remain the access boundary. Sidebar visibility must never grant access.
+- Destructive actions retain confirmation. Status colors remain semantic rather than becoming brand colors.
 - Startup and in-app loading use the Transport Diary route mark and respect reduced-motion preferences.
-- Keep open-source copyright, license text, and a current corresponding-source offer accessible to service users. Keep license/source content out of marketing navigation and exclude private operational notes from public source archives.
+- Retain required copyright, license, and corresponding-source access without promoting upstream products or exposing internal operator data on marketing pages.
 
 ## Product constraints
 
-- Keep existing Admin, vendor, and driver workflows and feature gates.
+- Keep existing Admin, vendor, driver-tool, finance, and warehouse workflows and feature gates. The native driver app remains deferred for this release sequence.
 - Do not add customer sign-in, a customer portal, Storefront, or commerce.
 - New financial records use INR; historical values preserve their stored currency and amount.
-- Route illustrations and dashboard figures must be backed by real data or marked as illustrative samples.
+- Route illustrations and dashboard figures must be backed by real data or clearly marked as sample data.

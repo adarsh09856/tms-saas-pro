@@ -2687,3 +2687,12 @@ index 999db824b8846a544827864a252e86f5def4ae5f..28b4e59286a768d4ac26304410402f6d
  });
  
  test('point from mixed resolves models expressions public ids and uuids', function () {
+diff --git a/addon/templates/application.hbs b/addon/templates/application.hbs
+--- a/addon/templates/application.hbs
++++ b/addon/templates/application.hbs
+@@ -1,5 +1 @@
+-<Layout::YieldSidebar>
+-    <Layout::FleetOpsSidebar @controller={{this}} @onClickCreateOrder={{transition-to "operations.orders.index.new"}} />
+-</Layout::YieldSidebar>
+-
+ <Layout::Section::Container>

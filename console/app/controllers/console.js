@@ -334,6 +334,8 @@ export default class ConsoleController extends Controller {
     @tracked userMenuItems = [];
     @tracked organizationMenuItems = [];
     @tracked workspaceNavigationQuery = '';
+    @tracked expandedWorkspaceModuleId = null;
+    @tracked workspaceModuleExpansionWasChanged = false;
     workspaceNavigationShortcutHandler = null;
     workspaceNavigationShortcutWindow = null;
 
@@ -363,6 +365,14 @@ export default class ConsoleController extends Controller {
 
     @action clearWorkspaceNavigationQuery() {
         this.workspaceNavigationQuery = '';
+        this.workspaceModuleExpansionWasChanged = false;
+        this.expandedWorkspaceModuleId = null;
+    }
+
+    @action toggleWorkspaceModule(moduleId) {
+        const currentlyExpanded = this.workspaceDirectory.find((item) => item.id === moduleId)?.isExpanded ?? false;
+        this.workspaceModuleExpansionWasChanged = true;
+        this.expandedWorkspaceModuleId = currentlyExpanded ? null : moduleId;
     }
 
     @action setupWorkspaceNavigationSearch(input) {
@@ -400,6 +410,8 @@ export default class ConsoleController extends Controller {
     }
 
     @action closeMobileWorkspaceNavigation(event) {
+        this.workspaceModuleExpansionWasChanged = false;
+        this.expandedWorkspaceModuleId = null;
         if (globalThis.window?.matchMedia?.('(max-width: 767px)')?.matches && event.target.closest('a[href], [data-workspace-nav-action]')) {
             this.sidebar.hide();
         }
@@ -570,7 +582,13 @@ export default class ConsoleController extends Controller {
 
                     return true;
                 });
-                if (!children?.length) {
+                const labelledChildren = children.map((child) => {
+                    if (item.id === 'fleet-ops' && child.route === 'console.fleet-ops.analytics.index') {
+                        return { ...child, label: 'Operations analytics', title: 'Operations analytics' };
+                    }
+                    return child;
+                });
+                if (!labelledChildren?.length) {
                     if (item.isRestricted || workspaceModuleLinks[item.id]) {
                         return {
                             ...item,
@@ -586,7 +604,7 @@ export default class ConsoleController extends Controller {
                 return {
                     ...item,
                     route: undefined,
-                    children,
+                    children: labelledChildren,
                 };
             })
             .filter(Boolean);
@@ -726,63 +744,59 @@ export default class ConsoleController extends Controller {
     get workspaceDirectory() {
         const query = this.workspaceNavigationQuery.trim().toLocaleLowerCase();
         const currentRouteName = this.router.currentRouteName ?? '';
-        return this.mainNavigationItems.map((item) => {
-            const sections = new Map();
-            for (const child of item.children ?? []) {
-                const route = child.route ?? '';
-                let section = child.section ?? '';
-                if (item.id === 'fleet-ops') {
-                    const routeSection = route.split('.')[2];
-                    const knownSections = {
-                        operations: 'Operations',
-                        management: 'Resources',
-                        maintenance: 'Maintenance',
-                        connectivity: 'Connectivity',
-                        analytics: 'Analytics',
-                        settings: 'Settings',
-                    };
-                    section = knownSections[routeSection] ?? knownSections[child.section] ?? child.section ?? 'Extensions';
-                } else if (item.id === 'ledger' && !child.id.endsWith('-overview') && !section) {
-                    section = { billing: 'Billing', payments: 'Payments', accounting: 'Accounting', reports: 'Reports' }[route.split('.')[2]] ?? '';
-                }
-                if (!sections.has(section)) {
-                    sections.set(section, []);
-                }
-                sections.get(section).push(child);
-            }
-            const isRouteActive = (route) => Boolean(route && (currentRouteName === route || currentRouteName.startsWith(`${route}.`)));
-            const groupedSections = Array.from(sections, ([title, links]) => ({
-                title,
-                links,
-                isActive: links.some((link) => isRouteActive(link.route)),
-                // Expand only the active section or search result so the sidebar
-                // stays scannable while every installed module remains visible.
-                isExpanded: links.some((link) => isRouteActive(link.route)) || Boolean(query),
-            }));
-            if (!query || `${item.label ?? ''} ${item.title ?? ''}`.toLocaleLowerCase().includes(query)) {
-                return {
-                    ...item,
-                    sections: groupedSections,
-                    isActive: item.children?.some((child) => isRouteActive(child.route)),
-                    isExpanded: item.children?.some((child) => isRouteActive(child.route)) || Boolean(query),
-                };
+        const isRouteActive = (route) => Boolean(route && (currentRouteName === route || currentRouteName.startsWith(`${route}.`)));
+
+        // Keep every module at the sidebar's first level. Each opens one flat list
+        // of pages; do not reintroduce the engine's nested section accordions.
+        return this.mainNavigationItems.map((module) => {
+            const moduleTitle = module.label ?? module.title;
+            const moduleText = `${moduleTitle ?? ''}`.toLocaleLowerCase();
+            const children = module.children ?? [];
+            const moduleMatches = !query || moduleText.includes(query);
+
+            const isKnownModule = defaultWorkspaceModuleOrder.includes(module.id);
+            if (module.isRestricted || (!children.length && isKnownModule)) {
+                const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
+                return !query || moduleMatches || label.includes(query)
+                    ? {
+                          ...module,
+                          children: [],
+                          isRestricted: true,
+                          restrictionReason: module.restrictionReason ?? 'No pages are available for this module in your workspace',
+                          isModuleGroup: false,
+                      }
+                    : null;
             }
 
-            const filteredSections = groupedSections
-                .map((section) => {
-                    const sectionMatches = section.title.toLocaleLowerCase().includes(query);
-                    return {
-                        ...section,
-                        links: sectionMatches
-                            ? section.links
-                            : section.links.filter((link) => `${link.label ?? ''} ${link.title ?? ''} ${(link.keywords ?? []).join(' ')}`.toLocaleLowerCase().includes(query)),
-                    };
-                })
-                .filter((section) => section.links.length > 0);
-            const matchesLeaf = !item.children?.length && `${item.label ?? ''} ${item.title ?? ''}`.toLocaleLowerCase().includes(query);
-            return filteredSections.length || matchesLeaf
-                ? { ...item, sections: filteredSections, isActive: item.children?.some((child) => isRouteActive(child.route)), isExpanded: true }
-                : null;
+            if (!children.length) {
+                const label = `${module.label ?? module.title ?? ''} ${(module.keywords ?? []).join(' ')}`.toLocaleLowerCase();
+                return !query || moduleMatches || label.includes(query) ? { ...module, isModuleGroup: false } : null;
+            }
+
+            const visibleChildren = children.filter((child) => {
+                if (moduleMatches) {
+                    return true;
+                }
+                return `${child.label ?? ''} ${child.title ?? ''} ${(child.keywords ?? []).join(' ')}`.toLocaleLowerCase().includes(query);
+            });
+
+            if (!moduleMatches && !visibleChildren.length) {
+                return null;
+            }
+
+            const moduleHasActiveRoute = children.some((child) => isRouteActive(child.route));
+            const isExpanded = this.workspaceModuleExpansionWasChanged
+                ? this.expandedWorkspaceModuleId === module.id
+                : !query && moduleHasActiveRoute;
+            return {
+                ...module,
+                children: visibleChildren,
+                panelId: `workspace-module-pages-${module.id}`,
+                isModuleGroup: true,
+                isActive: moduleHasActiveRoute,
+                isExpanded,
+                isCollapsed: !isExpanded,
+            };
         }).filter(Boolean);
     }
 
