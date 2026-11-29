@@ -150,7 +150,7 @@ body[class*='console-'] :is(.tms-workflow-number, .tms-platform-task-icon) {
     color: var(--kodewaves-primary-deep);
 }
 
-body[class*='console-'] :is(.btn-primary, .tms-workspace-primary, .console-sidebar-primary-action, .next-sidebar-navigator-primary-action, .fleet-ops-control-hub-primary-action) {
+body[class*='console-'] :is(.btn-primary, .btn-magic, .tms-workspace-primary, .console-sidebar-primary-action, .next-sidebar-navigator-primary-action, .fleet-ops-control-hub-primary-action) {
     min-height: 2.45rem;
     border-color: var(--kodewaves-action);
     border-radius: 0.65rem;
@@ -159,7 +159,19 @@ body[class*='console-'] :is(.btn-primary, .tms-workspace-primary, .console-sideb
     box-shadow: 2px 3px 7px color-mix(in srgb, var(--kodewaves-action-hover) 22%, transparent), inset 0 1px 0 rgb(255 255 255 / 18%);
 }
 
-body[class*='console-'] :is(.btn-primary:hover:not(:disabled), .tms-workspace-primary:hover, .console-sidebar-primary-action:hover, .next-sidebar-navigator-primary-action:hover:not(:disabled), .fleet-ops-control-hub-primary-action:hover) {
+body[class*='console-'] :is(.btn-primary:hover:not(:disabled), .btn-magic:hover:not(:disabled), .tms-workspace-primary:hover, .console-sidebar-primary-action:hover, .next-sidebar-navigator-primary-action:hover:not(:disabled), .fleet-ops-control-hub-primary-action:hover) {
+    border-color: var(--kodewaves-action-hover);
+    background: var(--kodewaves-action-hover);
+    color: var(--kodewaves-action-ink);
+}
+
+body[class*='console-'] :is(.btn-primary:focus, .btn-magic:focus, .tms-workspace-primary:focus, .console-sidebar-primary-action:focus, .next-sidebar-navigator-primary-action:focus, .fleet-ops-control-hub-primary-action:focus) {
+    border-color: var(--kodewaves-action);
+    box-shadow: 0 0 0 3px var(--route-atlas-focus);
+    outline: 0;
+}
+
+body[class*='console-'] :is(.btn-primary:active, .btn-magic:active, .tms-workspace-primary:active, .console-sidebar-primary-action:active, .next-sidebar-navigator-primary-action:active, .fleet-ops-control-hub-primary-action:active) {
     border-color: var(--kodewaves-action-hover);
     background: var(--kodewaves-action-hover);
     color: var(--kodewaves-action-ink);
