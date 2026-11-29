@@ -1,4 +1,10 @@
-## 2026-11-29 consolidated Transport Diary redesign — in progress
+## 2026-11-29 signed-in console deployment
+
+- VPS `50.6.44.226` serves console release `td-panel-20261129` at `https://tms.kodewaves.in`. The shared console changes are on GitHub in `a4c8356`. The deploy reused the running console mount and preserved the prior contents in a rollback archive.
+- Verified in the signed-in demo workspace: the Orders board opens via its direct URL, Orders is a direct sidebar link, and Create booking opens the form while header search stays visible. This covers those desktop checks only. The full role, mobile, tenant isolation and workflow acceptance checks remain open.
+- The Orders form copy cleanup is pending a rebuild. The Fleet Ops patch also contains other worktree changes, so review its contents before committing the complete patch. See [Signed-in architecture and roadmap](SIGNED_IN_ARCHITECTURE.md) for the route and permission checks.
+
+## 2026-11-29 consolidated Transport Diary redesign — superseded deployment status
 
 - Main source tree: `E:\\ai\\aagent\\tms\\Kodewaves-TMS` on `main`. Release target: `https://tms.kodewaves.in` on VPS `50.6.44.226`; the current console still serves an older static release, so the working-tree changes have not appeared live yet.
 - The current revision replaces the scattered top-level module navigation with one role-aware left sidebar for Dashboard, Transport Operations, Finance, Warehouse, Team and Access, Integrations, Extensions, AI and Automation, Workspace Settings, and Platform Administration. It preserves route/API permission checks and keeps restricted module names visible without links.
