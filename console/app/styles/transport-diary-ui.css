@@ -2,10 +2,10 @@
 :root {
     --kodewaves-primary: #544a41;
     --kodewaves-primary-deep: #3a342e;
-    --kodewaves-primary-soft: #f1efed;
+    --kodewaves-primary-soft: #f1f2f2;
     --kodewaves-warm: #8d6c4f;
-    --kodewaves-warm-soft: #f6f2ed;
-    --kodewaves-paper: #f7f8f8;
+    --kodewaves-warm-soft: #f5f6f6;
+    --kodewaves-paper: #ffffff;
     --kodewaves-surface: #ffffff;
     --kodewaves-ink: #242424;
     --kodewaves-muted: #616161;
@@ -202,6 +202,7 @@ body[class*='console-'] :is(button, a, input, select, textarea, [tabindex]):focu
 
 /* Dashboard tiles use one neutral surface; meaning stays in labels and status badges. */
 body[class*='console-'] :is(.fleet-ops-kpi-tile-pop, .fleet-ops-pulse-tile) {
+    border: 1px solid var(--kodewaves-line) !important;
     border-color: var(--kodewaves-line) !important;
     background-color: var(--kodewaves-surface) !important;
     background-image: none !important;

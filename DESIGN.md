@@ -16,7 +16,7 @@ Transport Diary is the client-facing brand. Kodewaves appears only as software a
 | Deep accent | `#3A342E` | `#E6C9A7` | Text on light accent surfaces |
 | Accent surface | `#F1EFED` | `#3B3028` | Quiet selection and icon surfaces |
 | Clay | `#8D6C4F` | `#CF936C` | Small emphasis and active-route marker |
-| Page paper | `#F7F8F8` | `#1C1A17` | Workspace and public-site background |
+| Page paper | `#FFFFFF` | `#1C1A17` | Workspace and public-site background |
 | Raised surface | `#FFFFFF` | `#27241F` | Forms, records, menus, and panels |
 | Rule | `#E4E5E6` | `#45413A` | Tables and separators |
 | Body ink | `#242424` | `#F2ECE4` | Primary text |

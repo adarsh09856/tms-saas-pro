@@ -2,10 +2,10 @@
 :root {
     --kodewaves-primary: #544a41;
     --kodewaves-primary-deep: #3a342e;
-    --kodewaves-primary-soft: #f1efed;
+    --kodewaves-primary-soft: #f1f2f2;
     --kodewaves-warm: #8d6c4f;
-    --kodewaves-warm-soft: #f6f2ed;
-    --kodewaves-paper: #f7f8f8;
+    --kodewaves-warm-soft: #f5f6f6;
+    --kodewaves-paper: #ffffff;
     --kodewaves-surface: #ffffff;
     --kodewaves-ink: #242424;
     --kodewaves-muted: #616161;
@@ -1054,7 +1054,7 @@ body[data-theme] .tms-admin-schedule-view { display: grid; gap: 1rem; padding: 1
 body[data-theme] .tms-admin-schedule-view .next-table-wrapper { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 body[data-theme] .tms-admin-schedule-view table { min-width: 48rem; width: 100%; }
 body[data-theme] .tms-admin-data-panel { overflow: hidden; border: 1px solid var(--kodewaves-line); border-radius: 0.875rem; background: #fff; box-shadow: 0 3px 14px rgb(15 23 42 / 5%); }
-body[data-theme] .tms-admin-data-panel-intro { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--kodewaves-line); background: #f8fafc; }
+body[data-theme] .tms-admin-data-panel-intro { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--kodewaves-line); background: var(--kodewaves-paper); }
 body[data-theme] .tms-admin-data-panel-intro h2 { margin: 0; color: var(--kodewaves-ink); font-size: 0.98rem; font-weight: 730; letter-spacing: -0.015em; }
 body[data-theme] .tms-admin-data-panel-intro p { margin: 0.3rem 0 0; color: var(--kodewaves-muted); font-size: 0.8rem; line-height: 1.5; }
 body[data-theme] .tms-admin-page .table-wrapper { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
