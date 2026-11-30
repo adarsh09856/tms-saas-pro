@@ -6,7 +6,7 @@ Scope: every signed-in web panel. Transport Diary's workflows and branding deter
 
 | Element | Design decision |
 | --- | --- |
-| Color | White panels and navigation, cool near-white canvas (#F6F8FA), slate text (#17212E), subtle borders (#E1E6EC), muted terracotta (#A84C2B) for primary actions, pale terracotta (#FFF0E9) for selection. Reserve green, amber and red for status. Use text and icons alongside color. |
+| Color | White panels and navigation, cool near-white canvas (#F6F8FA), slate text (#17212E), subtle borders (#E1E6EC), charcoal (#3D4249) for primary actions, and pale gray (#F0F1F2) for selection. Use green, amber and red for status, with matching text or icons. |
 | Header | Logo and Transport Diary wordmark on the left, workspace search centered, one Create booking action, then notifications, organization and profile. Give search a flexible width so utilities stay reachable. At phone widths use labeled icon controls and an expandable search field. |
 | Sidebar | Dashboard first, followed by static section headings and direct links for all installed modules the role may use. Remove nested menus, duplicate links and secondary sidebars. Keep one scroll area. Desktop stays open. Phones use the same navigation in a drawer with a keyboard accessible close control. |
 | Page header | Page title, optional context such as a record count, and a primary action if the page needs one. Use one Create booking action when the global action is already present. Put view switches beside the list they affect. |

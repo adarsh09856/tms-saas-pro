@@ -1,25 +1,4 @@
-/* Transport Diary shared panel styles: light surfaces with restrained terracotta actions. */
-:root {
-    --kodewaves-primary: #b65b32;
-    --kodewaves-primary-deep: #8e4325;
-    --kodewaves-primary-soft: #fff1e8;
-    --kodewaves-warm: #c8784e;
-    --kodewaves-warm-soft: #fbf4ef;
-    --kodewaves-paper: #f5f6f5;
-    --kodewaves-surface: #fff;
-    --kodewaves-ink: #252522;
-    --kodewaves-muted: #66645f;
-    --kodewaves-line: #e3e3df;
-    --kodewaves-action: #b65b32;
-    --kodewaves-action-hover: #934526;
-    --kodewaves-action-ink: #fff;
-    --brand-primary-color: var(--kodewaves-primary);
-    --td-surface-shadow: 0 1px 3px rgb(32 28 24 / 7%);
-    --td-surface-highlight: #fff;
-    --td-overlay-shadow: 0 10px 28px rgb(32 28 24 / 16%);
-    --td-header-height: 4.5rem;
-}
-
+/* Shared controls and surfaces for the Transport Diary console. */
 body:is([class*='console-'], :has(.console-workspace-sidebar)) {
     --route-atlas-primary: var(--kodewaves-action);
     --route-atlas-primary-hover: var(--kodewaves-action-hover);
@@ -139,12 +118,10 @@ body:is([class*='console-'], :has(.console-workspace-sidebar))
     :is(.btn-primary, .btn-magic, .tms-workspace-primary, .console-sidebar-primary-action, .next-sidebar-navigator-primary-action, .fleet-ops-control-hub-primary-action) {
     min-height: 2.45rem;
     border-color: var(--kodewaves-action);
-    border-radius: 0.65rem;
+    border-radius: 0.45rem;
     background: var(--kodewaves-action);
     color: var(--kodewaves-action-ink);
-    box-shadow:
-        2px 3px 7px color-mix(in srgb, var(--kodewaves-action-hover) 22%, transparent),
-        inset 0 1px 0 rgb(255 255 255 / 18%);
+    box-shadow: none;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar))
@@ -305,12 +282,46 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(table, .table
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(table, .table, .next-table) thead {
-    background: color-mix(in srgb, var(--kodewaves-paper) 72%, var(--kodewaves-surface));
+    background: var(--kodewaves-paper);
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(table, .table, .next-table) thead th {
+    color: var(--kodewaves-ink);
+    font-weight: 650;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(table, .table, .next-table) tbody tr:focus-within {
+    background: var(--kodewaves-primary-soft);
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) ::selection {
     background: color-mix(in srgb, var(--kodewaves-primary) 24%, white);
     color: var(--kodewaves-ink);
+}
+
+/* Finance, Warehouse and AI use the same compact page introduction. */
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-module-intro {
+    margin: 0;
+    padding: 1.15rem clamp(1rem, 3vw, 2rem);
+    border: 0;
+    border-bottom: 1px solid var(--kodewaves-line);
+    border-radius: 0;
+    background: var(--kodewaves-surface);
+    box-shadow: none;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-module-intro h2 {
+    margin: 0 0 0.3rem;
+    color: var(--kodewaves-ink);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-module-intro p {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--kodewaves-muted);
+    line-height: 1.5;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-plan-guidance {
