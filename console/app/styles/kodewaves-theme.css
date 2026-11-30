@@ -1,23 +1,23 @@
 /* stylelint-disable no-descending-specificity -- Theme and interaction states intentionally override upstream console selectors. */
 :root {
-    --kodewaves-primary: #b65b32;
-    --kodewaves-primary-deep: #934526;
-    --kodewaves-primary-soft: #fff1e8;
-    --kodewaves-warm: #71675f;
-    --kodewaves-warm-soft: #f5f3ef;
+    --kodewaves-primary: #30343a;
+    --kodewaves-primary-deep: #202327;
+    --kodewaves-primary-soft: #f0f1f2;
+    --kodewaves-warm: #646a70;
+    --kodewaves-warm-soft: #f5f6f7;
     --kodewaves-paper: #f5f6f5;
     --kodewaves-surface: #ffffff;
     --kodewaves-ink: #252522;
     --kodewaves-muted: #66645f;
     --kodewaves-line: #e3e3df;
-    --kodewaves-action: #b65b32;
-    --kodewaves-action-hover: #934526;
+    --kodewaves-action: #30343a;
+    --kodewaves-action-hover: #202327;
     --kodewaves-action-ink: #ffffff;
     --route-atlas-primary: var(--kodewaves-action);
     --route-atlas-primary-hover: var(--kodewaves-action-hover);
     --route-atlas-primary-soft: var(--kodewaves-primary-soft);
     --route-atlas-primary-border: var(--kodewaves-action);
-    --route-atlas-focus: rgb(182 91 50 / 20%);
+    --route-atlas-focus: rgb(48 52 58 / 20%);
     --td-surface-shadow: 0 1px 3px rgb(32 28 24 / 7%);
     --td-overlay-shadow: 0 10px 28px rgb(32 28 24 / 16%);
     --td-header-height: 4.5rem;

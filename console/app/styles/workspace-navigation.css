@@ -322,7 +322,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) {
-    border-color: #f0d1bd;
+    border-color: #d9dce0;
     background: var(--kodewaves-primary-soft) !important;
     color: var(--kodewaves-primary-deep) !important;
     font-weight: 650;
@@ -494,7 +494,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.btn-secondar
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.next-map-container-view-switch > button.active, .ui-tabs .nav-item.active, .ui-tabs .ui-tab.active, .nav-tabs .nav-link.active) {
-    border-color: #f0d1bd !important;
+    border-color: #d9dce0 !important;
     background: var(--kodewaves-primary-soft) !important;
     color: var(--kodewaves-primary-deep) !important;
 }
@@ -578,6 +578,50 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
     body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-utilities,
     body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-tray {
         gap: 0.35rem;
+    }
+}
+
+@media (width <= 1023px) and (width >= 768px) {
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header {
+        grid-template-columns: minmax(0, 1fr) max-content;
+        grid-template-rows: auto auto;
+        gap: 0.45rem 0.75rem;
+        padding-block: 0.55rem;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header .next-view-header-left {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header .next-view-header-right {
+        grid-column: 2;
+        grid-row: 1;
+        width: max-content;
+        max-width: 100%;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: min(100%, 42rem);
+        justify-self: center;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-create-booking span,
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-org-name {
+        display: none;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-create-booking {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        padding-inline: 0.35rem;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-utilities,
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-tray {
+        gap: 0.3rem;
     }
 }
 
@@ -667,14 +711,14 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
         box-shadow: var(--td-overlay-shadow);
     }
 
-    body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.console-workspace-sidebar.sidebar-hidden {
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.console-workspace-sidebar:is(.sidebar-hidden, .sidebar-hide) {
         width: 0 !important;
         min-width: 0 !important;
         max-width: 0 !important;
         flex: 0 0 0 !important;
         transform: translateX(-100%) !important;
         visibility: hidden !important;
-        pointer-events: none;
+        pointer-events: none !important;
     }
 }
 
@@ -754,7 +798,7 @@ body[data-theme='dark']:is([class*='console-'], :has(.console-workspace-sidebar)
 
 /* Fleetbase ships blue utility classes; keep the product's actions on one quiet accent. */
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is([class*='bg-blue-']) {
-    border-color: #f0d1bd !important;
+    border-color: #d9dce0 !important;
     background-color: var(--kodewaves-primary-soft) !important;
     color: var(--kodewaves-primary-deep) !important;
 }
@@ -776,7 +820,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is([class*='text
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is([class*='border-blue-']) {
-    border-color: #f0d1bd !important;
+    border-color: #d9dce0 !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button[class*='focus:ring-blue-'], input[class*='focus:ring-blue-'], select[class*='focus:ring-blue-']):focus {
