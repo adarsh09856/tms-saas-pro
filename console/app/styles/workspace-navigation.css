@@ -397,7 +397,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-sidebar-
     display: none !important;
 }
 
-body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.console-workspace-sidebar.sidebar-hidden {
+body:is([class*='console-'], :has(.console-workspace-sidebar)):not(:has(.next-topbar-map)) .next-view-container > nav.console-workspace-sidebar.sidebar-hidden {
     position: relative !important;
     inset: auto !important;
     width: 15.5rem !important;
@@ -601,6 +601,10 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
 
     body:has(.next-topbar-map) .next-map-container-topbar {
         padding-inline-start: 3.25rem;
+    }
+
+    body:has(.next-topbar-map):has(.console-workspace-sidebar:not(.sidebar-hidden, .sidebar-hide)) .next-view-header .console-header-sidebar-toggle {
+        inset-inline-start: 16.15rem;
     }
 }
 
