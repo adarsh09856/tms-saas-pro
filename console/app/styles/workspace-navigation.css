@@ -584,7 +584,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
     }
 }
 
-@media (width <= 1023px) and (width >= 768px) {
+@media (width <= 1440px) and (width >= 768px) {
     body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header {
         grid-template-columns: minmax(0, 1fr) max-content;
         grid-template-rows: auto auto;
