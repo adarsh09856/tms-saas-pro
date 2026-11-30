@@ -148,6 +148,11 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-s
     color: #77736e;
 }
 
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-search input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-search kbd {
     flex: none;
     padding: 0.14rem 0.35rem;
