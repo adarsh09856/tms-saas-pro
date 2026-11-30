@@ -6,22 +6,22 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Explore Transport Diary and start setting up a transport company workspace.">
   <title>Explore Transport Diary | Get started</title>
-  <link rel="stylesheet" href="/public-assets/styles.css?v=20261129-white">
+  <link rel="stylesheet" href="/public-assets/styles.css?v=20261130-transport-diary">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="topline"><div class="wrap"><span>Transport work, connected from booking to delivery</span><a href="/services">Explore the platform <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
   <header class="header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="/" aria-label="Transport Diary home"><img src="/public-assets/images/transport-diary-logo.svg?v=20261129-clay" alt="Transport Diary" width="218" height="47"></a>
+      <a class="brand" href="/" aria-label="Transport Diary home"><img src="/public-assets/images/transport-diary-logo.svg?v=20261130-brand" alt="Transport Diary" width="218" height="47"></a>
       <div class="nav-links"><a href="/services">Platform</a><a href="/#workflow">How it works</a><a href="/services#plans">Plans</a><a href="/about">About</a><a href="/contact" aria-current="page">Get started</a></div>
       <div class="nav-actions"><a class="nav-login" href="/auth">Sign in</a><a class="button" href="/onboard">Create workspace</a></div>
     </nav>
   </header>
   <main id="main-content">
-    <section class="page-hero"><div class="wrap"><h1>See Transport Diary in action</h1><p>Request a walkthrough to see how bookings, dispatch, fleet and finance fit your company’s day-to-day work.</p></div></section>
+    <section class="page-hero"><div class="wrap"><p class="eyebrow">Get started</p><h1>See Transport Diary in action</h1><p>Request a walkthrough to explore how bookings, dispatch, fleet, delivery and finance fit your company’s day-to-day work. Plans are quoted and billed in Indian rupees (₹).</p></div></section>
     <section class="section"><div class="wrap content-grid">
-      <article class="prose"><h2>Request a walkthrough</h2><p>Tell us a little about your transport operation. We’ll review your request and follow up about a guided product walkthrough.</p><p><a class="text-link" href="/services">Review platform capabilities</a></p></article>
+      <article class="prose"><h2>Talk through your transport workflow</h2><p>Tell us a little about your company and the work your team handles. Kodewaves will review your request and follow up about a guided Transport Diary walkthrough and INR pricing.</p><p><a class="text-link" href="/services">Review platform capabilities</a></p><h2>Prefer to get started now?</h2><p>You can create a company workspace and begin setup online.</p><p><a class="button outline" href="/onboard">Create a company workspace</a></p></article>
       <aside class="contact-box"><h3>Walkthrough request</h3>
         <form id="walkthrough-form" class="walkthrough-form" action="/int/v1/public/walkthrough-requests" method="post" novalidate>
           <label for="walkthrough-name">Your name</label><input id="walkthrough-name" name="name" autocomplete="name" maxlength="160" required>
@@ -36,9 +36,9 @@
     </div></section>
   </main>
   <footer class="footer"><div class="wrap footer-main">
-    <div><a class="brand footer-brand" href="/" aria-label="Transport Diary home"><img src="/public-assets/images/transport-diary-logo.svg?v=20261129-clay" alt="Transport Diary" width="186" height="40"></a><p>Transport operations, connected.</p></div>
+    <div><a class="brand footer-brand" href="/" aria-label="Transport Diary home"><img src="/public-assets/images/transport-diary-logo.svg?v=20261130-brand" alt="Transport Diary" width="186" height="40"></a><p>Transport operations, connected.</p></div>
     <div class="footer-links"><div><strong>Platform</strong><a href="/services">Capabilities</a><a href="/services#plans">Plans</a><a href="/onboard">Create workspace</a></div><div><strong>Company</strong><a href="/about">About Transport Diary</a><a href="/contact" aria-current="page">Get started</a><a href="/auth">Workspace sign in</a></div></div>
-  </div><div class="wrap footer-bottom"><span>© 2026 Transport Diary</span><span>Transport management for transport teams and companies.</span></div></footer>
+  </div><div class="wrap footer-bottom"><span>© 2026 Transport Diary · A service by Kodewaves</span><span>Transport management for teams across India.</span></div></footer>
   <script>
     (() => {
       const form = document.getElementById('walkthrough-form');
@@ -56,8 +56,16 @@
             headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
             body: JSON.stringify(Object.fromEntries(new FormData(form)))
           });
-          const result = await response.json();
-          if (!response.ok) throw new Error(result.message || 'We could not send your request. Please try again.');
+          const responseText = await response.text();
+          let result = {};
+          try {
+            result = responseText ? JSON.parse(responseText) : {};
+          } catch {
+            // A proxy or server error page may be HTML; keep that detail out of the form.
+          }
+          if (response.status !== 201 || typeof result?.message !== 'string') {
+            throw new Error(!response.ok && typeof result?.message === 'string' ? result.message : 'We could not confirm your request. Please try again.');
+          }
           form.reset();
           status.textContent = 'Thanks. Your request has been received, and our team will follow up.';
         } catch (error) {

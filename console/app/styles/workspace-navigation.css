@@ -1,35 +1,8 @@
 /* Signed-in Transport Diary shell, matched to the NShine walkthrough's light ERP panels. */
-:root {
-    --kodewaves-primary: #3d4249;
-    --kodewaves-primary-deep: #292d33;
-    --kodewaves-primary-soft: #f0f1f2;
-    --kodewaves-warm: #626973;
-    --kodewaves-warm-soft: #f4f5f6;
-    --kodewaves-paper: #f6f8fa;
-    --kodewaves-surface: #fff;
-    --kodewaves-ink: #17212e;
-    --kodewaves-muted: #66645f;
-    --kodewaves-line: #e1e6ec;
-    --kodewaves-action: var(--kodewaves-primary);
-    --kodewaves-action-hover: #292d33;
-    --kodewaves-action-ink: #fff;
-    --brand-primary-color: var(--kodewaves-primary);
-    --route-atlas-primary: var(--kodewaves-action);
-    --route-atlas-primary-hover: var(--kodewaves-action-hover);
-    --route-atlas-primary-soft: var(--kodewaves-primary-soft);
-    --route-atlas-primary-border: var(--kodewaves-action);
-    --route-atlas-focus: rgb(61 66 73 / 18%);
-    --td-surface-shadow: 0 1px 3px rgb(32 28 24 / 7%);
-    --td-overlay-shadow: 0 10px 28px rgb(32 28 24 / 16%);
-    --td-header-height: 4.5rem;
-
-    color-scheme: light;
-}
-
 body:is([class*='console-'], :has(.console-workspace-sidebar)) {
     background: var(--kodewaves-paper) !important;
     color: var(--kodewaves-ink) !important;
-    color-scheme: light;
+    color-scheme: light !important;
     accent-color: var(--kodewaves-primary);
 }
 
@@ -48,7 +21,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-
     position: relative;
     z-index: 1501;
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 27rem) minmax(max-content, 1fr);
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 27rem) minmax(max-content, 1fr);
     align-items: center;
     gap: 1rem;
     min-height: var(--td-header-height);
@@ -153,6 +126,12 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-s
     box-shadow: none;
 }
 
+body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header .console-header-search input:focus-visible {
+    border-color: transparent !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-search kbd {
     flex: none;
     padding: 0.14rem 0.35rem;
@@ -232,6 +211,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-contai
     width: 15.5rem;
     min-width: 15.5rem;
     max-width: 15.5rem;
+    overflow: hidden !important;
     border-right: 1px solid var(--kodewaves-line) !important;
     background: #fff !important;
     box-shadow: none !important;
@@ -342,9 +322,9 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) {
-    border-color: #d9dce0;
+    border-color: #f0d1bd;
     background: var(--kodewaves-primary-soft) !important;
-    color: #292d33 !important;
+    color: var(--kodewaves-primary-deep) !important;
     font-weight: 650;
     box-shadow: none !important;
 }
@@ -360,7 +340,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) > svg {
-    color: #3d4249;
+    color: var(--kodewaves-primary-deep);
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory .next-nav-item > span {
@@ -402,16 +382,17 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-sidebar-
     display: none !important;
 }
 
-body:is([class*='console-'], :has(.console-workspace-sidebar)):not(:has(.next-topbar-map)) .next-view-container > nav.console-workspace-sidebar.sidebar-hidden {
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.console-workspace-sidebar:is(.sidebar-hidden, .sidebar-hide, .sidebar-minimized) {
     position: relative !important;
     inset: auto !important;
     width: 15.5rem !important;
     min-width: 15.5rem !important;
     max-width: 15.5rem !important;
     flex: 0 0 15.5rem !important;
+    margin-right: 0 !important;
     transform: none !important;
     visibility: visible !important;
-    pointer-events: auto;
+    pointer-events: auto !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar))
@@ -513,20 +494,20 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.btn-secondar
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.next-map-container-view-switch > button.active, .ui-tabs .nav-item.active, .ui-tabs .ui-tab.active, .nav-tabs .nav-link.active) {
-    border-color: #d9dce0 !important;
-    background: #f0f1f2 !important;
-    color: #292d33 !important;
+    border-color: #f0d1bd !important;
+    background: var(--kodewaves-primary-soft) !important;
+    color: var(--kodewaves-primary-deep) !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar))
     :is(.next-map-container-view-switch > button:not(.active):hover, .ui-tabs .nav-item:not(.active):hover, .ui-tabs .ui-tab:not(.active):hover, .nav-tabs .nav-link:not(.active):hover) {
-    color: #292d33 !important;
+    color: var(--kodewaves-primary-deep) !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .org-badge {
-    border: 1px solid #d9dce0;
-    background: #f0f1f2 !important;
-    color: #292d33 !important;
+    border: 1px solid var(--kodewaves-line);
+    background: var(--kodewaves-warm-soft) !important;
+    color: var(--kodewaves-ink) !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.ember-basic-dropdown-content.console-header-dropdown-layer, .snm-customizer-panel, .modal-content) {
@@ -535,6 +516,10 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.ember-basic-
     background: #fff;
     color: var(--kodewaves-ink);
     box-shadow: var(--td-overlay-shadow);
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .ember-basic-dropdown-content.console-header-dropdown-layer {
+    z-index: 1605 !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .snm-customizer-backdrop {
@@ -547,6 +532,11 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .snm-customizer-p
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-content-overlay {
     z-index: 1400 !important;
+}
+
+body:has(.next-topbar-map) .next-map-container-topbar {
+    position: relative;
+    z-index: 1402;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .chat-inbox-overlay {
@@ -572,7 +562,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
 
 @media (width <= 1200px) and (width >= 768px) {
     body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header {
-        grid-template-columns: minmax(0, 1fr) minmax(8rem, 23vw) minmax(0, 1fr);
+        grid-template-columns: max-content minmax(0, 1fr) max-content;
         gap: 0.65rem;
         padding-inline: 0.75rem;
     }
@@ -594,22 +584,6 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
 @media (width >= 768px) and (hover: hover) and (pointer: fine) {
     body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-sidebar-toggle {
         display: none;
-    }
-
-    body:has(.next-topbar-map) .next-view-header .console-header-sidebar-toggle {
-        position: absolute;
-        inset-block-start: calc(100% + 0.25rem);
-        inset-inline-start: 0.65rem;
-        display: flex;
-        margin: 0;
-    }
-
-    body:has(.next-topbar-map) .next-map-container-topbar {
-        padding-inline-start: 3.25rem;
-    }
-
-    body:has(.next-topbar-map):has(.console-workspace-sidebar:not(.sidebar-hidden, .sidebar-hide)) .next-view-header .console-header-sidebar-toggle {
-        inset-inline-start: 16.15rem;
     }
 }
 
@@ -666,7 +640,8 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
     }
 
     body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-create-booking span,
-    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-org-name {
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-org-name,
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-header-search kbd {
         display: none;
     }
 
@@ -701,4 +676,109 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
         visibility: hidden !important;
         pointer-events: none;
     }
+}
+
+/* Keep legacy dark preferences from changing any authenticated workspace surface. */
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar)) {
+    background: var(--kodewaves-paper) !important;
+    color: var(--kodewaves-ink) !important;
+    color-scheme: light !important;
+}
+
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar))
+    :is(header.next-view-header, .next-view-container, .next-view-container > main, .next-view-container > nav, .next-content, .next-view-section,
+        .next-view-section-content, .console-dashboard-page, .next-content-panel, .content-panel, .next-content-card, .card, .panel,
+        .admin-dashboard-widget, .tms-admin-data-panel, .tms-company-detail-card, .tms-company-admin-shell, .fleet-ops-control-hub-panel,
+        .fleet-ops-control-hub-kpi) {
+    border-color: var(--kodewaves-line) !important;
+    background: var(--kodewaves-paper) !important;
+    color: var(--kodewaves-ink) !important;
+    color-scheme: light !important;
+}
+
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar))
+    :is(.next-view-header, .next-view-container > nav.next-sidebar, .next-view-section-header, .next-content-panel-header, .content-panel-header,
+        .dropdown-menu, .next-dd-menu, .modal-content) {
+    border-color: var(--kodewaves-line) !important;
+    background: #fff !important;
+    color: var(--kodewaves-ink) !important;
+}
+
+body[data-theme='dark']:is([class*='console-'], :has(.console-workspace-sidebar))
+    :is(.btn-primary, .fb-button-primary, .tms-workspace-primary, .next-sidebar-navigator-primary-action) {
+    border-color: var(--kodewaves-action) !important;
+    background: var(--kodewaves-action) !important;
+    color: #fff !important;
+}
+
+/* Neutralize upstream dark utility classes across every signed-in module. */
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar))
+    :is(
+        .card-header,
+        .panel-heading,
+        .next-content-card-header,
+        .next-content-panel-header,
+        .next-view-section-header,
+        .next-view-section-subheader,
+        .dropdown-menu,
+        .next-dd-menu,
+        .modal-content,
+        .next-content-overlay-panel,
+        [class*='dark:bg-gray-'],
+        [class*='dark:bg-slate-'],
+        [class*='dark:bg-zinc-'],
+        [class*='dark:bg-neutral-']
+    ) {
+    border-color: var(--kodewaves-line) !important;
+    background-color: #fff !important;
+    color: var(--kodewaves-ink) !important;
+    color-scheme: light !important;
+}
+
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar))
+    :is(input, select, textarea, .form-input, .form-control) {
+    border-color: var(--kodewaves-line) !important;
+    background-color: #fff !important;
+    color: var(--kodewaves-ink) !important;
+}
+
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar))
+    :is([class*='dark:text-gray-'], [class*='dark:text-slate-'], [class*='dark:text-zinc-'], [class*='dark:text-neutral-'], [class*='dark:text-white']) {
+    color: var(--kodewaves-ink) !important;
+}
+
+:is(body[data-theme='dark'], body.dark, html.dark body):is([class*='console-'], :has(.console-workspace-sidebar))
+    :is([class*='dark:border-gray-'], [class*='dark:border-slate-'], [class*='dark:border-zinc-'], [class*='dark:border-neutral-']) {
+    border-color: var(--kodewaves-line) !important;
+}
+
+/* Fleetbase ships blue utility classes; keep the product's actions on one quiet accent. */
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is([class*='bg-blue-']) {
+    border-color: #f0d1bd !important;
+    background-color: var(--kodewaves-primary-soft) !important;
+    color: var(--kodewaves-primary-deep) !important;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button[class*='bg-blue-'], a[class*='bg-blue-'], [role='button'][class*='bg-blue-']) {
+    border-color: var(--kodewaves-action) !important;
+    background-color: var(--kodewaves-action) !important;
+    color: #fff !important;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button[class*='hover:bg-blue-']:hover, a[class*='hover:bg-blue-']:hover, [role='button'][class*='hover:bg-blue-']:hover) {
+    border-color: var(--kodewaves-action-hover) !important;
+    background-color: var(--kodewaves-action-hover) !important;
+    color: #fff !important;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is([class*='text-blue-']) {
+    color: var(--kodewaves-primary-deep) !important;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is([class*='border-blue-']) {
+    border-color: #f0d1bd !important;
+}
+
+body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button[class*='focus:ring-blue-'], input[class*='focus:ring-blue-'], select[class*='focus:ring-blue-']):focus {
+    --tw-ring-color: var(--route-atlas-focus) !important;
 }

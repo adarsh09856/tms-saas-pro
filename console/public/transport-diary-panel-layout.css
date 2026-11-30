@@ -1,26 +1,26 @@
 /* Transport Diary booking composer: a calm, readable surface over the map. */
 .console-fleet-ops-operations-orders-index-new .next-content-overlay:has(.new-order-panel) {
-    color: #172b3a;
+    color: var(--kodewaves-ink);
 }
 
 @media (width >= 1024px) {
     .console-fleet-ops-operations-orders-index-new .next-content-overlay-panel-container:has(> .new-order-panel) {
-        width: min(43rem, calc(100vw - 16rem)) !important;
+        width: min(43rem, max(25rem, 43vw)) !important;
         max-width: 100%;
     }
 }
 
 @media (width >= 768px) and (width < 1024px) {
     .console-fleet-ops-operations-orders-index-new .next-content-overlay-panel-container:has(> .new-order-panel) {
-        width: min(40rem, calc(100vw - 15rem)) !important;
+        width: min(39rem, max(22rem, 39vw)) !important;
         max-width: 100%;
     }
 }
 
 .console-fleet-ops-operations-orders-index-new .next-content-overlay-panel.new-order-panel {
     background: #fff;
-    border-left: 1px solid #e5e9ed;
-    box-shadow: -12px 0 32px rgb(20 38 54 / 8%);
+    border-left: 1px solid var(--kodewaves-line);
+    box-shadow: -8px 0 24px rgb(32 28 24 / 8%);
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-header {
@@ -30,7 +30,7 @@
     padding: 0.8rem 1.25rem;
     gap: 0.75rem;
     background: #fff;
-    border-bottom: 1px solid #e8edf0;
+    border-bottom: 1px solid var(--kodewaves-line);
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-view-header-left {
@@ -39,7 +39,7 @@
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-title {
-    color: #17364a;
+    color: var(--kodewaves-ink);
     font-size: 1.05rem;
     font-weight: 650;
     line-height: 1.3;
@@ -57,19 +57,19 @@
     min-height: 2.4rem;
     padding-inline: 0.9rem;
     border-radius: 0.45rem;
-    box-shadow: 0 1px 2px rgb(20 38 54 / 12%);
+    box-shadow: none;
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-cancel-button {
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 0.45rem;
-    color: #5c6b77;
+    color: var(--kodewaves-muted);
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-cancel-button:hover {
-    background: #f1f5f7;
-    color: #17364a;
+    background: var(--kodewaves-warm-soft);
+    color: var(--kodewaves-ink);
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-overlay-panel-body {
@@ -93,10 +93,10 @@
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-panel-wrapper.bordered-top {
     overflow: visible;
-    border: 1px solid #e5e9ed;
+    border: 1px solid var(--kodewaves-line);
     border-radius: 0.65rem;
     background: #fff;
-    box-shadow: 0 1px 2px rgb(20 38 54 / 3%);
+    box-shadow: none;
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-panel-wrapper.bordered-top + .next-content-panel-wrapper.bordered-top {
@@ -106,14 +106,14 @@
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-panel-header {
     min-height: 3.25rem;
     padding: 0.75rem 1rem;
-    background: #f8fafb;
-    border-bottom: 1px solid #edf0f2;
+    background: #faf9f7;
+    border-bottom: 1px solid var(--kodewaves-line);
     border-radius: 0.65rem 0.65rem 0 0;
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .next-content-panel-header-left,
 .console-fleet-ops-operations-orders-index-new .new-order-panel .panel-title {
-    color: #17364a;
+    color: var(--kodewaves-ink);
     font-size: 0.9rem;
     font-weight: 650;
 }
@@ -134,7 +134,7 @@
 .console-fleet-ops-operations-orders-index-new .new-order-panel .input-group label,
 .console-fleet-ops-operations-orders-index-new .new-order-panel .input-group .input-label {
     margin-bottom: 0.4rem;
-    color: #344b5c;
+    color: #514c47;
     font-size: 0.78rem;
     font-weight: 600;
     line-height: 1.35;
@@ -146,11 +146,11 @@
 .console-fleet-ops-operations-orders-index-new .new-order-panel select,
 .console-fleet-ops-operations-orders-index-new .new-order-panel textarea {
     min-height: 2.55rem;
-    border-color: #d7e0e6;
+    border-color: var(--kodewaves-line);
     border-radius: 0.45rem;
     background-color: #fff;
-    color: #172b3a;
-    box-shadow: 0 1px 2px rgb(20 38 54 / 3%);
+    color: var(--kodewaves-ink);
+    box-shadow: none;
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel .form-input:focus,
@@ -158,8 +158,8 @@
 .console-fleet-ops-operations-orders-index-new .new-order-panel input:focus,
 .console-fleet-ops-operations-orders-index-new .new-order-panel select:focus,
 .console-fleet-ops-operations-orders-index-new .new-order-panel textarea:focus {
-    border-color: #6b9ab2;
-    outline: 2px solid rgb(66 126 158 / 16%);
+    border-color: var(--kodewaves-action);
+    outline: 2px solid var(--route-atlas-focus);
     outline-offset: 0;
 }
 
@@ -168,9 +168,9 @@
 }
 
 .console-fleet-ops-operations-orders-index-new .new-order-panel [data-test-waypoint-row] {
-    border-color: #dfe6eb;
+    border-color: var(--kodewaves-line);
     border-radius: 0.55rem;
-    background: #fbfcfd;
+    background: #faf9f7;
     box-shadow: none;
 }
 

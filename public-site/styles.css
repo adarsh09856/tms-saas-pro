@@ -280,3 +280,62 @@ p { margin: 0 0 16px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+/* Transport Diary homepage: restrained light ERP presentation. */
+.home-page {
+  --home-ink: #252522;
+  --home-muted: #66645f;
+  --home-accent: #b65b32;
+  --home-accent-deep: #934526;
+  --home-paper: #f5f3ef;
+  --home-line: #e3e3df;
+}
+.home-page .topline { background: #443a33; }
+.home-page .header { background: #fff; }
+.home-page .hero { padding: clamp(56px, 7vw, 88px) 0 clamp(64px, 7vw, 88px); background: var(--home-paper); }
+.home-page .hero::before { display: none; }
+.home-page .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 68px); }
+.home-page .hero-copy { max-width: 600px; }
+.home-page .hero-copy h1 { max-width: 620px; margin-bottom: 20px; color: var(--home-ink); font-size: clamp(3rem, 5.4vw, 4.6rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; }
+.home-page .hero-copy h1 span { color: var(--home-accent); }
+.home-page .hero-copy > p { max-width: 500px; color: var(--home-muted); font-size: 1.05rem; line-height: 1.65; }
+.home-page .hero-actions { gap: 12px; margin-top: 26px; }
+.home-page .button { border-color: var(--home-accent); border-radius: 6px; background: var(--home-accent); box-shadow: none; }
+.home-page .button:hover { border-color: var(--home-accent-deep); background: var(--home-accent-deep); }
+.home-page .hero-actions .button { min-height: 48px; padding-inline: 18px; }
+.home-page .hero-actions .button.outline { border-color: var(--home-line); background: #fff; color: var(--home-ink); box-shadow: none; }
+.home-page .hero-actions .button.outline:hover { border-color: #c9bdb4; background: #faf9f7; }
+.home-page .hero-note { gap: 9px; margin-top: 20px; color: var(--home-muted); font-size: .82rem; }
+.home-page .note-check { border-color: #d9d0c8; background: #fff; color: var(--home-accent); }
+.home-page .product-preview { padding: 14px; border: 1px solid var(--home-line); border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgb(37 37 34 / 8%); transform: none; }
+.home-page .product-preview img { border: 1px solid var(--home-line); border-radius: 6px; box-shadow: none; }
+.home-page .product-preview figcaption { padding-inline: 2px; color: var(--home-muted); }
+.home-page .preview-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px 3px; color: var(--home-muted); font-size: .72rem; font-weight: 650; }
+.home-page .preview-label > span { width: 7px; height: 7px; border-radius: 50%; background: var(--home-accent); }
+.home-page .home-proof { padding-block: 19px; border-color: var(--home-line); background: #fff; }
+.home-page .home-proof .proof-grid > span { color: var(--home-muted); font-size: .62rem; letter-spacing: .1em; }
+.home-page .home-proof .proof-grid b { color: var(--home-ink); font-size: .94rem; }
+.home-page .home-proof .proof-grid i { color: var(--home-accent); }
+.home-page .section-head h2, .home-page .roles h2, .home-page .automation-section h2 { color: var(--home-ink); }
+.home-page .roles { background: #fff; }
+.home-page .modules, .home-page .automation-section { background: var(--home-paper); }
+.home-page .modules h2, .home-page .modules p { color: var(--home-ink); }
+.home-page .modules p { color: var(--home-muted); }
+.home-page .module { border-color: var(--home-line); background: #fff; color: var(--home-ink); }
+.home-page .plan-panel { border-color: var(--home-line); border-radius: 8px; background: #fff; }
+.home-page .plan-section .button { box-shadow: none; }
+.home-page .band { border: 0; background: #443a33; color: #fff; }
+.home-page .band h2 { color: #fff; }
+.home-page .band .button { border-color: #f5f3ef; background: #f5f3ef; color: #252522; box-shadow: none; }
+.home-page .band .button:hover { border-color: #e8e1da; background: #e8e1da; }
+@media (max-width: 1000px) {
+  .home-page .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .home-page .hero-copy h1 { font-size: clamp(2.8rem, 5.6vw, 4rem); }
+}
+@media (max-width: 760px) {
+  .home-page .hero { padding-block: 48px 56px; }
+  .home-page .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .home-page .hero-copy h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
+  .home-page .product-preview { padding: 9px; border-radius: 8px; }
+  .home-page .product-preview img { border-radius: 5px; }
+  .home-page .home-proof .proof-grid b { text-align: center; }
+}

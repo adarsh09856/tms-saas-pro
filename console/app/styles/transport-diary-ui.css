@@ -1,11 +1,5 @@
 /* Shared controls and surfaces for the Transport Diary console. */
 body:is([class*='console-'], :has(.console-workspace-sidebar)) {
-    --route-atlas-primary: var(--kodewaves-action);
-    --route-atlas-primary-hover: var(--kodewaves-action-hover);
-    --route-atlas-primary-soft: var(--kodewaves-primary-soft);
-    --route-atlas-primary-border: var(--kodewaves-action);
-    --route-atlas-focus: color-mix(in srgb, var(--kodewaves-primary) 32%, transparent);
-
     background: var(--kodewaves-paper);
     color: var(--kodewaves-ink);
 }

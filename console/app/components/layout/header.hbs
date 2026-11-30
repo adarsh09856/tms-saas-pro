@@ -39,7 +39,7 @@
                     <RegistryComponent @header={{this}} />
                 </RegistryYield>
                 {{#if @canCreateBooking}}
-                    <LinkTo @route="console.fleet-ops.operations.orders.index.new" class="console-header-create-booking">
+                    <LinkTo @route="console.fleet-ops.operations.orders.index.new" class="console-header-create-booking" aria-label="Create booking">
                         <FaIcon @icon="plus" @size="xs" />
                         <span>Create booking</span>
                     </LinkTo>
