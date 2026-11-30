@@ -2723,7 +2723,7 @@ new file mode 100644
 index 0000000..6782fce
 --- /dev/null
 +++ b/addon/components/widget/today-trips.js
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,53 @@
 +import Component from '@glimmer/component';
 +import { tracked } from '@glimmer/tracking';
 +import { inject as service } from '@ember/service';
@@ -2739,6 +2739,7 @@ index 0000000..6782fce
 +
 +export default class WidgetTodayTripsComponent extends Component {
 +    @service store;
++    @service abilities;
 +
 +    @tracked trips = [];
 +    @tracked error = null;
@@ -2750,6 +2751,8 @@ index 0000000..6782fce
 +
 +    @task({ restartable: true })
 +    *load() {
++        if (this.abilities.cannot('fleet-ops list order')) return;
++
 +        this.error = null;
 +
 +        try {
