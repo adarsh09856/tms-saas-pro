@@ -18,7 +18,7 @@ Scope: every signed-in web panel. Transport Diary's workflows and branding deter
 
 | Page | Layout and workflow |
 | --- | --- |
-| Dashboard | Compact title and dashboard selector. Pack only permitted metrics into the grid so unavailable widgets leave no holes. Put actionable work below the metrics, such as pending dispatch, delivery exceptions and outstanding payments where authorized. Keep the live map in its own panel below the daily work. |
+| Dashboard | Open with dispatch counts and a dated trip table showing customer, origin, destination, assignment and status. Use records from the current company and link rows to the authorized booking detail. Place the live map and dispatch exceptions below the table. Pack permitted metrics without leaving holes. |
 | Orders list, board and map | Open on the searchable Orders table. Keep Table, Board and Map as sibling views with shared filters where supported. Keep status, customer, schedule, assigned resources and row actions easy to scan. |
 | Booking create, detail and edit | Lead with customer and booking details, then stops, assignments, service options and proof requirements. Use the map as supporting route context. Show activity, POD and billing as clearly labeled sections on the detail page. |
 | Dispatch and Scheduler | Show assignment readiness, conflicts and exceptions before dispatch. Keep schedule controls above the board or calendar. Preserve filters when opening and closing a record. |

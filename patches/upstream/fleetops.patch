@@ -2696,3 +2696,145 @@ diff --git a/addon/templates/application.hbs b/addon/templates/application.hbs
 -</Layout::YieldSidebar>
 -
  <Layout::Section::Container>
+diff --git a/addon/extension.js b/addon/extension.js
+index efd2774..e1d2640 100644
+--- a/addon/extension.js
++++ b/addon/extension.js
+@@ -288,6 +288,17 @@ export default {
+         //   60-80    Revenue Trend, Top Drivers, Maintenance Overview, a third of the width each
+         //   150-170  Ledger Recent Financial Activity + Cash Flow Summary | console Blog + GitHub
+         const widgets = [
++            new Widget({
++                id: 'fleet-ops-today-trips-widget',
++                name: 'Today’s Trips',
++                description: 'Scheduled trips for today, with assignment and status at a glance.',
++                icon: 'route',
++                component: new ExtensionComponent('@fleetbase/fleetops-engine', 'widget/today-trips'),
++                grid_options: { w: 12, h: 10, minW: 8, minH: 8 },
++                category: 'Operations',
++                order: 5,
++                default: true,
++            }),
+             // Legacy monolithic 13-tile widget — kept registered for one release as
+             // users have it pinned to existing dashboards. The new KPI tile widgets
+             // below supersede it. Scheduled for removal in the next major.
+diff --git a/addon/components/widget/today-trips.js b/addon/components/widget/today-trips.js
+new file mode 100644
+index 0000000..6782fce
+--- /dev/null
++++ b/addon/components/widget/today-trips.js
+@@ -0,0 +1,50 @@
++import Component from '@glimmer/component';
++import { tracked } from '@glimmer/tracking';
++import { inject as service } from '@ember/service';
++import { task } from 'ember-concurrency';
++
++function localDateKey(date = new Date()) {
++    const year = date.getFullYear();
++    const month = String(date.getMonth() + 1).padStart(2, '0');
++    const day = String(date.getDate()).padStart(2, '0');
++
++    return `${year}-${month}-${day}`;
++}
++
++export default class WidgetTodayTripsComponent extends Component {
++    @service store;
++
++    @tracked trips = [];
++    @tracked error = null;
++
++    constructor() {
++        super(...arguments);
++        this.load.perform();
++    }
++
++    @task({ restartable: true })
++    *load() {
++        this.error = null;
++
++        try {
++            this.trips = yield this.store.query('order', {
++                scheduled_at: localDateKey(),
++                sort: 'scheduled_at',
++                limit: 8,
++                with: ['driverAssigned', 'vehicleAssigned', 'payload.pickup', 'payload.dropoff'],
++            });
++        } catch (error) {
++            this.error = error?.message ?? 'Trips could not be loaded.';
++        }
++    }
++
++    get todayLabel() {
++        return new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
++    }
++
++    formatTime(value) {
++        if (!value) return '—';
++        const date = new Date(value);
++        return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(date);
++    }
++}
+diff --git a/addon/components/widget/today-trips.hbs b/addon/components/widget/today-trips.hbs
+new file mode 100644
+index 0000000..64577d4
+--- /dev/null
++++ b/addon/components/widget/today-trips.hbs
+@@ -0,0 +1,58 @@
++<section class="tms-today-trips" data-test-today-trips>
++    <header class="tms-today-trips__header">
++        <div>
++            <h2>Today’s trips</h2>
++            <p>{{this.todayLabel}}</p>
++        </div>
++        <LinkTo @route="console.fleet-ops.operations.orders.index" class="tms-today-trips__link">
++            All trips <FaIcon @icon="arrow-right" />
++        </LinkTo>
++    </header>
++
++    {{#if this.load.isRunning}}
++        <div class="tms-today-trips__message" role="status"><Spinner /> Loading today’s trips…</div>
++    {{else if this.error}}
++        <div class="tms-today-trips__message tms-today-trips__message--error" role="alert">
++            <span>{{this.error}}</span>
++            <button type="button" {{on "click" (perform this.load)}}>Try again</button>
++        </div>
++    {{else if this.trips.length}}
++        <div class="tms-today-trips__scroll">
++            <table>
++                <thead>
++                    <tr>
++                        <th scope="col">Trip</th>
++                        <th scope="col">Time</th>
++                        <th scope="col">Route</th>
++                        <th scope="col">Driver / vehicle</th>
++                        <th scope="col">Status</th>
++                    </tr>
++                </thead>
++                <tbody>
++                    {{#each this.trips as |trip|}}
++                        <tr>
++                            <td>
++                                <LinkTo @route="console.fleet-ops.operations.orders.index.details" @model={{trip.id}} class="tms-today-trips__id">
++                                    {{or trip.tracking trip.public_id trip.internal_id}}
++                                </LinkTo>
++                            </td>
++                            <td>{{this.formatTime trip.scheduled_at}}</td>
++                            <td>
++                                <span class="tms-today-trips__route">{{or trip.payload.pickup.name trip.payload.pickup.formatted_address trip.payload.pickup.address "Pickup not set"}}</span>
++                                <span class="tms-today-trips__route-separator">to</span>
++                                <span class="tms-today-trips__route">{{or trip.payload.dropoff.name trip.payload.dropoff.formatted_address trip.payload.dropoff.address "Drop-off not set"}}</span>
++                            </td>
++                            <td>
++                                <span class="tms-today-trips__person">{{or trip.driver_assigned.name trip.driver_assigned.display_name "Unassigned"}}</span>
++                                <span class="tms-today-trips__vehicle">{{or trip.vehicle_assigned.name trip.vehicle_assigned.display_name trip.vehicle_assigned.plate_number "No vehicle"}}</span>
++                            </td>
++                            <td><span class="tms-trip-status" data-status={{trip.status}}>{{humanize trip.status}}</span></td>
++                        </tr>
++                    {{/each}}
++                </tbody>
++            </table>
++        </div>
++    {{else}}
++        <div class="tms-today-trips__message">No trips scheduled for today.</div>
++    {{/if}}
++</section>

@@ -333,6 +333,131 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-company-dash
     box-shadow: var(--td-surface-shadow);
 }
 
+body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-today-trips {
+    height: 100%;
+    overflow: hidden;
+    color: var(--kodewaves-ink);
+}
+
+.tms-today-trips__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.35rem 1rem;
+}
+
+.tms-today-trips__header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.tms-today-trips__header p {
+    margin: 0.2rem 0 0;
+    color: var(--kodewaves-muted);
+    font-size: 0.82rem;
+}
+
+.tms-today-trips__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--kodewaves-primary-deep);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tms-today-trips__scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid var(--kodewaves-line);
+}
+
+.tms-today-trips table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tms-today-trips th {
+    padding: 0.65rem 0.75rem;
+    color: var(--kodewaves-muted);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.tms-today-trips td {
+    padding: 0.7rem 0.75rem;
+    border-top: 1px solid var(--kodewaves-line);
+    font-size: 0.82rem;
+    vertical-align: middle;
+}
+
+.tms-today-trips__id,
+.tms-today-trips__person,
+.tms-today-trips__vehicle,
+.tms-today-trips__route {
+    display: block;
+    max-width: 17rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tms-today-trips__id {
+    color: var(--kodewaves-primary-deep);
+    font-weight: 650;
+}
+
+.tms-today-trips__vehicle,
+.tms-today-trips__route-separator {
+    color: var(--kodewaves-muted);
+    font-size: 0.74rem;
+}
+
+.tms-trip-status {
+    display: inline-flex;
+    border: 1px solid var(--kodewaves-line);
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    background: var(--kodewaves-surface-raised);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tms-today-trips__message {
+    display: flex;
+    min-height: 8rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-top: 1px solid var(--kodewaves-line);
+    color: var(--kodewaves-muted);
+    font-size: 0.85rem;
+}
+
+.tms-today-trips__message--error {
+    color: #a53e35;
+}
+
+.tms-today-trips__message button {
+    color: var(--kodewaves-primary-deep);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+body[data-theme='dark'] .tms-trip-status {
+    color: var(--kodewaves-ink);
+}
+
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-company-dashboard .console-dashboard-title h1 {
     color: var(--kodewaves-ink);
     font-size: 1.1rem;

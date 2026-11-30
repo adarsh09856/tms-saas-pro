@@ -1,24 +1,24 @@
 /* Signed-in Transport Diary shell, matched to the NShine walkthrough's light ERP panels. */
 :root {
-    --kodewaves-primary: #a84c2b;
-    --kodewaves-primary-deep: #8e4325;
-    --kodewaves-primary-soft: #fff0e9;
-    --kodewaves-warm: #c8784e;
-    --kodewaves-warm-soft: #fbf4ef;
+    --kodewaves-primary: #3d4249;
+    --kodewaves-primary-deep: #292d33;
+    --kodewaves-primary-soft: #f0f1f2;
+    --kodewaves-warm: #626973;
+    --kodewaves-warm-soft: #f4f5f6;
     --kodewaves-paper: #f6f8fa;
     --kodewaves-surface: #fff;
     --kodewaves-ink: #17212e;
     --kodewaves-muted: #66645f;
     --kodewaves-line: #e1e6ec;
     --kodewaves-action: var(--kodewaves-primary);
-    --kodewaves-action-hover: #934526;
+    --kodewaves-action-hover: #292d33;
     --kodewaves-action-ink: #fff;
     --brand-primary-color: var(--kodewaves-primary);
     --route-atlas-primary: var(--kodewaves-action);
     --route-atlas-primary-hover: var(--kodewaves-action-hover);
     --route-atlas-primary-soft: var(--kodewaves-primary-soft);
     --route-atlas-primary-border: var(--kodewaves-action);
-    --route-atlas-focus: rgb(182 91 50 / 25%);
+    --route-atlas-focus: rgb(61 66 73 / 18%);
     --td-surface-shadow: 0 1px 3px rgb(32 28 24 / 7%);
     --td-overlay-shadow: 0 10px 28px rgb(32 28 24 / 16%);
     --td-header-height: 4.5rem;
@@ -216,9 +216,9 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-org-name
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.console-workspace-sidebar,
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.next-sidebar {
-    width: 17rem;
-    min-width: 17rem;
-    max-width: 17rem;
+    width: 15.5rem;
+    min-width: 15.5rem;
+    max-width: 15.5rem;
     border-right: 1px solid var(--kodewaves-line) !important;
     background: #fff !important;
     box-shadow: none !important;
@@ -247,9 +247,9 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-primary-
     min-height: 0;
     max-height: 100%;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.2rem;
     overflow: hidden;
-    padding: 0.65rem 0.6rem 0.85rem;
+    padding: 0.45rem 0.48rem 0.65rem;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory {
@@ -258,7 +258,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
     min-height: 0;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 0.28rem;
+    gap: 0.12rem;
     overflow: hidden auto;
     padding: 0.1rem 0.1rem 0.5rem;
     overscroll-behavior: contain;
@@ -280,18 +280,18 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
     min-width: 0;
     flex-direction: column;
     gap: 0.08rem;
-    margin: 0 0 0.42rem;
+    margin: 0 0 0.28rem;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-section-label {
     display: flex;
-    min-height: 1.7rem;
+    min-height: 1.5rem;
     align-items: center;
     gap: 0.55rem;
-    margin: 0.55rem 0 0.2rem;
-    padding: 0 0.55rem;
+    margin: 0.4rem 0 0.12rem;
+    padding: 0 0.48rem;
     color: #76716a;
-    font-size: 0.69rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.065em;
     line-height: 1.2;
@@ -306,11 +306,11 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory .next-nav-item {
     display: flex;
     width: 100%;
-    min-height: 2.25rem;
+    min-height: 2.05rem;
     min-width: 0;
     align-items: center;
-    gap: 0.62rem;
-    padding: 0.4rem 0.58rem;
+    gap: 0.55rem;
+    padding: 0.32rem 0.5rem;
     border: 1px solid transparent;
     border-radius: 0.38rem;
     background: transparent;
@@ -329,9 +329,9 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) {
-    border-color: #f0d3c1;
+    border-color: #d9dce0;
     background: var(--kodewaves-primary-soft) !important;
-    color: #8e4325 !important;
+    color: #292d33 !important;
     font-weight: 650;
     box-shadow: none !important;
 }
@@ -347,7 +347,7 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory a.next-nav-item:is(.active, [aria-current='page']) > svg {
-    color: #a14d29;
+    color: #3d4249;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigation-directory .next-nav-item > span {
@@ -365,8 +365,8 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-navigati
     grid-template-columns: 0.95rem minmax(0, 1fr) 0.9rem;
     align-items: center;
     gap: 0.55rem;
-    min-height: 2.2rem;
-    padding: 0.38rem 0.58rem;
+    min-height: 2.05rem;
+    padding: 0.32rem 0.5rem;
     border-radius: 0.38rem;
     color: #88837c;
     font-size: 0.83rem;
@@ -392,10 +392,10 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-sidebar-
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .next-view-container > nav.console-workspace-sidebar.sidebar-hidden {
     position: relative !important;
     inset: auto !important;
-    width: 17rem !important;
-    min-width: 17rem !important;
-    max-width: 17rem !important;
-    flex: 0 0 17rem !important;
+    width: 15.5rem !important;
+    min-width: 15.5rem !important;
+    max-width: 15.5rem !important;
+    flex: 0 0 15.5rem !important;
     transform: none !important;
     visibility: visible !important;
     pointer-events: auto;
@@ -500,20 +500,20 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.btn-secondar
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.next-map-container-view-switch > button.active, .ui-tabs .nav-item.active, .ui-tabs .ui-tab.active, .nav-tabs .nav-link.active) {
-    border-color: #f0d3c1 !important;
-    background: #fff1e8 !important;
-    color: #8e4325 !important;
+    border-color: #d9dce0 !important;
+    background: #f0f1f2 !important;
+    color: #292d33 !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar))
     :is(.next-map-container-view-switch > button:not(.active):hover, .ui-tabs .nav-item:not(.active):hover, .ui-tabs .ui-tab:not(.active):hover, .nav-tabs .nav-link:not(.active):hover) {
-    color: #8e4325 !important;
+    color: #292d33 !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .org-badge {
-    border: 1px solid #f0d3c1;
-    background: #fff1e8 !important;
-    color: #8e4325 !important;
+    border: 1px solid #d9dce0;
+    background: #f0f1f2 !important;
+    color: #292d33 !important;
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(.ember-basic-dropdown-content.console-header-dropdown-layer, .snm-customizer-panel, .modal-content) {
@@ -559,9 +559,13 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) :is(button, a, in
 
 @media (width <= 1200px) and (width >= 768px) {
     body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header {
-        grid-template-columns: minmax(0, 1fr) minmax(8rem, 23vw) max-content;
+        grid-template-columns: minmax(0, 1fr) minmax(8rem, 23vw) minmax(0, 1fr);
         gap: 0.65rem;
         padding-inline: 0.75rem;
+    }
+
+    body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-header .next-view-header-right {
+        justify-self: end;
     }
 
     body:is([class*='console-'], :has(.console-workspace-sidebar)) .console-org-name {
