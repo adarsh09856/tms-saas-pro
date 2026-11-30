@@ -324,6 +324,29 @@ diff --git a/addon/components/layout/header.js b/addon/components/layout/header.
 index 98f8bbb..879232f 100644
 --- a/addon/components/layout/header.js
 +++ b/addon/components/layout/header.js
+@@ -5,6 +5,22 @@ import { isArray } from '@ember/array';
+ import { getOwner } from '@ember/application';
+ import config from 'ember-get-config';
+ 
++const fleetbaseCommunityMenuItemIds = new Set(['discord', 'support-user-nav-item', 'docs-user-nav-item']);
++const fleetbaseCommunityMenuLabels = new Set(['join discord community', 'help & support', 'documentation', 'fleetbase documentation']);
++
++function isFleetbaseCommunityMenuItem(item) {
++    const label = typeof item?.text === 'string' ? item.text.trim().toLocaleLowerCase() : '';
++    const href = typeof item?.href === 'string' ? item.href.toLocaleLowerCase() : '';
++
++    return (
++        fleetbaseCommunityMenuItemIds.has(item?.id) ||
++        fleetbaseCommunityMenuLabels.has(label) ||
++        href.includes('discord.gg/') ||
++        href.includes('github.com/fleetbase/fleetbase/issues') ||
++        href.includes('fleetbase.io/docs')
++    );
++}
++
+ /**
+  * Layout header component.
+  *
 @@ -21,7 +21,6 @@ export default class LayoutHeaderComponent extends Component {
      @service currentUser;
      @service abilities;
@@ -368,6 +391,21 @@ index 98f8bbb..879232f 100644
          // Push items from universe registry
          const universeUserMenuItems = this.universe.userMenuItems;
          if (isArray(universeUserMenuItems) && universeUserMenuItems.length) {
+@@ -281,12 +269,12 @@ export default class LayoutHeaderComponent extends Component {
+                 {
+                     seperator: true,
+                 },
+-                ...universeUserMenuItems,
++                ...universeUserMenuItems.filter((item) => !isFleetbaseCommunityMenuItem(item)),
+                 {
+                     seperator: true,
+                 }
+             );
+         }
+ 
+         // Push provided menu items
+-        menuItems.push(...userMenuItems);
++        menuItems.push(...userMenuItems.filter((item) => !isFleetbaseCommunityMenuItem(item)));
 diff --git a/addon/components/layout/header/dropdown.hbs b/addon/components/layout/header/dropdown.hbs
 index a0d17db..7560fbf 100644
 --- a/addon/components/layout/header/dropdown.hbs
