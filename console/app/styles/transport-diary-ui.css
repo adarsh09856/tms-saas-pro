@@ -339,8 +339,15 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-company-dash
 }
 
 body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-today-trips {
+    display: flex;
     height: 100%;
+    min-height: 0;
+    flex-direction: column;
     overflow: hidden;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--kodewaves-line);
+    border-radius: 0.55rem;
+    background: var(--kodewaves-surface);
     color: var(--kodewaves-ink);
 }
 
@@ -377,7 +384,8 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) .tms-today-trips 
 
 .tms-today-trips__scroll {
     max-width: 100%;
-    overflow-x: auto;
+    min-height: 0;
+    overflow: auto;
     border-top: 1px solid var(--kodewaves-line);
 }
 
