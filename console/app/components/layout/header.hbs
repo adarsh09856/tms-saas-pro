@@ -5,7 +5,7 @@
             <span class="console-brand-wordmark">Transport Diary</span>
         </LinkToExternal>
         {{#if @showSidebarToggle}}
-            <Layout::Header::SidebarToggle class="console-header-sidebar-toggle mr-2" @onToggle={{@onSidebarToggle}} @disabled={{eq @sidebarToggleEnabled false}} />
+            <Layout::Header::SidebarToggle class="console-header-sidebar-toggle mr-2" @disabled={{eq @sidebarToggleEnabled false}} />
         {{/if}}
         <div id="view-header-left-content-a"></div>
         {{yield}}

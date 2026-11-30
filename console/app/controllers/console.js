@@ -398,10 +398,6 @@ export default class ConsoleController extends Controller {
         }
     }
 
-    @action toggleWorkspaceNavigation() {
-        this.sidebar.toggle();
-    }
-
     @action updateWorkspaceNavigationQuery(event) {
         this.workspaceNavigationQuery = event.target.value;
     }
