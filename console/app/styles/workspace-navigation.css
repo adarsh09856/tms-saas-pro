@@ -24,6 +24,9 @@ body:is([class*='console-'], :has(.console-workspace-sidebar)) header.next-view-
     grid-template-columns: minmax(max-content, 1fr) minmax(0, 27rem) minmax(max-content, 1fr);
     align-items: center;
     gap: 1rem;
+    width: 100%;
+    min-width: 0;
+    height: auto;
     min-height: var(--td-header-height);
     padding-inline: 1.1rem;
     border-bottom: 1px solid var(--kodewaves-line) !important;
