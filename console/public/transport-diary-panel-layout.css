@@ -1,6 +1,7 @@
 /* Transport Diary booking composer: a calm, readable surface over the map. */
 .console-fleet-ops-operations-orders-index-new .next-content-overlay:has(.new-order-panel) {
     color: var(--kodewaves-ink);
+    z-index: 1403 !important;
 }
 
 @media (width >= 1024px) {
